@@ -31,6 +31,13 @@ def handle(args):
             from .trace_school import trace_spec
             with Image.open(args.image) as source:
                 spec = trace_spec(source, threshold=args.threshold, spacing=args.spacing)
+        elif action == "motion":
+            from .motion_school import motion_plan
+            from .description_plan import compile_plan
+            source = Path(args.spec)
+            if source.stat().st_size > 2_000_000:
+                raise ValueError("motion file exceeds 2 MB")
+            spec = compile_plan(**motion_plan(**json.loads(source.read_text(encoding="utf-8-sig"))))
         elif action == "teacher":
             from .description_plan import compile_plan
             source = Path(args.spec)
@@ -79,7 +86,9 @@ def register(sub):
     teacher.add_argument("spec")
     exercise = actions.add_parser("exercise", help="render a native drawing exercise")
     exercise.add_argument("topic",choices=["box","gesture","line-control"])
-    for command in (trace,teacher,exercise):
+    motion = actions.add_parser("motion", help="render relative pen commands")
+    motion.add_argument("spec")
+    for command in (trace,teacher,exercise,motion):
         command.add_argument("--out",required=True)
         command.add_argument("--approve-write",action="store_true")
         command.set_defaults(ext_func=handle)
