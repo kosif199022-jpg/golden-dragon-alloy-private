@@ -318,3 +318,6 @@ Branch red-rose-v74-pen-stage1 from cb41e06. Native living_pen/ (strokes, tools,
 
 ## Academy lesson 01 — 2026-11-28
 Branch red-rose-pen-academy-eye from 8d1ae71. Added living_pen/academy.py, test_pen_academy_eye.py, native pen lesson CLI, V77_PEN_ACADEMY_GUIDE.md and discovery note. First commands and acceptance criteria in guide. Tests authored, exact-checkout execution and owner sample review pending; preserve V69/V76 integration blockers and do not merge unfinished work.
+
+## Unified academy methods checkpoint
+Owner requested concurrent construction, measurement, reference synthesis and description/imagination, including teacher/student/examiner roles. See V77_PEN_TEACHER_STUDENT.md. Native prototype living_pen/description_plan.py compiles explicit absolute or anchor-relative points; test_pen_description_plan.py authored, not run. No autonomous model agents, natural language interpreter, image measurement or 3D material implementation claimed. Run focused tests, render and review samples before promotion; continue all methods through each lesson. PR #77 remains draft.
