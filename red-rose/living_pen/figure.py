@@ -95,7 +95,7 @@ def frame(marks, t):
         output.append(Stroke(mark.stroke.id,points))
     return tuple(output)
 
-def svg(strokes, fraction=1.):
+def svg(strokes, fraction=1., nib_angles=None):
     if not isfinite(fraction) or not 0<=fraction<=1:
         raise ValueError("fraction outside [0,1]")
     from html import escape
@@ -109,8 +109,16 @@ def svg(strokes, fraction=1.):
         budget-=stroke.length
         parts.append('<g id="'+escape(stroke.id,quote=True)+'">')
         for p,q in zip(points,points[1:]):
-            w=qalam_width(atan2(q.y-p.y,q.x-p.x),pi/4,3.,.7,(p.pressure+q.pressure)/2)
+            w=qalam_width(atan2(q.y-p.y,q.x-p.x), (nib_angles or {}).get(stroke.id,pi/4),3.,.7,(p.pressure+q.pressure)/2)
             if w>0:
                 parts.append(f'<line x1="{p.x:.5f}" y1="{p.y:.5f}" x2="{q.x:.5f}" y2="{q.y:.5f}" stroke="#30231c" stroke-width="{w:.5f}" stroke-linecap="round"/>')
         parts.append('</g>')
     return ''.join(parts)+'</svg>'
+
+
+def render_frame(marks, t, fraction=1.):
+    """Rotate each deposited nib footprint with its joint; preserve ink widths."""
+    marks=tuple(marks)
+    tr=transforms(pose(t))
+    angles={m.stroke.id:pi/4+tr[m.joint][2] for m in marks}
+    return svg(frame(marks,t),fraction,angles)
