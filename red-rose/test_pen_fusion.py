@@ -2,7 +2,7 @@ import math
 import unittest
 from xml.etree import ElementTree as ET
 from living_pen.strokes import Point, Stroke, minimum_jerk, qalam_width, loomis_guides
-from living_pen.figure import JOINTS, figure, frame, pose, transforms, svg
+from living_pen.figure import JOINTS, figure, frame, pose, transforms, svg, render_frame
 
 
 class PenFusionTests(unittest.TestCase):
@@ -49,6 +49,17 @@ class PenFusionTests(unittest.TestCase):
         self.assertNotEqual(frame(marks,0),frame(marks,.5))
         self.assertEqual(frame(marks,.5),frame(marks,.5))
         self.assertEqual(svg(frame(marks,.5)),svg(frame(marks,.5)))
+
+    def test_deposited_width(self):
+        marks=figure()
+        def widths(t):
+            root=ET.fromstring(render_frame(marks,t))
+            return [float(x.attrib["stroke-width"]) for x in root.findall(".//{http://www.w3.org/2000/svg}line")]
+        expected=widths(0)
+        for t in (.125,.25,.5,.75,1):
+            actual=widths(t)
+            self.assertEqual(len(actual),len(expected))
+            for a,b in zip(actual,expected): self.assertAlmostEqual(a,b,places=5)
 
     def test_svg_reveal(self):
         marks=frame(figure(),.5)
