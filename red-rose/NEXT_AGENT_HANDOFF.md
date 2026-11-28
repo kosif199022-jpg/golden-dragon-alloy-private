@@ -315,3 +315,6 @@ Merged the main media and character changes into the experimental mind candidate
 
 ## V74 Stage 1 checkpoint - 2026-11-28
 Branch red-rose-v74-pen-stage1 from cb41e06. Native living_pen/ (strokes, tools, render, CLI, sample JSON/PNG, README), test_living_pen_v74.py, additive rose_ext.py and rose_fast_cli.py registrations. Windows Python 3.12.10: 17 focused tests OK; sample SHA-256 1025488aac9bb58f781778016f8c0ab1c5e873109bd7fc92367a310957ca5dd6. Real nib photo comparison not tested (no reference supplied); full-suite verification not certified. First command: python -X utf8 -W error::ResourceWarning -m unittest test_living_pen_v74 -v. Owner review before Stage 2. See PR for exact commit and regression status.
+
+## Academy lesson 01 — 2026-11-28
+Branch red-rose-pen-academy-eye from 8d1ae71. Added living_pen/academy.py, test_pen_academy_eye.py, native pen lesson CLI, V77_PEN_ACADEMY_GUIDE.md and discovery note. First commands and acceptance criteria in guide. Tests authored, exact-checkout execution and owner sample review pending; preserve V69/V76 integration blockers and do not merge unfinished work.
