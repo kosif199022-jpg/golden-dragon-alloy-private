@@ -15,7 +15,7 @@ def handle(args):
             raise ValueError("output extension must be .png")
         if out.exists():
             raise FileExistsError(str(out))
-        if args.pen_action == "lesson":
+        if getattr(args, "pen_action", "stroke") == "lesson":
             from .academy import eye_spec
             spec = eye_spec(args.step, args.gaze)
         else:
