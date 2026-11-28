@@ -15,9 +15,26 @@ def handle(args):
             raise ValueError("output extension must be .png")
         if out.exists():
             raise FileExistsError(str(out))
-        if getattr(args, "pen_action", "stroke") == "lesson":
-            from .academy import eye_spec
-            spec = eye_spec(args.step, args.gaze)
+        action = getattr(args, "pen_action", "stroke")
+        if action == "lesson":
+            if getattr(args, "topic", "eye") == "eye":
+                from .academy import eye_spec
+                spec = eye_spec(args.step, args.gaze)
+            else:
+                from .construction_school import construction_spec
+                spec = construction_spec(args.topic, args.step)
+        elif action == "trace":
+            from PIL import Image
+            from .trace_school import trace_spec
+            with Image.open(args.image) as source:
+                spec = trace_spec(source, threshold=args.threshold, spacing=args.spacing)
+        elif action == "teacher":
+            from .description_plan import compile_plan
+            source = Path(args.spec)
+            if source.stat().st_size > 2_000_000:
+                raise ValueError("plan exceeds 2 MB")
+            plan = json.loads(source.read_text(encoding="utf-8-sig"))
+            spec = compile_plan(**plan)
         else:
             source = Path(args.spec)
             if source.stat().st_size > 2_000_000:
@@ -45,9 +62,19 @@ def register(sub):
     stroke.add_argument("--approve-write", action="store_true")
     stroke.set_defaults(ext_func=handle)
     lesson = actions.add_parser("lesson", help="render an Academy lesson")
-    lesson.add_argument("topic", choices=["eye"])
+    lesson.add_argument("topic", choices=["eye","nose","mouth","ear","face"])
     lesson.add_argument("--step", type=int, default=6, choices=range(1,7))
     lesson.add_argument("--gaze", type=float, default=0.0)
     lesson.add_argument("--out", required=True)
     lesson.add_argument("--approve-write", action="store_true")
     lesson.set_defaults(ext_func=handle)
+    trace = actions.add_parser("trace", help="trace contours of a local approved image")
+    trace.add_argument("image")
+    trace.add_argument("--threshold",type=int,default=128)
+    trace.add_argument("--spacing",type=int,default=4)
+    teacher = actions.add_parser("teacher", help="render a structured teacher plan")
+    teacher.add_argument("spec")
+    for command in (trace,teacher):
+        command.add_argument("--out",required=True)
+        command.add_argument("--approve-write",action="store_true")
+        command.set_defaults(ext_func=handle)
