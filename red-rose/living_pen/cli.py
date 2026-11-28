@@ -10,14 +10,19 @@ def handle(args):
         return 3
     try:
         from .render import render_spec, png_bytes
-        source, out = Path(args.spec), Path(args.out)
+        out = Path(args.out)
         if out.suffix.lower() != ".png":
             raise ValueError("output extension must be .png")
         if out.exists():
             raise FileExistsError(str(out))
-        if source.stat().st_size > 2_000_000:
-            raise ValueError("spec exceeds 2 MB")
-        spec = json.loads(source.read_text(encoding="utf-8-sig"))
+        if args.pen_action == "lesson":
+            from .academy import eye_spec
+            spec = eye_spec(args.step, args.gaze)
+        else:
+            source = Path(args.spec)
+            if source.stat().st_size > 2_000_000:
+                raise ValueError("spec exceeds 2 MB")
+            spec = json.loads(source.read_text(encoding="utf-8-sig"))
         image = render_spec(spec)
         data = png_bytes(image)
         with out.open("xb") as f:
@@ -39,3 +44,10 @@ def register(sub):
     stroke.add_argument("--out", required=True)
     stroke.add_argument("--approve-write", action="store_true")
     stroke.set_defaults(ext_func=handle)
+    lesson = actions.add_parser("lesson", help="render an Academy lesson")
+    lesson.add_argument("topic", choices=["eye"])
+    lesson.add_argument("--step", type=int, default=6, choices=range(1,7))
+    lesson.add_argument("--gaze", type=float, default=0.0)
+    lesson.add_argument("--out", required=True)
+    lesson.add_argument("--approve-write", action="store_true")
+    lesson.set_defaults(ext_func=handle)
