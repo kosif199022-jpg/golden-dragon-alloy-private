@@ -23,6 +23,9 @@ def handle(args):
             else:
                 from .construction_school import construction_spec
                 spec = construction_spec(args.topic, args.step)
+        elif action == "exercise":
+            from .training_school import exercise_spec
+            spec = exercise_spec(args.topic)
         elif action == "trace":
             from PIL import Image
             from .trace_school import trace_spec
@@ -74,7 +77,9 @@ def register(sub):
     trace.add_argument("--spacing",type=int,default=4)
     teacher = actions.add_parser("teacher", help="render a structured teacher plan")
     teacher.add_argument("spec")
-    for command in (trace,teacher):
+    exercise = actions.add_parser("exercise", help="render a native drawing exercise")
+    exercise.add_argument("topic",choices=["box","gesture","line-control"])
+    for command in (trace,teacher,exercise):
         command.add_argument("--out",required=True)
         command.add_argument("--approve-write",action="store_true")
         command.set_defaults(ext_func=handle)
