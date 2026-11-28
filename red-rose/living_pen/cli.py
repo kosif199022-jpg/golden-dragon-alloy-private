@@ -24,13 +24,24 @@ def handle(args):
                 from .construction_school import construction_spec
                 spec = construction_spec(args.topic, args.step)
         elif action == "exercise":
-            from .training_school import exercise_spec
-            spec = exercise_spec(args.topic)
+            if args.topic in ("perspective-box","value-scale"):
+                from .optics_school import optics_spec
+                spec = optics_spec(args.topic)
+            else:
+                from .training_school import exercise_spec
+                spec = exercise_spec(args.topic)
         elif action == "trace":
             from PIL import Image
             from .trace_school import trace_spec
             with Image.open(args.image) as source:
                 spec = trace_spec(source, threshold=args.threshold, spacing=args.spacing)
+        elif action == "delta":
+            from .delta_school import delta_plan
+            from .description_plan import compile_plan
+            source = Path(args.spec)
+            if source.stat().st_size > 2_000_000:
+                raise ValueError("delta file exceeds 2 MB")
+            spec = compile_plan(**delta_plan(**json.loads(source.read_text(encoding="utf-8-sig"))))
         elif action == "motion":
             from .motion_school import motion_plan
             from .description_plan import compile_plan
@@ -85,10 +96,12 @@ def register(sub):
     teacher = actions.add_parser("teacher", help="render a structured teacher plan")
     teacher.add_argument("spec")
     exercise = actions.add_parser("exercise", help="render a native drawing exercise")
-    exercise.add_argument("topic",choices=["box","gesture","line-control"])
+    exercise.add_argument("topic",choices=["box","gesture","line-control","perspective-box","value-scale"])
     motion = actions.add_parser("motion", help="render relative pen commands")
     motion.add_argument("spec")
-    for command in (trace,teacher,exercise,motion):
+    delta = actions.add_parser("delta", help="render relative dx,dy,pen triples")
+    delta.add_argument("spec")
+    for command in (trace,teacher,exercise,motion,delta):
         command.add_argument("--out",required=True)
         command.add_argument("--approve-write",action="store_true")
         command.set_defaults(ext_func=handle)
