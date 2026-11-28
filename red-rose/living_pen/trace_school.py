@@ -39,7 +39,7 @@ def trace_plan(image, threshold=128, spacing=4, max_paths=64):
         xy[-1]=xy[0]
         if np.any(np.linalg.norm(np.diff(xy,axis=0),axis=1)<1e-9): continue
         paths.append({"points":(xy/[w-1,h-1]).tolist(),"width":2,"pressure":.9,
-                      "angle":45,"duration":min(60,max(.1,d[-1]/120))})
+                      "angle":45,"duration":float(min(60,max(.1,d[-1]/120)))})
     if not paths: raise ValueError("no traceable dark contours")
     return {"width":w,"height":h,"anchors":{},"strokes":paths}
 
