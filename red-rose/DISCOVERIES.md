@@ -77,3 +77,6 @@ Static finding: usable_counts repeatedly loaded and revalidated the full catalog
 
 ## V74 Stage 1 - 2026-11-28
 Uniform spline with unequal straight spans overshot (measured 101.4812 px instead of 100); centripetal tangents fixed it. Radius-100 closed spline relative length error 7.87e-8. Ideal swept nib with supersample mask and integer compositing: 17 targeted tests OK on Windows/Python 3.12.10. No real nib reference photo or full-suite certification. See living_pen/README.md for sources and repeatable checks.
+
+## Living Pen Academy — 2026-11-28
+Owner requested teaching drawing as human lessons. Proposed original parametric front-view eye grammar: normalized landmarks, ordered upper/lower lids, iris, pupil, lid fold and lashes; compile into existing qalam stroke schema. Geometry is an illustrative teaching scaffold, not a learned anatomy model or copied book content. Validate containment, progression, determinism and explicit export approval; artistic review and source-grounded anatomy curriculum remain pending.
