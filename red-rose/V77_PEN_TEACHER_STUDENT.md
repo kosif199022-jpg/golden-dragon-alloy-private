@@ -17,3 +17,15 @@ Coordinate convention: x_px=x*(width-1), y_px=y*(height-1); distance in pixels u
 
 ## First checkpoint
 Original normalized/anchor-relative stroke compiler in description_plan.py; output is native V74 qalam spec. It supports explicit points, pressure, RGB, nib width/angle, sequential timing and bounds. It does NOT parse prose, infer anatomy, search internet images, learn automatically, implement 3D illumination or dispatch actual model agents. Next: connect teacher schema to existing lesson generator, add measurement extraction with authorized reference assets, shape constraints and material/lighting stages. Continue eyes, nose, mouth, ears and whole face as one curriculum with every school represented in each lesson. Full CI and owner visual review required before release.
+
+## Fifth school: tracing / dotted exercise (owner 2026-11-28)
+Native trace_school.py extracts ordered contours from approved local dark-on-light drawings via OpenCV, samples points by arc length, converts them through the teacher compiler, and offers a separate transparent dotted guide. Final art uses only native strokes, never source pixels. Measurement reports bounds, lengths and palette of the plan; examiner checks proximity of dark rendered marks to guide points (not artistic quality). Thick lines may yield both edges, photos may yield clutter, and filled colors, skeleton recovery, shading and general inverse painting are not implemented. Reference synthesis and autonomous teacher dialogue remain design-only. New construction lessons nose/mouth/ear/face are schematic rather than anatomically validated. All five schools share the stroke schema; no external model calls.
+
+Commands (new filenames, approved local input):
+```sh
+python rose.py pen lesson face --out face.png --approve-write
+python rose.py pen trace input.png --spacing 4 --out traced.png --approve-write
+python rose.py pen teacher teacher.json --out planned.png --approve-write
+python -m unittest test_pen_schools test_pen_description_plan test_pen_academy_eye test_living_pen_v74 -v
+```
+Tests authored; local exact checkout blocked by DNS; run exact-head CI and review actual sample before release. No new PR needed; continue PR #77.
