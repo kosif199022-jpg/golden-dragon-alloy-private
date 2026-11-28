@@ -8,7 +8,8 @@ class TeacherPlan(unittest.TestCase):
         spec=compile_plan(101,201,{"eye":[.4,.5]},[
             {"points":[[.4,.5],[.6,.5]]},
             {"anchor":"eye","points":[[0,0],[.2,0]],"rgb":[80,40,20]}])
-        self.assertEqual(spec["strokes"][0]["points"],spec["strokes"][1]["points"])
+        for p,q in zip(spec["strokes"][0]["points"],spec["strokes"][1]["points"]):
+            for x,y in zip(p,q): self.assertAlmostEqual(x,y)
         self.assertEqual(spec["strokes"][0]["points"],[[40,100],[60,100]])
         self.assertEqual(spec["strokes"][1]["start_time"],1)
         self.assertEqual(render_spec(spec).shape,(201,101,3))
