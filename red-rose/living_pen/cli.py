@@ -42,8 +42,11 @@ def handle(args):
             if source.stat().st_size > 2_000_000:
                 raise ValueError("delta file exceeds 2 MB")
             spec = compile_plan(**delta_plan(**json.loads(source.read_text(encoding="utf-8-sig"))))
-        elif action == "motion":
-            from .motion_school import motion_plan
+        elif action in ("motion", "japan"):
+            if action == "japan":
+                from .japanese_school import japanese_plan as motion_plan
+            else:
+                from .motion_school import motion_plan
             from .description_plan import compile_plan
             source = Path(args.spec)
             if source.stat().st_size > 2_000_000:
@@ -110,7 +113,9 @@ def register(sub):
     motion.add_argument("spec")
     delta = actions.add_parser("delta", help="render relative dx,dy,pen triples")
     delta.add_argument("spec")
-    for command in (trace,teacher,exercise,motion,delta):
+    japan = actions.add_parser("japan", help="compile Japanese/Arabic bounded pen notation")
+    japan.add_argument("spec")
+    for command in (trace,teacher,exercise,motion,delta,japan):
         command.add_argument("--out",required=True)
         command.add_argument("--approve-write",action="store_true")
         command.set_defaults(ext_func=handle)
