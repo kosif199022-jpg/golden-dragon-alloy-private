@@ -96,6 +96,7 @@ from fusion_studio_v20 import greatcircle, plan as fusion_plan, frame_svg as fus
 
 # Each item has a concrete in-process implementation and a narrow allowed effect.
 REGISTRY = {
+ 'pen.video_repaint': ('Reference-driven five-pass local video repaint; original motion retained', 'write', 'numpy, opencv, numba, Pillow, ffmpeg, ffprobe'),
  'intelligence.fusion': ('Read-only 12-organ app readiness, 9-stage evidence gates, paired heldout evaluation, 30fps reel storyboard audit and deterministic beat lookup', 'read', 'builtin'),
  'reel.motion': ('Original SVG Abu Cap lion/ladder 22-second motion plan, frame poses and SVG previews; no media embedded', 'read', 'builtin'),
  'mind.audit': ('Original 9-step improvement gates, 12-organ self-report and held-out paired run comparison', 'read', 'builtin'),
@@ -421,6 +422,10 @@ def execute(db, capability, params, *, approve_write=False):
                         'detail':'Use --approve-write after reviewing output destination; nothing executed.'}
             inner['approve_write']=True
         output=module.run(op,inner)
+    elif capability=='pen.video_repaint':
+        _guard_keys(params,('source','output','seed'),('source','output'))
+        from living_pen.video_repaint import repaint
+        output=repaint(params['source'],params['output'],approved=True,seed=params.get('seed',17))
     elif capability=='fusion.route':
         _guard_keys(params,('from','to','samples'),('from','to'))
         output=greatcircle(params['from'],params['to'],params.get('samples',25))
