@@ -61,7 +61,11 @@ def handle(args):
             if source.stat().st_size > 2_000_000:
                 raise ValueError("spec exceeds 2 MB")
             spec = json.loads(source.read_text(encoding="utf-8-sig"))
-        image = render_spec(spec)
+        if action == "media":
+            from .global_media import render_media
+            image = render_media(spec)
+        else:
+            image = render_spec(spec)
         data = png_bytes(image)
         with out.open("xb") as f:
             f.write(data)
@@ -77,6 +81,11 @@ def handle(args):
 def register(sub):
     p = sub.add_parser("pen", help="Living Pen Stage 1: deterministic reed nib drawing")
     actions = p.add_subparsers(dest="pen_action", required=True)
+    media = actions.add_parser("media", help="experimental local mixed-media renderer")
+    media.add_argument("spec")
+    media.add_argument("--out", required=True)
+    media.add_argument("--approve-write", action="store_true")
+    media.set_defaults(ext_func=handle)
     stroke = actions.add_parser("stroke", help="render stroke JSON to PNG")
     stroke.add_argument("spec")
     stroke.add_argument("--out", required=True)
