@@ -3,14 +3,13 @@ import hashlib
 import json
 from pathlib import Path
 import io
-import numpy as np
-from PIL import Image
-from .story_workflow import build_plan, render_plan, plan_bytes, load_plan, validate, digest
-from .story_painter import blank, apply_mark
 
 
 def frames(plan, count=120):
     """Replay once, allocating equal time to each of five brush passes."""
+    import numpy as np
+    from .story_workflow import validate, digest
+    from .story_painter import blank, apply_mark
     validate(plan)
     if type(count) is not int or not 6 <= count <= 600:
         raise ValueError('frame count must be 6..600')
@@ -28,6 +27,9 @@ def handle(args):
     if not args.approve_write:
         print(json.dumps({'ok':False,'error':'--approve-write required'})); return 3
     try:
+        import numpy as np
+        from PIL import Image
+        from .story_workflow import build_plan, render_plan, plan_bytes, load_plan, digest
         out=Path(args.out)
         action=args.pen_action
         suffix='.json' if action=='story-plan' else '.png'
@@ -50,7 +52,7 @@ def handle(args):
                               marks=len(plan['marks']),stages=plan['stages'],
                               sha256=hashlib.sha256(data).hexdigest(),pixel_sha256=digest(image)),ensure_ascii=False))
         return 0
-    except (ValueError,OSError,TypeError,OverflowError) as exc:
+    except (ValueError,OSError,TypeError,OverflowError,ImportError) as exc:
         print(json.dumps({'ok':False,'error':str(exc)},ensure_ascii=False)); return 1
 
 
