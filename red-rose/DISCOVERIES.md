@@ -88,3 +88,8 @@ Owner requested teaching drawing as human lessons. Proposed original parametric 
 | 2026-11-29 | Living Pen startup dependencies | Native CLI and global language ledger | Required runtime check, approved isolated install, optional tool inventory | Candidate | No implicit global install or research runtime requirement | test_pen_bootstrap.py |
 
 | 2026-11-29 | Reference video repaint | Local paint_video prototype, five native brush passes | Deterministic candidate order and accelerated swept nib; preserve input motion and audio | Candidate | Add approved bounded video CLI, exact frame-count QA; no independent animation | test_video_repaint.py |
+
+
+## 2026-11-29 — Unified scene candidate
+- Compared exact PR #85 and #88 heads: #88 is 24 commits ahead and zero behind #85; use #88 as development base without altering either branch. Existing native stroke, pigment, swept nib, choreography and repaint retained.
+- Proposed bounded versioned scene IR, stable stroke IDs, bone-local transforms, native CPU mark rendering and independent video QA. Original code only. Tests and merge gates pending. Repaint remains reference-driven; no claim of shared optical-flow correspondence or GPU acceleration.
