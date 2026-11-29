@@ -1,6 +1,5 @@
 """Magic Ink: original deterministic 2.5D choreography, no foreign runtime."""
 import math
-import numpy as np
 
 STYLE = {'id': 'magic-ink', 'name': 'الحبر السحري', 'english': 'Magic Ink',
          'drawing': 'pen draw', 'palette': 'warm storybook', 'motion': 'soft articulated'}
@@ -14,6 +13,7 @@ def ease(t):
 
 def two_bone(root, end, a, b, side=1, projection=.22):
     """Exact lengths in XYZ; root/end in XY, knee bends partly in depth."""
+    import numpy as np
     r, e = np.asarray(root,float), np.asarray(end,float)
     if r.shape!=(2,) or e.shape!=(2,) or not np.isfinite([*r,*e,a,b,projection]).all() or min(a,b)<=0 or side not in (-1,1) or not 0<=projection<=1:
         raise ValueError('invalid joint input')
@@ -26,6 +26,7 @@ def two_bone(root, end, a, b, side=1, projection=.22):
 
 def spring(target, fps=24, omega=10.):
     """Analytic critical damping for piecewise constant target; no Euler drift."""
+    import numpy as np
     target=np.asarray(target,float)
     if target.ndim!=1 or not 1<=len(target)<=3601 or not np.isfinite(target).all() or not 1<=fps<=120 or not 0<omega<=30:
         raise ValueError('invalid spring')
@@ -39,6 +40,7 @@ def spring(target, fps=24, omega=10.):
 
 def pose(clip, q):
     """Normalized clip time 0..1, units chosen for a neutral 2.5D rig."""
+    import numpy as np
     if clip not in CLIPS or not math.isfinite(q) or not 0<=q<=1: raise ValueError('invalid clip/time')
     env=ease(q/.12)*ease((1-q)/.12); wave=math.sin(2*math.pi*q)*env
     lift=math.sin(math.pi*q)**2
@@ -47,6 +49,8 @@ def pose(clip, q):
         x=10*wave; y=3*lift; lean=5*wave
         arm_l=12+42*lift*(.5+.5*math.sin(2*math.pi*q)); arm_r=12+42*lift*(.5-.5*math.sin(2*math.pi*q))
         fore_l=arm_l+25*lift; fore_r=arm_r+25*lift
+        if clip=='arm-flow':
+            x=4*wave; lean=3*wave; arm_l=12+85*lift; arm_r=12+60*lift; fore_l=arm_l+15*lift; fore_r=arm_r+30*lift
     elif clip=='stretch': arm_l=arm_r=12+130*lift; fore_l=fore_r=16+135*lift
     elif clip=='squat': y=28*lift; arm_l=arm_r=12+25*lift; fore_l=fore_r=16+45*lift
     elif clip=='side-bend': x=8*wave; lean=10*wave; arm_l=12+100*max(0,wave); arm_r=12+100*max(0,-wave); fore_l=arm_l+4; fore_r=arm_r+4
@@ -71,6 +75,7 @@ def pose(clip, q):
 
 
 def motion_plan(clip, seconds=5, fps=24):
+    import numpy as np
     if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 1<=seconds<=30 or type(fps) is not int or not 12<=fps<=60:
         raise ValueError('invalid duration or fps')
     n=round(seconds*fps)
@@ -93,7 +98,7 @@ def register(actions):
             plan=motion_plan(args.clip,args.seconds,args.fps)
             with out.open('x',encoding='utf-8') as f: json.dump(plan,f,ensure_ascii=False,allow_nan=False)
             print(json.dumps({'ok':True,'style':STYLE['id'],'frames':len(plan['frames']),'output':str(out)})); return 0
-        except (ValueError,OSError) as e:
+        except (ValueError,OSError,ImportError) as e:
             print(json.dumps({'ok':False,'error':str(e)})); return 1
     p=actions.add_parser('magic-ink',help='export Magic Ink articulated motion plan')
     p.add_argument('clip',choices=CLIPS);p.add_argument('--seconds',type=float,default=5);p.add_argument('--fps',type=int,default=24)
