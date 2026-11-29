@@ -5,6 +5,47 @@ oaun / dxhmen، حلل حساب دعاء، أصوات الدعاء، مكتبة 
 
 Everything here was measured on real accounts, not guessed. Numbers: `agent/dua_style/presets.json`.
 
+## 0. Owner standing rules for every dua reel (mandatory, override anything below)
+
+These come from the owner and apply to **every** dua reel made with Red Rose, from any Claude account or place,
+automatically and without asking him. Latest wins: rules of 2026-11-29 replace anything older that conflicts.
+
+### 0.1 Text is REBUILT, never lifted (2026-11-29)
+- Every on-screen text element (day name, Gregorian date, Hijri day and month lockup, any Latin line, every dua line,
+  the handle) is re-typeset crisp and matched to the source exactly: shape, size, weight, colour, outline, shadow, gradient.
+- First choice: find the font in the owner's font library (release `fonts-library-v1`, asset `fonts-library-v1.zip`,
+  `library_index.json` inside) by pixel match: method in `agent/mimic/README.md`.
+- No library font matches (e.g. a decorative calligraphic lockup): redraw it as clean vectors with the Living Pen and
+  Magic Ink (red-rose-outputs `draw-with-code/living-pen/modules/toolkit`: Potrace/VTracer + Bezier fit, HarfBuzz text;
+  `living-pen/fusion` BrushDNA `magic_ink`).
+- **Copying text pixels from source frames is forbidden.** Arabic is shaped before drawing. Fonts are never committed.
+
+### 0.2 Footage from the library, life of the scenes from the source (2026-11-29)
+- Footage: the approved dua library only (release `dua-library-v1`, `dua-library-v1.zip`, SHA-256 `81077bdb…b09b41`;
+  verify after download), one clip per line chosen by the meaning of the line. The clips do **not** need to show the
+  same places as the source.
+- What must match the source exactly: the transitions between scenes (type, duration, cut frame), the camera motion
+  inside each scene (zoom, spin, slide, shake…) and how text appears and disappears, frame by frame.
+- Text positions are the source's positions, measured and scaled to the output size.
+- Skip clips with burned-in text (`_analysis.json` `text_share > 0.004`) and scan every chosen clip over its whole
+  length for text, logos and watermarks (the analysis misses some).
+
+### 0.3 Handle (2026-11-29)
+- Any other account's handle is replaced with the owner's handle **`@elkosif`**, in the same font, size, colour and place
+  as the source's handle. Automatically, never ask.
+
+### 0.4 Very high quality (2026-11-29)
+- 1080x1920 at the source fps; clips scaled with Lanczos from their native size; x264 CRF 16 or better, `-preset slow`,
+  `yuv420p`; audio AAC stream-copied from the source (MD5 identical).
+
+### 0.5 Still binding (2026-11-27)
+- Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are reported, not silently changed.
+- No black first frame; no filter over footage unless the source has it.
+- Use every Red Rose, Golden Dragon and Living Pen capability that applies.
+- Not final until checked: side-by-side frames at the same times, 300% crops proving the text is rebuilt and sharp,
+  full decode and frame count, audio MD5, `rose.py verify`, and a rights note (library is private, creators unknown:
+  the owner decides before public or commercial use).
+
 ## 1. What is ready to use
 
 | Need | Where |
