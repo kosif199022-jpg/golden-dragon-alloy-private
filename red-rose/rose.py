@@ -1,21 +1,14 @@
 #!/usr/bin/env python3
 """Independent Red Rose memory, knowledge ingestion and planning core."""
-# Fast dispatch for native Golden commands only.
-if __name__ == "__main__":
-    import sys as _golden_sys
-    if len(_golden_sys.argv)>1 and _golden_sys.argv[1] in ("golden-native","golden-deep","white-native","mind","see"):
-        import argparse as _golden_argparse
-        import importlib as _golden_importlib
-        _module = _golden_importlib.import_module({"golden-native":"rose_golden_native","golden-deep":"rose_golden_deep","white-native":"rose_white_native","mind":"rose_mind_v51","see":"rose_see_native_v52"}[_golden_sys.argv[1]])
-        if hasattr(_golden_sys.stdout, "reconfigure"):
-            _golden_sys.stdout.reconfigure(encoding="utf-8")
-        _parser = _golden_argparse.ArgumentParser(prog="rose.py")
-        _sub = _parser.add_subparsers(required=True)
-        _module.register(_sub)
-        _args = _parser.parse_args(_golden_sys.argv[1:])
-        raise SystemExit(_module.handle(_args))
+# Read-only extension commands can bypass unrelated render imports.
+if __name__ == '__main__':
+    import sys as _sys
+    from rose_fast_cli import dispatch as _fast_dispatch
+    _fast_result = _fast_dispatch(_sys.argv[1:])
+    if _fast_result is not None:
+        raise SystemExit(_fast_result)
 
-import argparse, hashlib, json, os, sqlite3, re, sys
+import argparse, hashlib, json, os, sqlite3, re, sys, subprocess
 from contextlib import closing
 from pathlib import Path
 from datetime import datetime, timezone
@@ -122,8 +115,6 @@ def main(argv=None):
     try:
         import rose_ext; rose_ext.load(sub)
     except Exception: pass
-    from living_pen.cli import register as register_pen
-    register_pen(sub)
     args=a.parse_args(argv)
     if hasattr(args,'ext_func'): raise SystemExit(args.ext_func(args))
     if args.command=='verify':
@@ -194,7 +185,10 @@ def main(argv=None):
     if args.command=='dua-reel':
         import dua_reel_v34
         plan=json.loads(Path(args.plan_json).expanduser().read_text(encoding='utf-8-sig'))
-        result=dua_reel_v34.build(plan,args.output,args.work,args.approve_write,args.storyboard)
+        try:
+            result=dua_reel_v34.build(plan,args.output,args.work,args.approve_write,args.storyboard)
+        except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as e:
+            result={'ok':False,'outcome':'error','error':str(e)}
         print(json.dumps(result,ensure_ascii=False))
         if result.get('outcome')=='approval_required': raise SystemExit(3)
         if not result.get('ok'): raise SystemExit(1)

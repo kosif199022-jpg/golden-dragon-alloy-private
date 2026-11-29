@@ -73,3 +73,23 @@
 
 ## V46 source review — 2026-11-24
 Static finding: usable_counts repeatedly loaded and revalidated the full catalogue; a snapshot removes that redundant loop. Media verification allocated an entire video for SHA-256; streaming preserves the digest. Attachment sources and proposed media techniques are listed in V46_MAINTENANCE_GUIDE.md; no foreign engine copied. Actual timing and integration tests pending exact-commit execution.
+
+
+## V74 Stage 1 - 2026-11-28
+Uniform spline with unequal straight spans overshot (measured 101.4812 px instead of 100); centripetal tangents fixed it. Radius-100 closed spline relative length error 7.87e-8. Ideal swept nib with supersample mask and integer compositing: 17 targeted tests OK on Windows/Python 3.12.10. No real nib reference photo or full-suite certification. See living_pen/README.md for sources and repeatable checks.
+
+## Living Pen Academy — 2026-11-28
+Owner requested teaching drawing as human lessons. Proposed original parametric front-view eye grammar: normalized landmarks, ordered upper/lower lids, iris, pupil, lid fold and lashes; compile into existing qalam stroke schema. Geometry is an illustrative teaching scaffold, not a learned anatomy model or copied book content. Validate containment, progression, determinism and explicit export approval; artistic review and source-grounded anatomy curriculum remain pending.
+
+| 2026-11-29 | حفظ طريقة الرسم القصصي كمسار أساسي قابل للإعادة | PR #83 وتجربة 39,382 ضربة | توحيد التحليل والطبقات وخطة الضربات والتحقق | قيد الاختبار | حفظ خطة محلية وإعادة رسمها بلا مرجع، مع إبقاء طرق القلم الأصلية | test_story_workflow.py |
+
+| 2026-11-29 | Japanese vector, embroidery and soft visual rules | Owner source notes; SATySFi, Pa++ern, Viscuit, HSP, Kuin | Native adaptive curves, stitch spacing, bounded local motion | قيد الاختبار | Original code; no external interpreter | test_japanese_art.py |
+
+| 2026-11-29 | Living Pen startup dependencies | Native CLI and global language ledger | Required runtime check, approved isolated install, optional tool inventory | Candidate | No implicit global install or research runtime requirement | test_pen_bootstrap.py |
+
+| 2026-11-29 | Reference video repaint | Local paint_video prototype, five native brush passes | Deterministic candidate order and accelerated swept nib; preserve input motion and audio | Candidate | Add approved bounded video CLI, exact frame-count QA; no independent animation | test_video_repaint.py |
+
+| 2026-11-29 | Unified procedural/reference painting pipeline | Deep Research engineering review, existing Magic Ink motion + Japanese art + attached motion + video repaint | Reuse native brush backend for generated rig guides, expose bounded typed scene and unified route, preserve original modules | Candidate | Test deterministic guide, native IK, attached ornament, exact video frame count and approval | test_pen_fusion_runtime.py |
+
+## V69 source review
+V34 previously guessed timings/selected clips; fast-reel selected seeks and looped short sources; VN V47 is read-only; V65 excludes dua. Explicit source/audio/caption bindings and staged digests now block unsupported plans. The V67 lexical ranker was evaluated on 32 synthetic bilingual questions with explicit gold paths; see V69_KNOWLEDGE_EVAL.json.

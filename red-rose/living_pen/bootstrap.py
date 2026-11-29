@@ -85,7 +85,7 @@ def guarded(handler):
         if not getattr(args,'approve_write',False):
             return handler(args)
         try:
-            profile='repaint' if getattr(args,'pen_action',None)=='video-repaint' else 'core'
+            profile='repaint' if (getattr(args,'pen_action',None)=='video-repaint' or (getattr(args,'pen_action',None)=='fusion' and getattr(args,'mode',None) in ('scene','reference-video'))) else 'core'
             state=prepare(profile,getattr(args,'install_missing',False),
                           getattr(args,'approve_install',False),False)
             if not state['ready']:

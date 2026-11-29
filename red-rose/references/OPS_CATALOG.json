@@ -333,6 +333,15 @@
       "summary": "Network (coded, untested): allow-listed HTTPS pages/files/crawl/links, robots and rate limits, yt-dlp for owned or licensed media, GitHub repo info; every connection needs --approve-write",
       "write": 6
     },
+    "pen.fusion": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "pen.fusion",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Unified native scene, reference repaint, media and motion workflows",
+      "write": 1
+    },
     "pen.scene": {
       "effect": "write",
       "kind": "flat",
@@ -605,9 +614,9 @@
     }
   },
   "counts": {
-    "adapters": 67,
-    "entries": 385,
-    "flat_adapters": 25,
+    "adapters": 68,
+    "entries": 386,
+    "flat_adapters": 26,
     "module_adapters": 42,
     "module_ops": 360
   },
@@ -26010,6 +26019,81 @@
       "static_label": "needs_input",
       "sub_catalogue": null,
       "summary": "Read work_dir/sources.jsonl (written by the network ops) and return the latest records."
+    },
+    "pen.fusion": {
+      "adapter": "pen.fusion",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.fusion",
+      "keywords": [
+        "fusion",
+        "pen"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "pen.fusion",
+      "name_en": "pen.fusion",
+      "needs": {
+        "db": false,
+        "files": [
+          "source"
+        ],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": null,
+          "name": "mode",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "auto"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "source",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Unified native scene, reference repaint, media and motion workflows"
     },
     "pen.scene": {
       "adapter": "pen.scene",
