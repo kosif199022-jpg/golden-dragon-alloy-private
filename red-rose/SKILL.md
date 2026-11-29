@@ -283,3 +283,6 @@ For reference-guided painting use `living_pen/PRIMARY_DRAWING_METHOD.md` and `ro
 
 ## الحبر السحري — Magic Ink (owner decision)
 Use `living_pen/MAGIC_INK.md` and the existing `pen draw` reference-painting workflow for this named style. `pen magic-ink` exports tested 2.5D pose plans, not finished videos. Preserve source/approval gates and require visual sample review before claiming rendered quality.
+
+## Living Pen startup — Global Bootstrap
+Before drawing, follow `living_pen/BOOTSTRAP.md`. Native pen actions check essential imports automatically. Use `pen bootstrap` to inspect optional profiles; install missing wheels only in an isolated environment with explicit `--approve-install`. Never block core drawing on unintegrated research runtimes or bypass previous approval gates.

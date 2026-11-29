@@ -136,3 +136,6 @@ def register(sub):
         command.add_argument("--out",required=True)
         command.add_argument("--approve-write",action="store_true")
         command.set_defaults(ext_func=handle)
+
+    from .bootstrap import register as register_bootstrap
+    register_bootstrap(p, actions)
