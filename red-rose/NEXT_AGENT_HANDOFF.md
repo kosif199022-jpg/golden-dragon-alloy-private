@@ -336,3 +336,6 @@ Native motion_school.py, test_pen_motion_school.py and `rose.py pen motion PLAN.
 
 ## 2026-11-29 — primary drawing checkpoint
 Branch `red-rose-pen-primary-method` based on PR #83 head `6ec48024f6903d60305fe0af1dbeda3507a0c83e`. New `living_pen/story_workflow.py`, `story_commands.py`, `PRIMARY_DRAWING_METHOD.md`, `test_story_workflow.py`, `test_story_commands.py`; CLI registration and skill instructions updated. Exact tested blobs and measured sample receipt in guide. First command: `python -m unittest test_story_painter test_story_workflow test_story_commands -v` (18 local passed). Full repository CI and integrated CLI pending; do not merge before gates. Next: structured scene construction, semantic layers and pressure paths. Prior PRs #79/#82/#83 not main.
+
+## Magic Ink V6 checkpoint
+Branch red-rose-magic-ink-v6 based on fa825b426fb8db642ecaac55e2c22e8c11ffd0fb. Style registry, motion-plan CLI and six focused tests added. Source blob 297306aec0072d7225ef733900ea206e1234cc6e, tests 5201a258ae20057133ad5dc0a6324125c3515773 (repository import path). Run `python -m unittest test_magic_ink -v`, exact-head CI and visual review. Do not report full video renderer or stable main promotion while V69 gate and other release blockers remain.
