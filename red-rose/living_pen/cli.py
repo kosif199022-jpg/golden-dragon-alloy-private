@@ -16,7 +16,12 @@ def handle(args):
         if out.exists():
             raise FileExistsError(str(out))
         action = getattr(args, "pen_action", "stroke")
-        if action == "lesson":
+        if action == "story":
+            from PIL import Image
+            from .story_painter import paint_reference
+            with Image.open(args.image) as reference:
+                image, _, _ = paint_reference(reference, max_side=args.max_side)
+        elif action == "lesson":
             if getattr(args, "topic", "eye") == "eye":
                 from .academy import eye_spec
                 spec = eye_spec(args.step, args.gaze)
@@ -70,7 +75,7 @@ def handle(args):
         if action == "media":
             from .global_media import render_media
             image = render_media(spec)
-        else:
+        elif action != "story":
             image = render_spec(spec)
         data = png_bytes(image)
         with out.open("xb") as f:
@@ -118,7 +123,10 @@ def register(sub):
     delta.add_argument("spec")
     japan = actions.add_parser("japan", help="compile Japanese/Arabic bounded pen notation")
     japan.add_argument("spec")
-    for command in (trace,teacher,exercise,motion,delta,japan):
+    story = actions.add_parser("story", help="paint a local reference with multiscale soft brush marks")
+    story.add_argument("image")
+    story.add_argument("--max-side",type=int,default=640)
+    for command in (trace,teacher,exercise,motion,delta,japan,story):
         command.add_argument("--out",required=True)
         command.add_argument("--approve-write",action="store_true")
         command.set_defaults(ext_func=handle)
