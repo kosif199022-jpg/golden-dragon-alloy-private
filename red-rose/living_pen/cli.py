@@ -20,6 +20,9 @@ def handle(args):
             if getattr(args, "topic", "eye") == "eye":
                 from .academy import eye_spec
                 spec = eye_spec(args.step, args.gaze)
+            elif args.topic in ("figure", "hand", "two-point"):
+                from .figure_school import figure_spec
+                spec = figure_spec(args.topic, args.step)
             else:
                 from .construction_school import construction_spec
                 spec = construction_spec(args.topic, args.step)
@@ -95,7 +98,7 @@ def register(sub):
     stroke.add_argument("--approve-write", action="store_true")
     stroke.set_defaults(ext_func=handle)
     lesson = actions.add_parser("lesson", help="render an Academy lesson")
-    lesson.add_argument("topic", choices=["eye","nose","mouth","ear","face"])
+    lesson.add_argument("topic", choices=["eye","nose","mouth","ear","face","figure","hand","two-point"])
     lesson.add_argument("--step", type=int, default=6, choices=range(1,7))
     lesson.add_argument("--gaze", type=float, default=0.0)
     lesson.add_argument("--out", required=True)
