@@ -23,7 +23,9 @@ class V43IntegrationTests(unittest.TestCase):
         self.assertIn("intelligence.fusion",REGISTRY)
         self.assertEqual(REGISTRY["intelligence.fusion"][1],"read")
         self.assertNotIn("intelligence.fusion",CODED_UNTESTED)
-        self.assertEqual(len(REGISTRY),65)
+        self.assertEqual(len(REGISTRY),67)
+        self.assertEqual(REGISTRY['pen.scene'][1], 'write')
+        self.assertEqual(REGISTRY['pen.video_repaint'][1], 'write')
         self.assertEqual(len(OPS),7)
 
     def test_actual_reel_dispatch_and_audit(self):

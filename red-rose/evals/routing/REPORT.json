@@ -1,6 +1,6 @@
 {
-  "freeze_total_sha256": "24e479a946754abbbb989bfd0d9a512ad00f649044a36bab52e11c812d4e4849",
-  "runs": 9,
+  "freeze_total_sha256": "7191abd3f7f3f287dc55ba28a753a8508d97c2363bac3d97468957fa91ef6cc6",
+  "runs": 10,
   "tier": "measured",
   "abstain_recall_min": 0.8,
   "abstain_precision_min": 0.8,
@@ -185,7 +185,7 @@
     },
     "layout_exact": 12
   },
-  "route_p95_ms": 1.718,
+  "route_p95_ms": 10.648,
   "labeller_agreement": {
     "value": 1.0,
     "source": "frozen-set workflow stats: agreed_directly 160 of 160 (recorded, not re-measured by run_eval)"

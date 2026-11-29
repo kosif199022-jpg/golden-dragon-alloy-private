@@ -109,7 +109,14 @@ def run(args):
         from .render import png_bytes
         if args.spec.stat().st_size > 2_000_000 or args.out.suffix.lower() not in (".png", ".mp4"):
             raise ValueError("expected bounded JSON input and PNG or MP4 output")
-        scene = LivingPen(json.loads(args.spec.read_text(encoding="utf-8")))
+        spec = json.loads(args.spec.read_text(encoding="utf-8"))
+        if isinstance(spec, dict) and "timeline" not in spec and "fps" in spec and "frames" in spec:
+            if args.reference is not None:
+                raise ValueError("procedural scene does not accept a reference image")
+            from .unified_scene import LivingPenScene, export
+            print(json.dumps(export(LivingPenScene(spec), args.out, True, args.frame)))
+            return 0
+        scene = LivingPen(spec)
         reference = None
         if args.reference:
             import numpy as np

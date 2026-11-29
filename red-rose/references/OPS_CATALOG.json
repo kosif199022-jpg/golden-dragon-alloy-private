@@ -333,6 +333,24 @@
       "summary": "Network (coded, untested): allow-listed HTTPS pages/files/crawl/links, robots and rate limits, yt-dlp for owned or licensed media, GitHub repo info; every connection needs --approve-write",
       "write": 6
     },
+    "pen.scene": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "pen.scene",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Native original scene with persistent strokes and Magic Ink bone-local motion",
+      "write": 1
+    },
+    "pen.video_repaint": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "pen.video_repaint",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Reference-driven five-pass local video repaint; original motion retained",
+      "write": 1
+    },
     "physics.simulate": {
       "effect": "read",
       "kind": "module",
@@ -587,9 +605,9 @@
     }
   },
   "counts": {
-    "adapters": 65,
-    "entries": 383,
-    "flat_adapters": 23,
+    "adapters": 67,
+    "entries": 385,
+    "flat_adapters": 25,
     "module_adapters": 42,
     "module_ops": 360
   },
@@ -25992,6 +26010,155 @@
       "static_label": "needs_input",
       "sub_catalogue": null,
       "summary": "Read work_dir/sources.jsonl (written by the network ops) and return the latest records."
+    },
+    "pen.scene": {
+      "adapter": "pen.scene",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.scene",
+      "keywords": [
+        "pen",
+        "scene"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "pen.scene",
+      "name_en": "pen.scene",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": null,
+          "name": "spec",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "auto"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        },
+        {
+          "choices": null,
+          "default": 0,
+          "name": "frame",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Native original scene with persistent strokes and Magic Ink bone-local motion"
+    },
+    "pen.video_repaint": {
+      "adapter": "pen.video_repaint",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.video_repaint",
+      "keywords": [
+        "pen",
+        "repaint",
+        "video"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "pen.video_repaint",
+      "name_en": "pen.video_repaint",
+      "needs": {
+        "db": false,
+        "files": [
+          "source"
+        ],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": null,
+          "name": "source",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        },
+        {
+          "choices": null,
+          "default": 17,
+          "name": "seed",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Reference-driven five-pass local video repaint; original motion retained"
     },
     "physics.simulate.cloth": {
       "adapter": "physics.simulate",
