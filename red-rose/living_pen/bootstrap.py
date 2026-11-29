@@ -12,11 +12,12 @@ PACKAGES = {
     'scipy': 'scipy>=1.11,<2', 'cv2': 'opencv-python-headless>=4.8,<5',
     'cairosvg': 'CairoSVG>=2.7,<3', 'svgpathtools': 'svgpathtools>=1.6,<2',
     'skia': 'skia-python>=87,<200', 'shapely': 'shapely>=2,<3',
-    'taichi': 'taichi>=1.7,<2',
+    'taichi': 'taichi>=1.7,<2', 'numba': 'numba>=0.61,<1',
 }
 PROFILES = {
     'core': ('numpy', 'PIL'), 'motion': ('numpy', 'PIL', 'scipy', 'cv2'),
     'video': ('numpy', 'PIL', 'scipy', 'cv2'),
+    'repaint': ('numpy', 'PIL', 'cv2', 'numba'),
     'vector': ('numpy', 'PIL', 'cairosvg', 'svgpathtools', 'skia', 'shapely'),
     'physics': ('numpy', 'PIL', 'taichi'),
 }
@@ -47,8 +48,8 @@ def report(profile='core', inventory=True):
     if profile not in PROFILES:
         raise ValueError('unknown dependency profile')
     modules = {n: probe(n) for n in PROFILES[profile]}
-    tools = {n: any(shutil.which(p) for p in aliases) for n, aliases in TOOLS.items()} if inventory or profile == 'video' else {}
-    missing_tools = [n for n in ('ffmpeg', 'ffprobe') if not tools.get(n)] if profile == 'video' else []
+    tools = {n: any(shutil.which(p) for p in aliases) for n, aliases in TOOLS.items()} if inventory or profile in ('video', 'repaint') else {}
+    missing_tools = [n for n in ('ffmpeg', 'ffprobe') if not tools.get(n)] if profile in ('video', 'repaint') else []
     return dict(profile=profile, python=sys.version.split()[0],
                 isolated=sys.prefix != sys.base_prefix, modules=modules,
                 optional_tools=tools, missing_required_tools=missing_tools,
@@ -84,7 +85,8 @@ def guarded(handler):
         if not getattr(args,'approve_write',False):
             return handler(args)
         try:
-            state=prepare('core',getattr(args,'install_missing',False),
+            profile='repaint' if getattr(args,'pen_action',None)=='video-repaint' else 'core'
+            state=prepare(profile,getattr(args,'install_missing',False),
                           getattr(args,'approve_install',False),False)
             if not state['ready']:
                 print(json.dumps(dict(ok=False,error='Living Pen dependencies unavailable; run pen bootstrap',**state)))
