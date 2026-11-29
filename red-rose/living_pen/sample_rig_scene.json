@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "style": "magic_ink",
+  "width": 96,
+  "height": 128,
+  "timeline": {
+    "fps": 12,
+    "frames": 24
+  },
+  "layers": [
+    {
+      "kind": "rig",
+      "clip": "stretch",
+      "origin": [
+        48,
+        4
+      ],
+      "scale": 0.25,
+      "strokes": [
+        {
+          "id": "neck",
+          "bone": [
+            "pelvis",
+            "neck"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        },
+        {
+          "id": "head",
+          "bone": [
+            "neck",
+            "head"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        },
+        {
+          "id": "left_knee",
+          "bone": [
+            "left_hip",
+            "left_knee"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        },
+        {
+          "id": "left_ankle",
+          "bone": [
+            "left_knee",
+            "left_ankle"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        },
+        {
+          "id": "left_elbow",
+          "bone": [
+            "left_shoulder",
+            "left_elbow"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        },
+        {
+          "id": "left_wrist",
+          "bone": [
+            "left_elbow",
+            "left_wrist"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        },
+        {
+          "id": "right_knee",
+          "bone": [
+            "right_hip",
+            "right_knee"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        },
+        {
+          "id": "right_ankle",
+          "bone": [
+            "right_knee",
+            "right_ankle"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        },
+        {
+          "id": "right_elbow",
+          "bone": [
+            "right_shoulder",
+            "right_elbow"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        },
+        {
+          "id": "right_wrist",
+          "bone": [
+            "right_elbow",
+            "right_wrist"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brush": {
+            "medium": "ink",
+            "radius": 1.2,
+            "pigment": [
+              22,
+              32,
+              63
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
