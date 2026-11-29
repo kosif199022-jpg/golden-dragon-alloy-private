@@ -348,3 +348,24 @@ The existing `intelligence.fusion` native adapter now also supports `reel_rhythm
 
 ### Living Pen: Magic Ink video repaint
 See [VIDEO_REPAINT.md](living_pen/VIDEO_REPAINT.md) for the approved local five-pass repaint CLI, dependency profile, frame-count checks and limitations. Reference supplies the original movement; this is not independent animation generation.
+
+
+## 2026-11-29 — Unified Living Pen scene development checkpoint
+
+Base: 58ab3dd346b082d77f15524e2e23669a2363d342 (PR #88 head), 24 commits ahead of PR #85 and zero behind. No legacy runtime, third-party code, private media or new dependencies added. This is a development candidate, not a stable release.
+
+- New `living_pen/unified_scene.py`: bounded version-1 scene, unique stable stroke/layer/rig IDs, depth order, native Catmull-Rom stroke sampling, existing swept nib and six pigment presets, bone-local transforms driven by existing Magic Ink choreography, procedural moon/rain, camera translation, PNG or independent silent MP4 export with no-overwrite and approval gate. Video export verifies frame count, dimensions and full decode; mean frame difference is not motion-compensated flicker.
+- `living_pen/sample_unified_scene.json`: synthetic rainy scene (not production artwork).
+- `test_unified_scene.py`: six focused tests authored; no test pass or CI claimed before execution.
+- `living_pen/cli.py`, `capability_runtime.py`: native CLI and write adapter `pen.scene` registered; readiness covers core libraries, MP4 also requires ffmpeg/ffprobe. Existing video-repaint path retained untouched.
+- Last implementation commit before documentation: 15dfa9b03dc5a4bcf08689e04b46d8880bf543c1.
+
+From red-rose:
+```sh
+python -m unittest -v test_unified_scene
+python rose.py pen scene living_pen/sample_unified_scene.json --out scene.png --approve-write
+python rose.py pen scene living_pen/sample_unified_scene.json --out scene.mp4 --approve-write
+python -W error::ResourceWarning -m unittest discover -v
+```
+
+Pending: exact-head test/CI, visual review, V69/#78 schema reconciliation, main conflict resolution, correspondence across reference frames, general character rendering, semantic occlusion, advanced cloth/hair, GPU/native backend benchmarks, cross-platform verification, release ledger. Original-scene and reference-repaint still have different planners; do not describe as fully fused. No automatic merge.

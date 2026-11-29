@@ -1,0 +1,36 @@
+"""Exercise both explicit write adapters, not just their underlying functions."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from capability_runtime import REGISTRY, execute
+from rose import connect
+
+class PenRegistryIntegration(unittest.TestCase):
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.db=connect(Path(tmp.name)/'memory.sqlite3')
+        self.addCleanup(self.db.close)
+    def test_pen_scene_dispatch(self):
+        spec=json.loads((Path(__file__).parent/"living_pen"/"sample_unified_scene.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"scene.png"
+            params={"spec":spec,"output":str(out)}
+            self.assertEqual(REGISTRY["pen.scene"][1],"write")
+            self.assertEqual(execute(self.db,"pen.scene",params)["status"],"approval_required")
+            self.assertFalse(out.exists())
+            execute(self.db,"pen.scene",params,approve_write=True)
+            self.assertGreater(out.stat().st_size,0)
+            with self.assertRaises(ValueError):
+                execute(self.db,"pen.scene",params,approve_write=True)
+    def test_pen_repaint_dispatch_permissions(self):
+        with tempfile.TemporaryDirectory() as d:
+            src=Path(d)/"source.mp4"; src.write_bytes(b"fixture")
+            out=Path(d)/"existing.mp4"; out.write_bytes(b"original")
+            params={"source":str(src),"output":str(out)}
+            self.assertEqual(REGISTRY["pen.video_repaint"][1],"write")
+            self.assertEqual(execute(self.db,"pen.video_repaint",params)["status"],"approval_required")
+            with self.assertRaises(ValueError):
+                execute(self.db,"pen.video_repaint",params,approve_write=True)
+            self.assertEqual(out.read_bytes(),b"original")

@@ -139,5 +139,12 @@ def register(sub):
 
     from .video_repaint import register as register_video_repaint
     register_video_repaint(actions)
+    scene = actions.add_parser('scene', help='render versioned original scene with persistent strokes')
+    scene.add_argument('spec'); scene.add_argument('--out', required=True)
+    scene.add_argument('--frame', type=int, default=0); scene.add_argument('--approve-write', action='store_true')
+    def render_scene(args):
+        from .unified_scene import handle as run
+        return run(args)
+    scene.set_defaults(ext_func=render_scene)
     from .bootstrap import register as register_bootstrap
     register_bootstrap(p, actions)
