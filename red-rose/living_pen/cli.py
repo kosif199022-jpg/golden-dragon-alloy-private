@@ -94,6 +94,8 @@ def register(sub):
     actions = p.add_subparsers(dest="pen_action", required=True)
     from .story_commands import register as register_story
     register_story(actions)
+    from .magic_ink import register as register_magic_ink
+    register_magic_ink(actions)
     media = actions.add_parser("media", help="experimental local mixed-media renderer")
     media.add_argument("spec")
     media.add_argument("--out", required=True)
