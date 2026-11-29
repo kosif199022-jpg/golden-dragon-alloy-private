@@ -84,3 +84,5 @@ Owner requested teaching drawing as human lessons. Proposed original parametric 
 | 2026-11-29 | حفظ طريقة الرسم القصصي كمسار أساسي قابل للإعادة | PR #83 وتجربة 39,382 ضربة | توحيد التحليل والطبقات وخطة الضربات والتحقق | قيد الاختبار | حفظ خطة محلية وإعادة رسمها بلا مرجع، مع إبقاء طرق القلم الأصلية | test_story_workflow.py |
 
 | 2026-11-29 | Japanese vector, embroidery and soft visual rules | Owner source notes; SATySFi, Pa++ern, Viscuit, HSP, Kuin | Native adaptive curves, stitch spacing, bounded local motion | قيد الاختبار | Original code; no external interpreter | test_japanese_art.py |
+
+| 2026-11-29 | Living Pen startup dependencies | Native CLI and global language ledger | Required runtime check, approved isolated install, optional tool inventory | Candidate | No implicit global install or research runtime requirement | test_pen_bootstrap.py |
