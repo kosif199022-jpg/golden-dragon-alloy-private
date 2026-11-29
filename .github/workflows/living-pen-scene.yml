@@ -1,0 +1,28 @@
+name: Living Pen scene tests
+on:
+  pull_request:
+    paths:
+      - 'red-rose/living_pen/**'
+      - 'red-rose/test_*pen*.py'
+      - 'red-rose/test_video_repaint.py'
+      - 'red-rose/test_magic_ink.py'
+      - '.github/workflows/living-pen-scene.yml'
+jobs:
+  scene:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - if: runner.os == 'Windows'
+        run: choco install ffmpeg --yes --no-progress
+      - run: python -m pip install numpy pillow numba opencv-python-headless
+      - run: ffprobe -version
+      - working-directory: red-rose
+        run: python -m unittest -v test_magic_ink test_living_pen_scene test_video_repaint

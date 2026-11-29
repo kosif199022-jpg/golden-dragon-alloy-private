@@ -122,6 +122,8 @@ def main(argv=None):
     try:
         import rose_ext; rose_ext.load(sub)
     except Exception: pass
+    from living_pen.cli import register as register_pen
+    register_pen(sub)
     args=a.parse_args(argv)
     if hasattr(args,'ext_func'): raise SystemExit(args.ext_func(args))
     if args.command=='verify':

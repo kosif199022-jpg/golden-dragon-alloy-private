@@ -1,0 +1,9 @@
+# Attached motion — experimental native Living Pen module
+
+This is a bounded prototype of stage 6, not a completion of the preceding stages. It uses a bilinear cage to transform native Qalam stroke edges after minimum-jerk stroke reveal. It is inspired by the general idea of attaching marks to moving surfaces, not a port of Disney Meander, VEX, HyperFun, Slang or other external code.
+
+Interface: warp(points, bounds, corners), ease(t), footprint(stroke, nib, time, bounds, corners, density=2). Read-only numerical functions, NumPy and the existing Stroke/Qalam dependencies. Reject non-finite data, out-of-cage points and nonpositive corner Jacobians. No foreign runtime, network, paid API or file writes. Positive Jacobian at the four corners implies positivity throughout the bilinear patch. Affine cases are exact up to floating-point rounding, with L-infinity error tolerance 1e-12 in the local affine test; no general mesh solver or convergence guarantee is asserted.
+
+Local verification: 8 focused unit tests passed against the original Stroke/Qalam blob versions; module blob b14e52c27faed437fa298a7d5fda46c4f889cc07 and test blob afb0eb266cb9f7bcb9a7c85115f880fb507e811a. Reproduce from red-rose with python -m unittest test_pen_attached_motion -v. A local five-second rose sample using the existing Ruby-authored geometry was encoded at 720x1280, 24 fps, 120 frames; ffprobe and full FFmpeg decode passed. Flat fills and one bilinear cage only; no facial rig, occlusion handling, optical flow, multi-mesh ARAP or full flicker benchmark. Sample is not a production film. Full repository CI, CLI integration, owner sample review and previous-stage gates remain pending. Do not merge as a completed stage.
+
+Next: integrate a bounded multi-patch mesh and native renderer, then verify static-region jitter and occlusion before a production animation.
