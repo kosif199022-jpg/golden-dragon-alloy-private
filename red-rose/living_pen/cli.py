@@ -10,14 +10,57 @@ def handle(args):
         return 3
     try:
         from .render import render_spec, png_bytes
-        source, out = Path(args.spec), Path(args.out)
+        out = Path(args.out)
         if out.suffix.lower() != ".png":
             raise ValueError("output extension must be .png")
         if out.exists():
             raise FileExistsError(str(out))
-        if source.stat().st_size > 2_000_000:
-            raise ValueError("spec exceeds 2 MB")
-        spec = json.loads(source.read_text(encoding="utf-8-sig"))
+        action = getattr(args, "pen_action", "stroke")
+        if action == "lesson":
+            if getattr(args, "topic", "eye") == "eye":
+                from .academy import eye_spec
+                spec = eye_spec(args.step, args.gaze)
+            else:
+                from .construction_school import construction_spec
+                spec = construction_spec(args.topic, args.step)
+        elif action == "exercise":
+            if args.topic in ("perspective-box","value-scale"):
+                from .optics_school import optics_spec
+                spec = optics_spec(args.topic)
+            else:
+                from .training_school import exercise_spec
+                spec = exercise_spec(args.topic)
+        elif action == "trace":
+            from PIL import Image
+            from .trace_school import trace_spec
+            with Image.open(args.image) as source:
+                spec = trace_spec(source, threshold=args.threshold, spacing=args.spacing)
+        elif action == "delta":
+            from .delta_school import delta_plan
+            from .description_plan import compile_plan
+            source = Path(args.spec)
+            if source.stat().st_size > 2_000_000:
+                raise ValueError("delta file exceeds 2 MB")
+            spec = compile_plan(**delta_plan(**json.loads(source.read_text(encoding="utf-8-sig"))))
+        elif action == "motion":
+            from .motion_school import motion_plan
+            from .description_plan import compile_plan
+            source = Path(args.spec)
+            if source.stat().st_size > 2_000_000:
+                raise ValueError("motion file exceeds 2 MB")
+            spec = compile_plan(**motion_plan(**json.loads(source.read_text(encoding="utf-8-sig"))))
+        elif action == "teacher":
+            from .description_plan import compile_plan
+            source = Path(args.spec)
+            if source.stat().st_size > 2_000_000:
+                raise ValueError("plan exceeds 2 MB")
+            plan = json.loads(source.read_text(encoding="utf-8-sig"))
+            spec = compile_plan(**plan)
+        else:
+            source = Path(args.spec)
+            if source.stat().st_size > 2_000_000:
+                raise ValueError("spec exceeds 2 MB")
+            spec = json.loads(source.read_text(encoding="utf-8-sig"))
         image = render_spec(spec)
         data = png_bytes(image)
         with out.open("xb") as f:
@@ -39,3 +82,26 @@ def register(sub):
     stroke.add_argument("--out", required=True)
     stroke.add_argument("--approve-write", action="store_true")
     stroke.set_defaults(ext_func=handle)
+    lesson = actions.add_parser("lesson", help="render an Academy lesson")
+    lesson.add_argument("topic", choices=["eye","nose","mouth","ear","face"])
+    lesson.add_argument("--step", type=int, default=6, choices=range(1,7))
+    lesson.add_argument("--gaze", type=float, default=0.0)
+    lesson.add_argument("--out", required=True)
+    lesson.add_argument("--approve-write", action="store_true")
+    lesson.set_defaults(ext_func=handle)
+    trace = actions.add_parser("trace", help="trace contours of a local approved image")
+    trace.add_argument("image")
+    trace.add_argument("--threshold",type=int,default=128)
+    trace.add_argument("--spacing",type=int,default=4)
+    teacher = actions.add_parser("teacher", help="render a structured teacher plan")
+    teacher.add_argument("spec")
+    exercise = actions.add_parser("exercise", help="render a native drawing exercise")
+    exercise.add_argument("topic",choices=["box","gesture","line-control","perspective-box","value-scale"])
+    motion = actions.add_parser("motion", help="render relative pen commands")
+    motion.add_argument("spec")
+    delta = actions.add_parser("delta", help="render relative dx,dy,pen triples")
+    delta.add_argument("spec")
+    for command in (trace,teacher,exercise,motion,delta):
+        command.add_argument("--out",required=True)
+        command.add_argument("--approve-write",action="store_true")
+        command.set_defaults(ext_func=handle)
