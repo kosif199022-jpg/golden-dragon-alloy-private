@@ -88,3 +88,5 @@ Owner requested teaching drawing as human lessons. Proposed original parametric 
 | 2026-11-29 | Living Pen startup dependencies | Native CLI and global language ledger | Required runtime check, approved isolated install, optional tool inventory | Candidate | No implicit global install or research runtime requirement | test_pen_bootstrap.py |
 
 | 2026-11-29 | Reference video repaint | Local paint_video prototype, five native brush passes | Deterministic candidate order and accelerated swept nib; preserve input motion and audio | Candidate | Add approved bounded video CLI, exact frame-count QA; no independent animation | test_video_repaint.py |
+
+| 2026-11-29 | Unified procedural/reference painting pipeline | Deep Research engineering review, existing Magic Ink motion + Japanese art + attached motion + video repaint | Reuse native brush backend for generated rig guides, expose bounded typed scene and unified route, preserve original modules | Candidate | Test deterministic guide, native IK, attached ornament, exact video frame count and approval | test_pen_fusion_runtime.py |

@@ -348,3 +348,6 @@ Branch `red-rose-pen-bootstrap` based on PR #86. Added `living_pen/bootstrap.py`
 
 ## Magic Ink video repaint checkpoint
 Native `living_pen/video_repaint.py`, `test_video_repaint.py`, `living_pen/VIDEO_REPAINT.md`, CLI + bootstrap repaint profile + explicit capability registry. Run `python -m unittest test_video_repaint -v` then approved `python rose.py pen video-repaint INPUT.mp4 --out NEW.mp4 --approve-write`. Reference-driven only; no private media included. Source prototype demonstration is not exact-head QA. Pending new branch CI, full regression, previous release blockers and manifest/ledger reconciliation before main promotion.
+
+## Unified Living Pen runtime checkpoint
+See `living_pen/FUSION_RUNTIME.md`. Seven-mode native `pen fusion` and `pen.fusion` registry route, sample scene and focused tests. 39/39 local tests; 72-frame procedural sample independently decoded, 1,650,729 marks. Full overlapping baseline regression failed (15 failures, 1 error, 3 skips); exact-head full regression and release ledger/freeze reconciliation pending. Preserve V69 gates; no main merge.

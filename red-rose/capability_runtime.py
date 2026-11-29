@@ -96,6 +96,7 @@ from fusion_studio_v20 import greatcircle, plan as fusion_plan, frame_svg as fus
 
 # Each item has a concrete in-process implementation and a narrow allowed effect.
 REGISTRY = {
+ 'pen.fusion': ('Unified native scene, reference repaint, media and motion workflows', 'write', 'numpy, Pillow; optional OpenCV, Numba, FFmpeg, FFprobe for video'),
  'pen.video_repaint': ('Reference-driven five-pass local video repaint; original motion retained', 'write', 'numpy, opencv, numba, Pillow, ffmpeg, ffprobe'),
  'intelligence.fusion': ('Read-only 12-organ app readiness, 9-stage evidence gates, paired heldout evaluation, 30fps reel storyboard audit and deterministic beat lookup', 'read', 'builtin'),
  'reel.motion': ('Original SVG Abu Cap lion/ladder 22-second motion plan, frame poses and SVG previews; no media embedded', 'read', 'builtin'),
@@ -422,6 +423,10 @@ def execute(db, capability, params, *, approve_write=False):
                         'detail':'Use --approve-write after reviewing output destination; nothing executed.'}
             inner['approve_write']=True
         output=module.run(op,inner)
+    elif capability=='pen.fusion':
+        _guard_keys(params,('mode','source','output'),('mode','source','output'))
+        from living_pen.fusion_runtime import run
+        output=run(params['mode'],params['source'],params['output'],approved=True)
     elif capability=='pen.video_repaint':
         _guard_keys(params,('source','output','seed'),('source','output'))
         from living_pen.video_repaint import repaint

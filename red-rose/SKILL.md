@@ -289,3 +289,6 @@ Before drawing, follow `living_pen/BOOTSTRAP.md`. Native pen actions check essen
 
 ## Living Pen video repaint / إعادة رسم الفيديو
 For an approved local reference video, use `python rose.py pen video-repaint INPUT.mp4 --out NEW.mp4 --approve-write`; see `living_pen/VIDEO_REPAINT.md`. Check `pen bootstrap --profile repaint` first. Preserve original motion and first audio track, do not claim independent animation or upload private assets. Require explicit write approval and exact frame-count/decode QA.
+
+## Native Living Pen Fusion (experimental)
+Use `pen fusion` for approved native still/video/motion/scene workflows; see `living_pen/FUSION_RUNTIME.md`. A generated guide is repainted, not a full character generator. Preserve all earlier routes, privacy and release gates; no stable-main claim.
