@@ -1,0 +1,10 @@
+{
+  "schema": "living-pen/fusion-v1",
+  "width": 360,
+  "height": 640,
+  "seconds": 3,
+  "fps": 24,
+  "clip": "sway",
+  "seed": 17,
+  "rain": 0.45
+}

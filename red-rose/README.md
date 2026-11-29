@@ -348,3 +348,6 @@ The existing `intelligence.fusion` native adapter now also supports `reel_rhythm
 
 ### Living Pen: Magic Ink video repaint
 See [VIDEO_REPAINT.md](living_pen/VIDEO_REPAINT.md) for the approved local five-pass repaint CLI, dependency profile, frame-count checks and limitations. Reference supplies the original movement; this is not independent animation generation.
+
+### Living Pen Fusion (experimental)
+See [FUSION_RUNTIME.md](living_pen/FUSION_RUNTIME.md) for the unified seven-mode CLI, sample procedural scene, measured QA and release blockers.
