@@ -286,3 +286,6 @@ Use `living_pen/MAGIC_INK.md` and the existing `pen draw` reference-painting wor
 
 ## Living Pen startup — Global Bootstrap
 Before drawing, follow `living_pen/BOOTSTRAP.md`. Native pen actions check essential imports automatically. Use `pen bootstrap` to inspect optional profiles; install missing wheels only in an isolated environment with explicit `--approve-install`. Never block core drawing on unintegrated research runtimes or bypass previous approval gates.
+
+## Living Pen video repaint / إعادة رسم الفيديو
+For an approved local reference video, use `python rose.py pen video-repaint INPUT.mp4 --out NEW.mp4 --approve-write`; see `living_pen/VIDEO_REPAINT.md`. Check `pen bootstrap --profile repaint` first. Preserve original motion and first audio track, do not claim independent animation or upload private assets. Require explicit write approval and exact frame-count/decode QA.

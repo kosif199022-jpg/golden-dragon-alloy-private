@@ -137,5 +137,7 @@ def register(sub):
         command.add_argument("--approve-write",action="store_true")
         command.set_defaults(ext_func=handle)
 
+    from .video_repaint import register as register_video_repaint
+    register_video_repaint(actions)
     from .bootstrap import register as register_bootstrap
     register_bootstrap(p, actions)

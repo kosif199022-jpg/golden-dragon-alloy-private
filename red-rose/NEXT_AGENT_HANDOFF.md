@@ -345,3 +345,6 @@ Branch red-rose-magic-ink-japanese-art: `living_pen/japanese_art.py`, `test_japa
 
 ## Living Pen Global Bootstrap checkpoint
 Branch `red-rose-pen-bootstrap` based on PR #86. Added `living_pen/bootstrap.py`, `test_pen_bootstrap.py`, CLI registration and `living_pen/BOOTSTRAP.md`. Exact source/test blobs and eight focused local test results in guide. Run `python -m unittest test_pen_bootstrap -v` and `python rose.py pen bootstrap` first. Actual local core/motion/video imports succeeded; optional vector/physics missing packages. Network installer mocked, no real download attempted. Full CI and earlier #85/#86 regression failures plus #79 blockers still pending.
+
+## Magic Ink video repaint checkpoint
+Native `living_pen/video_repaint.py`, `test_video_repaint.py`, `living_pen/VIDEO_REPAINT.md`, CLI + bootstrap repaint profile + explicit capability registry. Run `python -m unittest test_video_repaint -v` then approved `python rose.py pen video-repaint INPUT.mp4 --out NEW.mp4 --approve-write`. Reference-driven only; no private media included. Source prototype demonstration is not exact-head QA. Pending new branch CI, full regression, previous release blockers and manifest/ledger reconciliation before main promotion.
