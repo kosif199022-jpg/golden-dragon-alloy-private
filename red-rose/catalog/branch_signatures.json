@@ -221,6 +221,46 @@
         "type": "auto"
       }
     },
+    "pen.scene": {
+      "frame": {
+        "choices": null,
+        "default": 0,
+        "required": false,
+        "type": "integer"
+      },
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "spec": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "auto"
+      }
+    },
+    "pen.video_repaint": {
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "seed": {
+        "choices": null,
+        "default": 17,
+        "required": false,
+        "type": "integer"
+      },
+      "source": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      }
+    },
     "qa.trace": {
       "question_id": {
         "choices": null,

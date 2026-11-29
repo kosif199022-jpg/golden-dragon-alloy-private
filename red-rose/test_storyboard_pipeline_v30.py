@@ -35,7 +35,9 @@ class V30BridgeTests(unittest.TestCase):
         self.assertEqual(OPS,("compile","render"))
         self.assertEqual(EFFECTS,{"compile":"read","render":"write"})
         self.assertEqual(REGISTRY["storyboard.pipeline"][1],"mixed")
-        self.assertEqual(len(REGISTRY),65)
+        self.assertEqual(len(REGISTRY),67)
+        self.assertEqual(REGISTRY['pen.scene'][1], 'write')
+        self.assertEqual(REGISTRY['pen.video_repaint'][1], 'write')
 
     def test_compile_frame_exact_without_files(self):
         before={p.name for p in self.root.iterdir()}

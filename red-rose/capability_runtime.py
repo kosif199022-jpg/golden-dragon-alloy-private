@@ -96,6 +96,8 @@ from fusion_studio_v20 import greatcircle, plan as fusion_plan, frame_svg as fus
 
 # Each item has a concrete in-process implementation and a narrow allowed effect.
 REGISTRY = {
+ 'pen.scene': ('Native original scene with persistent strokes and Magic Ink bone-local motion', 'write', 'pen_scene'),
+ 'pen.video_repaint': ('Reference-driven five-pass local video repaint; original motion retained', 'write', 'pen_repaint'),
  'intelligence.fusion': ('Read-only 12-organ app readiness, 9-stage evidence gates, paired heldout evaluation, 30fps reel storyboard audit and deterministic beat lookup', 'read', 'builtin'),
  'reel.motion': ('Original SVG Abu Cap lion/ladder 22-second motion plan, frame poses and SVG previews; no media embedded', 'read', 'builtin'),
  'mind.audit': ('Original 9-step improvement gates, 12-organ self-report and held-out paired run comparison', 'read', 'builtin'),
@@ -330,7 +332,13 @@ ALIASES = {
 def list_capabilities():
     result=[]
     for ident,(description,effect,dependency) in REGISTRY.items():
-        if dependency == 'ffmpeg':ready = bool(shutil.which('ffmpeg') and shutil.which('ffprobe'))
+        if dependency == 'pen_scene':
+            from living_pen.bootstrap import report
+            ready=report('core',False)['ready']
+        elif dependency == 'pen_repaint':
+            from living_pen.bootstrap import report
+            ready=report('repaint',False)['ready']
+        elif dependency == 'ffmpeg':ready = bool(shutil.which('ffmpeg') and shutil.which('ffprobe'))
         elif dependency == 'pillow_cairosvg':
             try:
                 import cairosvg
@@ -421,6 +429,14 @@ def execute(db, capability, params, *, approve_write=False):
                         'detail':'Use --approve-write after reviewing output destination; nothing executed.'}
             inner['approve_write']=True
         output=module.run(op,inner)
+    elif capability=='pen.scene':
+        _guard_keys(params,('spec','output','frame'),('spec','output'))
+        from living_pen.unified_scene import LivingPenScene, export
+        output=export(LivingPenScene(params['spec']),params['output'],approved=True,frame=params.get('frame',0))
+    elif capability=='pen.video_repaint':
+        _guard_keys(params,('source','output','seed'),('source','output'))
+        from living_pen.video_repaint import repaint
+        output=repaint(params['source'],params['output'],approved=True,seed=params.get('seed',17))
     elif capability=='fusion.route':
         _guard_keys(params,('from','to','samples'),('from','to'))
         output=greatcircle(params['from'],params['to'],params.get('samples',25))

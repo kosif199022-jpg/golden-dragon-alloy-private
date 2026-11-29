@@ -302,3 +302,7 @@ Branch red-rose-v46-self-maintenance: rose_env.py snapshot, verify_media.py chun
 العيوب والمتبقي: لم يُعَد بناء محرك Maven Toon نفسه (مرجع فقط)؛ story_plan خطة بلا رندر؛ اختبار الكريدت يتخطّى لو مفيش خط عربي (RED_ROSE_TEST_ARABIC_FONT)
 أول أمر للوكيل التالي: cd red-rose && python -m unittest test_reel_craft_v56 -v && python rose.py describe reel.craft.credit_overlay
 ```
+
+
+## 2026-11-29 ? Main reconciliation of PR #92
+Preserve PR #91 scene timeline/reference schema and dispatch the procedural schema from PR #92 through the same pen scene command. Added explicit write adapters for original scene and reference video repaint, safety tests and catalogue regeneration. Both scene formats remain supported; no blanket merge of unrelated historical commits. Full regression and CI required before merging. GPU acceleration and advanced temporal stroke correspondence remain incomplete.
