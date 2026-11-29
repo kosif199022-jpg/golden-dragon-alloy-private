@@ -80,3 +80,5 @@ Uniform spline with unequal straight spans overshot (measured 101.4812 px instea
 
 ## Living Pen Academy — 2026-11-28
 Owner requested teaching drawing as human lessons. Proposed original parametric front-view eye grammar: normalized landmarks, ordered upper/lower lids, iris, pupil, lid fold and lashes; compile into existing qalam stroke schema. Geometry is an illustrative teaching scaffold, not a learned anatomy model or copied book content. Validate containment, progression, determinism and explicit export approval; artistic review and source-grounded anatomy curriculum remain pending.
+
+| 2026-11-29 | حفظ طريقة الرسم القصصي كمسار أساسي قابل للإعادة | PR #83 وتجربة 39,382 ضربة | توحيد التحليل والطبقات وخطة الضربات والتحقق | قيد الاختبار | حفظ خطة محلية وإعادة رسمها بلا مرجع، مع إبقاء طرق القلم الأصلية | test_story_workflow.py |
