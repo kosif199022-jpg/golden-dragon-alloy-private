@@ -339,3 +339,6 @@ Branch `red-rose-pen-primary-method` based on PR #83 head `6ec48024f6903d60305fe
 
 ## Magic Ink V6 checkpoint
 Branch red-rose-magic-ink-v6 based on fa825b426fb8db642ecaac55e2c22e8c11ffd0fb. Style registry, motion-plan CLI and six focused tests added. Source blob 297306aec0072d7225ef733900ea206e1234cc6e, tests 5201a258ae20057133ad5dc0a6324125c3515773 (repository import path). Run `python -m unittest test_magic_ink -v`, exact-head CI and visual review. Do not report full video renderer or stable main promotion while V69 gate and other release blockers remain.
+
+## Magic Ink Japanese art checkpoint
+Branch red-rose-magic-ink-japanese-art: `living_pen/japanese_art.py`, `test_japanese_art.py`, `living_pen/GLOBAL_LANGUAGE_LEDGER.md`, CLI registration and Magic Ink guide. Seven local focused tests passed on exact source/test blobs listed in ledger. Run `python -m unittest test_japanese_art -v`. Full exact-head CI and prior main release blockers remain pending. Do not claim foreign interpreters or full garment motion integrated.

@@ -12,3 +12,6 @@ Seven clips: idle, sway, side-step, arm-flow, stretch, squat, side-bend. Each pr
 
 ## What is not implemented
 JSON pose plans are not finished videos. General character skinning, automatic rig calibration, facial articulation, full turns, collision, music synchronization and physically simulated cloth remain future work. V5 local character-specific renderer was a separate experiment; its private texture and mark plan are not committed. No visual quality or studio-level claims from numeric tests. Catalogue status stays untested until a V6 rendered sample is reviewed. Preserve all prior approvals and mandatory dua runtime/font gates.
+
+## Japanese art extensions
+See `GLOBAL_LANGUAGE_LEDGER.md`. `pen japan-art` renders a native vector/stitch ornament with a bounded visual motion phase. This is a sample of shape-linked decoration, not a general clothing animation engine.
