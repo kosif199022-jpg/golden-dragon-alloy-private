@@ -342,3 +342,6 @@ Branch red-rose-magic-ink-v6 based on fa825b426fb8db642ecaac55e2c22e8c11ffd0fb. 
 
 ## Magic Ink Japanese art checkpoint
 Branch red-rose-magic-ink-japanese-art: `living_pen/japanese_art.py`, `test_japanese_art.py`, `living_pen/GLOBAL_LANGUAGE_LEDGER.md`, CLI registration and Magic Ink guide. Seven local focused tests passed on exact source/test blobs listed in ledger. Run `python -m unittest test_japanese_art -v`. Full exact-head CI and prior main release blockers remain pending. Do not claim foreign interpreters or full garment motion integrated.
+
+## Living Pen Global Bootstrap checkpoint
+Branch `red-rose-pen-bootstrap` based on PR #86. Added `living_pen/bootstrap.py`, `test_pen_bootstrap.py`, CLI registration and `living_pen/BOOTSTRAP.md`. Exact source/test blobs and eight focused local test results in guide. Run `python -m unittest test_pen_bootstrap -v` and `python rose.py pen bootstrap` first. Actual local core/motion/video imports succeeded; optional vector/physics missing packages. Network installer mocked, no real download attempted. Full CI and earlier #85/#86 regression failures plus #79 blockers still pending.
