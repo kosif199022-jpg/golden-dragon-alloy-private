@@ -90,3 +90,6 @@ Owner requested teaching drawing as human lessons. Proposed original parametric 
 | 2026-11-29 | Reference video repaint | Local paint_video prototype, five native brush passes | Deterministic candidate order and accelerated swept nib; preserve input motion and audio | Candidate | Add approved bounded video CLI, exact frame-count QA; no independent animation | test_video_repaint.py |
 
 | 2026-11-29 | Unified procedural/reference painting pipeline | Deep Research engineering review, existing Magic Ink motion + Japanese art + attached motion + video repaint | Reuse native brush backend for generated rig guides, expose bounded typed scene and unified route, preserve original modules | Candidate | Test deterministic guide, native IK, attached ornament, exact video frame count and approval | test_pen_fusion_runtime.py |
+
+## V69 source review
+V34 previously guessed timings/selected clips; fast-reel selected seeks and looped short sources; VN V47 is read-only; V65 excludes dua. Explicit source/audio/caption bindings and staged digests now block unsupported plans. The V67 lexical ranker was evaluated on 32 synthetic bilingual questions with explicit gold paths; see V69_KNOWLEDGE_EVAL.json.

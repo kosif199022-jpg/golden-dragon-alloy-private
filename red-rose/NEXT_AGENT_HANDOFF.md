@@ -351,3 +351,9 @@ Native `living_pen/video_repaint.py`, `test_video_repaint.py`, `living_pen/VIDEO
 
 ## Unified Living Pen runtime checkpoint
 See `living_pen/FUSION_RUNTIME.md`. Seven-mode native `pen fusion` and `pen.fusion` registry route, sample scene and focused tests. 39/39 local tests; 72-frame procedural sample independently decoded, 1,650,729 marks. Full overlapping baseline regression failed (15 failures, 1 error, 3 skips); exact-head full regression and release ledger/freeze reconciliation pending. Preserve V69 gates; no main merge.
+
+## V69 runtime dua gate and ranked search
+Read V69_RUNTIME_GUIDE.md. Runtime enforcement is now present at the named entrypoints; old generic dua plans without an explicit hashed asset/word timing contract fail before writes. VN remains analysis only and montage-code remains general-only. V69 search uses bilingual grouped lexical terms and path/title weighting; fixture results in V69_KNOWLEDGE_EVAL.json, not a private-corpus accuracy claim. Keep independent visual/audio, licensing and write gates. Never use alternate paths to evade a failed gate.
+
+## Release reconciliation checkpoint — 2026-11-29
+Actual merge of V69 runtime branch 8ff141a87c3129322447995400029cc174a33752 with unified pen 57084e47b106483908d84321eac436a5c6b49bf8 in red-rose-pen-release-reconcile. Resolved ten conflicts: combined six documentation sections, preserved both CLI registrations and kept existing routing FREEZE/REPORT pair unchanged pending a genuine rerun. Focused joint tests: 60 run, 59 passed, one skipped, zero failures/errors. This is a development merge, not a release. Remaining: PR #78 figure/stroke schema reconciliation, actual routing freeze and registry/catalogue regeneration, portable/full regression, exact-head CI and owner review. No main promotion until verified.

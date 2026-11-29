@@ -129,3 +129,6 @@ For conflicting aggregate figures use metric-reconcile with explicit definitions
 - Evidence from 82 real chats: a 978-line purchase invoice took 2 days (session expired at save, page reloads, no progress view).
 - Build fixes: seed built outside OneDrive in %TEMP%\samakhub_seed from the newest memory; deploy copies over files (no rmtree); installed copy updated by renaming files held by running MCP processes.
 - Tested: worker auto-login + show (live), lesson capture 7 phrases, job ledger on a memory copy, session_touch on an open page (live). Not tested: session_touch on a really expired session; menus by eye (screen access denied).
+
+## V69 runtime dua gate and ranked search
+Read V69_RUNTIME_GUIDE.md. Runtime enforcement is now present at the named entrypoints; old generic dua plans without an explicit hashed asset/word timing contract fail before writes. VN remains analysis only and montage-code remains general-only. V69 search uses bilingual grouped lexical terms and path/title weighting; fixture results in V69_KNOWLEDGE_EVAL.json, not a private-corpus accuracy claim. Keep independent visual/audio, licensing and write gates. Never use alternate paths to evade a failed gate.
