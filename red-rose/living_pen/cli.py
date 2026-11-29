@@ -90,8 +90,10 @@ def handle(args):
 
 
 def register(sub):
-    p = sub.add_parser("pen", help="Living Pen Stage 1: deterministic reed nib drawing")
+    p = sub.add_parser("pen", help="Living Pen: native drawing, academy and story painting")
     actions = p.add_subparsers(dest="pen_action", required=True)
+    from .story_commands import register as register_story
+    register_story(actions)
     media = actions.add_parser("media", help="experimental local mixed-media renderer")
     media.add_argument("spec")
     media.add_argument("--out", required=True)

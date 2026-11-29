@@ -71,3 +71,6 @@ Living Pen numerics follow Atkinson & Han (indexed locally as atkinson-han-numer
 
 ## V74 integration candidate — 2026-11-28
 Stage 1 native qalam code exists at b00d6479cd4f27e6f16254f2c1c4207f09356675; read living_pen/README.md and V74_INTEGRATION_LEDGER.md. Later stages are specifications, not execution-ready. Run exact-head tests and require owner sample review; preserve the separate V69 dua runtime gate branch until integrated and independently checked. For substantial work distill reusable verified methods, never raw chats or hidden reasoning.
+
+## Primary Living Pen drawing method — 2026-11-29
+Owner requested permanent reuse of the verified reference painting procedure. Read `living_pen/PRIMARY_DRAWING_METHOD.md`; use `pen draw`, save approved local plans, replay and verify, inspect all stages and video. Do not upload private reference or derived marks. Reference reconstruction is not autonomous scene creation. Preserve all previous gates; final-head CI and owner review pending.
