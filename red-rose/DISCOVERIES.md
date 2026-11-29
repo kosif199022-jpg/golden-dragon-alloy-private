@@ -86,3 +86,5 @@ Owner requested teaching drawing as human lessons. Proposed original parametric 
 | 2026-11-29 | Japanese vector, embroidery and soft visual rules | Owner source notes; SATySFi, Pa++ern, Viscuit, HSP, Kuin | Native adaptive curves, stitch spacing, bounded local motion | قيد الاختبار | Original code; no external interpreter | test_japanese_art.py |
 
 | 2026-11-29 | Living Pen startup dependencies | Native CLI and global language ledger | Required runtime check, approved isolated install, optional tool inventory | Candidate | No implicit global install or research runtime requirement | test_pen_bootstrap.py |
+
+| 2026-11-29 | Reference video repaint | Local paint_video prototype, five native brush passes | Deterministic candidate order and accelerated swept nib; preserve input motion and audio | Candidate | Add approved bounded video CLI, exact frame-count QA; no independent animation | test_video_repaint.py |
