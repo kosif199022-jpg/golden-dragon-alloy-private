@@ -74,3 +74,6 @@ Stage 1 native qalam code exists at b00d6479cd4f27e6f16254f2c1c4207f09356675; re
 
 ## Primary Living Pen drawing method — 2026-11-29
 Owner requested permanent reuse of the verified reference painting procedure. Read `living_pen/PRIMARY_DRAWING_METHOD.md`; use `pen draw`, save approved local plans, replay and verify, inspect all stages and video. Do not upload private reference or derived marks. Reference reconstruction is not autonomous scene creation. Preserve all previous gates; final-head CI and owner review pending.
+
+## Magic Ink V6 — 2026-11-29
+Owner named the storybook reference painting and soft movement style الحبر السحري. Native candidate `living_pen/magic_ink.py` exposes seven articulated motion clips; see `living_pen/MAGIC_INK.md`. Six focused local tests passed on exact module blob 297306aec0072d7225ef733900ea206e1234cc6e. General skinning/rendering and V69 runtime-gate reconciliation remain pending.
