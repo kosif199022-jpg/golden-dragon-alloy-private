@@ -280,3 +280,6 @@ For conflicting aggregate figures use metric-reconcile with explicit definitions
 
 ## Primary reference illustration method (owner decision 2026-11-29)
 For reference-guided painting use `living_pen/PRIMARY_DRAWING_METHOD.md` and `rose.py pen draw` first, with `pen story-plan` and `pen story-replay` for reproducible strokes and stage checks. Do not substitute an image generator. For independent scene construction use reviewed native teacher/academy paths; do not claim the reference painter infers anatomy or generates new scenes. Keep all mandatory dua gates, approvals and visual QA. Candidate branch until CI and owner review.
+
+## الحبر السحري — Magic Ink (owner decision)
+Use `living_pen/MAGIC_INK.md` and the existing `pen draw` reference-painting workflow for this named style. `pen magic-ink` exports tested 2.5D pose plans, not finished videos. Preserve source/approval gates and require visual sample review before claiming rendered quality.
