@@ -32,6 +32,7 @@ FAST_COMMANDS = {
     "borrow": "rose_borrow_v71",
     "direct": "rose_direct_v71",
     "pen": "living_pen",
+    "pen-math": "rose_pen_math_v75",
 }
 
 
