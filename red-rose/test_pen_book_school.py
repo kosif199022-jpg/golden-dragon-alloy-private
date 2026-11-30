@@ -117,6 +117,73 @@ class SchoolCliTests(unittest.TestCase):
         self.assertEqual(code, 0); self.assertEqual(res["lesson"]["id"], "FIG-07")
 
 
+
+class ThirdBatchTests(unittest.TestCase):
+    def test_new_books_teach_and_validate(self):
+        self.assertTrue(bs.validate_lessons())
+        self.assertGreaterEqual(len(bs.LESSONS), 180)
+        for book in ("enc", "hirata", "bible"):
+            self.assertGreaterEqual(sum(any(s["book"] == book for s in L["sources"]) for L in bs.LESSONS), 8)
+        ids = [r["id"] for r in bs.lessons_for("وش دهشة وايد ماسك بوكيه ورد")]
+        self.assertIn("CAR-17", ids)
+        self.assertIn("CAR-12", ids)
+
+    def test_surprise_keeps_mouth_smaller_than_eye(self):
+        from living_pen import cartoon_devices as cd
+        s0, s1 = cd.surprise(0), cd.surprise(1)
+        self.assertGreater(s1["eye_open"], s0["eye_open"])
+        self.assertLess(s1["pupil_scale"], 1)
+        self.assertGreater(s1["pupil_converge"], 0)
+        self.assertLess(s1["mouth_radius"], s1["eye_open"])
+        self.assertFalse(s1["teeth"])
+        with self.assertRaises(ValueError):
+            cd.surprise(1.5)
+
+    def test_action_lines_never_touch_the_form(self):
+        import math
+        from living_pen import cartoon_devices as cd
+        lines = cd.action_lines((100, 100), 40, 70, 12)
+        self.assertEqual(len(lines), 12)
+        lengths = set()
+        for a, b in lines:
+            self.assertGreater(math.dist(a, (100, 100)), 40)
+            self.assertLessEqual(math.dist(b, (100, 100)), 70 * 1.2)
+            lengths.add(round(math.dist(a, b), 2))
+        self.assertGreater(len(lengths), 6)
+        self.assertEqual(lines, cd.action_lines((100, 100), 40, 70, 12))
+        with self.assertRaises(ValueError):
+            cd.action_lines((0, 0), 50, 40)
+
+    def test_heart_splash_and_grip_geometry(self):
+        from living_pen import cartoon_devices as cd
+        h = cd.heart(0, 0, 32)
+        xs, ys = [p[0] for p in h], [p[1] for p in h]
+        self.assertAlmostEqual(max(xs), -min(xs), places=6)
+        self.assertGreater(max(ys), 0)                      # the point is below the centre (y grows downward)
+        self.assertLess(abs(xs[ys.index(max(ys))]), 1e-6)
+        arcs, alpha = cd.splash(10, 50, 8, .5)
+        self.assertEqual(len(arcs), 3)
+        self.assertTrue(all(p[1] <= 50 for arc in arcs for p in arc))   # nothing below the ground
+        self.assertAlmostEqual(alpha, .5)
+        g = cd.grip((0, 0), (0, 1), 20)
+        self.assertEqual(len(g), 4)
+        self.assertTrue(all(a[0] == 0 for a in g))          # fingers step along the stem
+        self.assertGreater(g[0][2], g[-1][2])               # and taper toward the little finger
+        self.assertGreater(g[0][2], 10)                     # each finger spans past the stem's half width
+
+    def test_focus_wash_raises_focus_score(self):
+        import numpy as np
+        from living_pen import cartoon_devices as cd
+        rng = np.random.default_rng(1)
+        img = rng.random((120, 90, 3)).astype(np.float32)
+        box = (30, 40, 60, 80)
+        before = cd.focus_score(img, box)
+        washed = cd.focus_wash(img, (45, 60), (18, 24), .6)
+        self.assertGreater(cd.focus_score(washed, box), before * 1.08)
+        self.assertTrue(np.allclose(washed[60, 45], img[60, 45]))      # the subject itself is untouched
+        with self.assertRaises(ValueError):
+            cd.focus_score(img, (0, 0, 90, 120))
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -20,7 +20,7 @@
 
 ## 2. المنهج: `living_pen/book_school.py`
 
-- **146 درس في 13 مسار:**
+- **180 درس في 13 مسار:**
   - الملاحظة
   - الظل والنور
   - اللون
@@ -196,3 +196,11 @@ python rose.py pen learn status [--table]   |   python rose.py pen learn next
 ## 5. اختبارات
 
 `python -m pytest test_pen_book_school.py test_pen_continuous_learning.py`
+
+
+## 3و) الدفعة التالتة من الكتب (2026-12-01)
+صاحب الشغل رفع 3 كتب: The Encyclopedia of Cartooning Techniques، Drawing Manga People and Poses (Ryo Hirata)، The Cartoonist's Bible.
+- 34 درس جديد (من CAR-12 لـ CAR-22، FIG-23 لـ FIG-28، OBS-10 لـ OBS-12، CMP-10 لـ CMP-13، VAL-17 لـ VAL-19، COL-08، ANI-20 و21، MAN-09 و10، FRM-15، STO-07)، كل درس بمصدره وصفحته.
+- `living_pen/cartoon_devices.py`: أدوات متقاسة للدروس: `surprise`، `action_lines`، `heart`، `splash`، `grip`، `focus_wash`، `focus_score`.
+- اللي ماتذاكرش: فصول الأدوات والخامات والطباعة والبيع والتسعير وحقوق النشر، ومعرض أعمال الرسامين (للفرجة بس). دي مش دروس رسم للقلم.
+- الكتابين المسكانين اتقروا بـ OCR، فالنص اللي جوه الرسومات ممكن يكون ناقص.
