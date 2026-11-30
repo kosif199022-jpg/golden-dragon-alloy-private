@@ -1,0 +1,7 @@
+# Science school — 2026-11-30
+
+Owner requests scientific books as executable techniques, not an archive. Original implementations: adaptive cubic subdivision (mathematical chord deviation), planar two-link limb constraints (not anatomical inference), uniform gravity trajectory (no drag, collisions or cloth). Native PNG via `rose.py pen science TOPIC --out FILE.png --approve-write`; refuses overwrite. Topics adaptive-curve, joint-chain, gravity-arc. No third-party runtime or source text redistributed.
+
+References: [Bezier primer](https://pomax.github.io/bezierinfo/), [adaptive subdivision](https://aggeom.github.io/research/adaptive_bezier/index.html), [OpenStax University Physics](https://openstax.org/books/university-physics-volume-1/pages/preface), [Anatomy & Physiology](https://openstax.org/books/anatomy-and-physiology-2e/pages/preface), [Harold Speed](https://www.gutenberg.org/ebooks/14264), [PBRT](https://www.pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models). Sources are research references; no claim of full-book analysis. Books and full source bodies remain local, not in Git. Current change does not implement muscles, hair or physically based rendering.
+
+Acceptance: `python -m unittest test_pen_science_school test_pen_optics_school -v` from red-rose. Verify native PNG output and negative inputs. Registry/release promotion requires exact-head CI, broader regression, visual review and documented evidence. This experimental CLI is not a promoted adapter.
