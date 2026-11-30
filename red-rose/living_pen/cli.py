@@ -143,5 +143,7 @@ def register(sub):
     register_video_repaint(actions)
     from .fusion_runtime import register as register_fusion
     register_fusion(actions)
+    from .language_workers import register as register_language_workers
+    register_language_workers(actions)
     from .bootstrap import register as register_bootstrap
     register_bootstrap(p, actions)
