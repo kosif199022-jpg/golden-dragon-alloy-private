@@ -147,5 +147,7 @@ def register(sub):
     register_language_workers(actions)
     from .nadesiko_worker import register as register_nadesiko_worker
     register_nadesiko_worker(actions)
+    from .workforce_director import register as register_workforce
+    register_workforce(actions)
     from .bootstrap import register as register_bootstrap
     register_bootstrap(p, actions)
