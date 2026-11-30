@@ -24,6 +24,19 @@ class PenRegistryIntegration(unittest.TestCase):
             self.assertGreater(out.stat().st_size,0)
             with self.assertRaises(ValueError):
                 execute(self.db,"pen.scene",params,approve_write=True)
+    def test_pen_fusion_dispatch_permissions(self):
+        with tempfile.TemporaryDirectory() as d:
+            src=Path(d)/"motion.json"
+            src.write_text(json.dumps({"clip":"idle","seconds":1,"fps":24}),encoding="utf-8")
+            out=Path(d)/"existing.json"
+            out.write_bytes(b"original")
+            params={"mode":"motion-plan","source":str(src),"output":str(out)}
+            self.assertEqual(REGISTRY["pen.fusion"][1],"write")
+            self.assertEqual(execute(self.db,"pen.fusion",params)["status"],"approval_required")
+            with self.assertRaises(ValueError):
+                execute(self.db,"pen.fusion",params,approve_write=True)
+            self.assertEqual(out.read_bytes(),b"original")
+
     def test_pen_repaint_dispatch_permissions(self):
         with tempfile.TemporaryDirectory() as d:
             src=Path(d)/"source.mp4"; src.write_bytes(b"fixture")

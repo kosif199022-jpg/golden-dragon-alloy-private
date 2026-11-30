@@ -141,5 +141,7 @@ def register(sub):
 
     from .video_repaint import register as register_video_repaint
     register_video_repaint(actions)
+    from .fusion_runtime import register as register_fusion
+    register_fusion(actions)
     from .bootstrap import register as register_bootstrap
     register_bootstrap(p, actions)

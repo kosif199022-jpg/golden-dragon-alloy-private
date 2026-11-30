@@ -221,6 +221,26 @@
         "type": "auto"
       }
     },
+    "pen.fusion": {
+      "mode": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "auto"
+      },
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "source": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      }
+    },
     "pen.scene": {
       "frame": {
         "choices": null,

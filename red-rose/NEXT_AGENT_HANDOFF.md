@@ -288,6 +288,12 @@ Two uploaded sources were inspected: `ريل أبو كاب.rar` (688 members, 22
 ## V46 checkpoint — 2026-11-24
 Branch red-rose-v46-self-maintenance: rose_env.py snapshot, verify_media.py chunked digest, rose_maintenance.py and test_maintenance_v46.py, rose_ext.py registration, V46_MAINTENANCE_GUIDE.md and agent instructions. Run `python rose_maintenance.py audit`, `python -m unittest test_maintenance_v46 test_env_v29 test_verify_media`, then full suite and benchmark. Actual CI and timings pending; no main merge yet. Known auto-repair rule is deliberately limited to legacy whole-file hash allocation.
 
+## Unified V54 checkpoint
+Integrated current main e4acb37, V49-V54 (a611f1d), V47-V48 (776cd05) and alternate shot detail. 68 + 3 targeted tests passed; routing freeze and abstention floor failures remain. Read V54_UNIFIED_GUIDE.md and UNIFIED_BRANCH_LEDGER_V54.json. Inspect current HEAD for exact checkpoint; next action is full regression and a separate routing evaluation repair, not lowering the floor.
+
+## V56 device absorption checkpoint
+Merged latest main b84909c into unified branch. Source-derived procedural steps, council/hypothesis review, reference index and bounded White queue batch are native. See V56_DRAGON_ABSORPTION.md. 88 distinct focused tests passed (85 + 3); full suite pending, routing freeze mismatch not waived. No claim all source capabilities were implemented. Preserve local-only RE and studio extensions.
+
 ## V56 checkpoint — 2026-11-25: «ضيف كل القدرات وكل اللي وصلنا ليه»
 ```text
 المهمة: إدخال ما وصلت إليه جلسة 2026-11-20 (دمج Maven Toon في التنين الذهبي، ودمج كل فروع التنين والسبيكة وkosif-tool) إلى الوردة كقدرات أصلية.
@@ -306,3 +312,55 @@ Branch red-rose-v46-self-maintenance: rose_env.py snapshot, verify_media.py chun
 
 ## 2026-11-29 ? Main reconciliation of PR #92
 Preserve PR #91 scene timeline/reference schema and dispatch the procedural schema from PR #92 through the same pen scene command. Added explicit write adapters for original scene and reference video repaint, safety tests and catalogue regeneration. Both scene formats remain supported; no blanket merge of unrelated historical commits. Full regression and CI required before merging. GPU acceleration and advanced temporal stroke correspondence remain incomplete.
+
+## V62 integration checkpoint
+Merged the main media and character changes into the experimental mind candidate. Read V62_MIND_GUIDE.md; fresh regression results required before release. No claim of complete corpus absorption.
+
+
+## V74 Stage 1 checkpoint - 2026-11-28
+Branch red-rose-v74-pen-stage1 from cb41e06. Native living_pen/ (strokes, tools, render, CLI, sample JSON/PNG, README), test_living_pen_v74.py, additive rose_ext.py and rose_fast_cli.py registrations. Windows Python 3.12.10: 17 focused tests OK; sample SHA-256 1025488aac9bb58f781778016f8c0ab1c5e873109bd7fc92367a310957ca5dd6. Real nib photo comparison not tested (no reference supplied); full-suite verification not certified. First command: python -X utf8 -W error::ResourceWarning -m unittest test_living_pen_v74 -v. Owner review before Stage 2. See PR for exact commit and regression status.
+
+## Academy lesson 01 — 2026-11-28
+Branch red-rose-pen-academy-eye from 8d1ae71. Added living_pen/academy.py, test_pen_academy_eye.py, native pen lesson CLI, V77_PEN_ACADEMY_GUIDE.md and discovery note. First commands and acceptance criteria in guide. Tests authored, exact-checkout execution and owner sample review pending; preserve V69/V76 integration blockers and do not merge unfinished work.
+
+## Unified academy methods checkpoint
+Owner requested concurrent construction, measurement, reference synthesis and description/imagination, including teacher/student/examiner roles. See V77_PEN_TEACHER_STUDENT.md. Native prototype living_pen/description_plan.py compiles explicit absolute or anchor-relative points; test_pen_description_plan.py authored, not run. No autonomous model agents, natural language interpreter, image measurement or 3D material implementation claimed. Run focused tests, render and review samples before promotion; continue all methods through each lesson. PR #77 remains draft.
+
+## Five drawing schools checkpoint
+PR #77 extended with native trace_school.py (local contour tracing, dotted transparent guide, plan measurement and coverage), construction_school.py (nose/mouth/ear/face), reference_school.py (local palette and abstract ratio synthesis), teacher/trace/lesson CLI paths and focused tests test_pen_schools.py/test_pen_reference_school.py. No photographic reconstruction, automatic landmark inference, text-to-plan agent, 3D or adaptive learning yet. Reference descriptors not yet connected to automatic scene planning. Local checkout attempt failed DNS for raw.githubusercontent.com; tests authored, not executed locally. Run focused and full exact-head CI and visual sample review before merge. Keep all other integration blockers.
+
+## Unified coordinator and parallel foundations checkpoint
+Added academy_coordinator.py to select exactly one geometry source (construction, explicit teacher plan, or trace), gather optional reference palette/ratio evidence, measure, render and report examiner coverage; reference evidence is not yet automatically applied to geometry. Added stage_primitives.py: conservative explicit 2D diffusion with no-flux boundaries and rate <= 1/4, affine point motion, nearest-frame audio onset timing. These are foundations, not complete media, mesh animation or film systems. Tests test_pen_academy_coordinator.py and test_pen_stage_primitives.py authored; exact-head execution pending. Previous head a3a9358 memory workflow passed; regression was in progress. No automatic dialogue, book ingestion, self-training, full photo analysis or 3D lighting claimed. PR #77 remains draft; maintain V74 stage reviews and V69/V76 integration blockers. Continue all tracks without lowering tests or claiming unverified capability.
+
+## Description-to-code training checkpoint — 2026-11-28
+Owner supplied a Golden Dragon suggestion: description/code pairs, progressive geometry, render/critique/retry, separate evaluation. Added original living_pen/description_training.py and test_pen_description_training.py. Bilingual synthetic outline examples (circle/square/triangle and above relation), seeded train/eval with different size bands; descriptions can repeat and this is not a robust generalization benchmark. Native stroke JSON is the code representation; no arbitrary model-generated code execution. Compare RGB foreground IoU and foreground MAE, select best of up to eight candidate plans without changing code. No actual model fine-tuning, autonomous candidate generation, general text interpretation, CLIP or SVG import/export. For square and triangle, spline rounding means no guarantee of sharp vertices. Tests authored; exact-head CI and owner sample review pending. Existing trace fix 3e6ab83: two errors in prior 1738-test run, fixed scalar conversion; rerun was still in progress when checked. Continue PR #77; do not claim any commercial provider or training is required for the current deterministic prototypes.
+
+## Relative movement school checkpoint
+Native motion_school.py, test_pen_motion_school.py and `rose.py pen motion PLAN.json --out NEW.png --approve-write` added. Commands in Arabic/English for move, turn, pen lift/lower, pressure, color, width and nominal speed; each pen-down movement becomes a native stroke. No foreign interpreter or arbitrary code execution. Pen-up travel time is not included in the stroke timeline; curved motion and physical acceleration across consecutive commands remain pending. Centerline and vector modules and test_pen_centerline_vector.py also present; exact-head CI and owner sample review required. PR #77 remains draft.
+
+## 2026-11-29 — primary drawing checkpoint
+Branch `red-rose-pen-primary-method` based on PR #83 head `6ec48024f6903d60305fe0af1dbeda3507a0c83e`. New `living_pen/story_workflow.py`, `story_commands.py`, `PRIMARY_DRAWING_METHOD.md`, `test_story_workflow.py`, `test_story_commands.py`; CLI registration and skill instructions updated. Exact tested blobs and measured sample receipt in guide. First command: `python -m unittest test_story_painter test_story_workflow test_story_commands -v` (18 local passed). Full repository CI and integrated CLI pending; do not merge before gates. Next: structured scene construction, semantic layers and pressure paths. Prior PRs #79/#82/#83 not main.
+
+## Magic Ink V6 checkpoint
+Branch red-rose-magic-ink-v6 based on fa825b426fb8db642ecaac55e2c22e8c11ffd0fb. Style registry, motion-plan CLI and six focused tests added. Source blob 297306aec0072d7225ef733900ea206e1234cc6e, tests 5201a258ae20057133ad5dc0a6324125c3515773 (repository import path). Run `python -m unittest test_magic_ink -v`, exact-head CI and visual review. Do not report full video renderer or stable main promotion while V69 gate and other release blockers remain.
+
+## Magic Ink Japanese art checkpoint
+Branch red-rose-magic-ink-japanese-art: `living_pen/japanese_art.py`, `test_japanese_art.py`, `living_pen/GLOBAL_LANGUAGE_LEDGER.md`, CLI registration and Magic Ink guide. Seven local focused tests passed on exact source/test blobs listed in ledger. Run `python -m unittest test_japanese_art -v`. Full exact-head CI and prior main release blockers remain pending. Do not claim foreign interpreters or full garment motion integrated.
+
+## Living Pen Global Bootstrap checkpoint
+Branch `red-rose-pen-bootstrap` based on PR #86. Added `living_pen/bootstrap.py`, `test_pen_bootstrap.py`, CLI registration and `living_pen/BOOTSTRAP.md`. Exact source/test blobs and eight focused local test results in guide. Run `python -m unittest test_pen_bootstrap -v` and `python rose.py pen bootstrap` first. Actual local core/motion/video imports succeeded; optional vector/physics missing packages. Network installer mocked, no real download attempted. Full CI and earlier #85/#86 regression failures plus #79 blockers still pending.
+
+## Magic Ink video repaint checkpoint
+Native `living_pen/video_repaint.py`, `test_video_repaint.py`, `living_pen/VIDEO_REPAINT.md`, CLI + bootstrap repaint profile + explicit capability registry. Run `python -m unittest test_video_repaint -v` then approved `python rose.py pen video-repaint INPUT.mp4 --out NEW.mp4 --approve-write`. Reference-driven only; no private media included. Source prototype demonstration is not exact-head QA. Pending new branch CI, full regression, previous release blockers and manifest/ledger reconciliation before main promotion.
+
+## Unified Living Pen runtime checkpoint
+See `living_pen/FUSION_RUNTIME.md`. Seven-mode native `pen fusion` and `pen.fusion` registry route, sample scene and focused tests. 39/39 local tests; 72-frame procedural sample independently decoded, 1,650,729 marks. Full overlapping baseline regression failed (15 failures, 1 error, 3 skips); exact-head full regression and release ledger/freeze reconciliation pending. Preserve V69 gates; no main merge.
+
+## V69 runtime dua gate and ranked search
+Read V69_RUNTIME_GUIDE.md. Runtime enforcement is now present at the named entrypoints; old generic dua plans without an explicit hashed asset/word timing contract fail before writes. VN remains analysis only and montage-code remains general-only. V69 search uses bilingual grouped lexical terms and path/title weighting; fixture results in V69_KNOWLEDGE_EVAL.json, not a private-corpus accuracy claim. Keep independent visual/audio, licensing and write gates. Never use alternate paths to evade a failed gate.
+
+## Release reconciliation checkpoint — 2026-11-29
+Actual merge of V69 runtime branch 8ff141a87c3129322447995400029cc174a33752 with unified pen 57084e47b106483908d84321eac436a5c6b49bf8 in red-rose-pen-release-reconcile. Resolved ten conflicts: combined six documentation sections, preserved both CLI registrations and kept existing routing FREEZE/REPORT pair unchanged pending a genuine rerun. Focused joint tests: 60 run, 59 passed, one skipped, zero failures/errors. This is a development merge, not a release. Remaining: PR #78 figure/stroke schema reconciliation, actual routing freeze and registry/catalogue regeneration, portable/full regression, exact-head CI and owner review. No main promotion until verified.
+
+## 2026-11-30 ? integration candidate
+Merged release-reconcile ancestry into the current main snapshot locally; resolved eight paths, preserving both scene schemas, the three pen adapters, newest owner dua rules and V69 runtime gate. Rebuilt catalogue (68 adapters, 386 entries) and reran routing measurement (test n=80, top1=0.4, top3=0.6; existing floors unchanged). 73 focused regression tests passed after updating exact adapter-count assertions and adding fusion approval/overwrite coverage. Full regression and exact-head CI remain release gates; independent historical figure prototype and portable export not merged by this change. No raw media or credentials added.

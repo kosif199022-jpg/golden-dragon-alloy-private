@@ -46,6 +46,10 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
   full decode and frame count, audio MD5, `rose.py verify`, and a rights note (library is private, creators unknown:
   the owner decides before public or commercial use).
 
+## V69 runtime enforcement
+
+Before rendering use python rose.py dua-gate check JOB.json and the renderer-specific binding in V69_RUNTIME_GUIDE.md. Missing hashes, unauthorized roots, missing trims or captions not bound to word timestamps stop the named renderer. VN analysis is read-only and general montage continues to reject dua. Old example jobs are not automatically approved. Preserve all manual style, rights and delivery checks above.
+
 ## 1. What is ready to use
 
 | Need | Where |
@@ -77,8 +81,7 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
    at about 1.5 to 1.65 words a second. The voice library is for studying tone and pace, **not for publishing**.
 5. **Timing.** Whisper word times on the voice; each cut lands **0.12 s before** its line starts (oaun:
    67 % of cuts within 0.4 s of a line).
-6. **Footage.** One clip per line or per two lines, from the matching library, warm grade (red above blue).
-   Check each clip over its whole length for logos and burnt-in text before using it.
+6. **Footage.** One clip per line or per two lines from the mandatory owner dua collection above. Match the chosen source grade and verify the whole selected interval for logos and burnt-in text. No other library without explicit owner approval.
 7. **Make it:** `rose.py dua-reel plan.json out.mp4 --approve-write`, then loudness -14 LUFS, AAC, no black
    first frame.
 8. **Publish pack:** caption «دعاء يوم <اليوم>» + one dua line + 🌷🌹🌺🌸🤲, five hashtags (the list for the
@@ -127,3 +130,7 @@ and glow gold while sung, falling petals with bursts on strong lines, cinema bar
 - Plain yt-dlp fails on TikTok: `yt-dlp[default,curl-cffi]` and `--impersonate chrome`.
 - Re-encoding Pinterest clips to 720p did not make them smaller: keep the originals.
 - Downloaded reels of other accounts: keep numbers, frames, transcripts; delete the videos.
+
+## V47 — Learning from the owner's VN prayer projects
+Use `python rose.py vn-dua-analyze <folder-or-vn-file> --sha256` before selecting an owner reference style. This reads ZIP metadata or known JSON/plist, skips media extraction, counts field candidates and reports explicitly labelled time units. It does not infer unlabelled timing units, store prayer text, confirm final visual quality or change a rendering preset.
+Next gate: map real project track schema, identify captions and shots, verify timing on an exported reference video, compare Sunday/Monday/Wednesday separately, then add evidence-backed style entries to presets.json. Preserve the owner's supplied exact words. Do not replace existing measured account styles with unsupported claims.
