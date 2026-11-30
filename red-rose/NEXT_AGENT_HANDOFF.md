@@ -367,3 +367,6 @@ Merged release-reconcile ancestry into the current main snapshot locally; resolv
 
 ### 2026-11-30 ? Living Pen native workers / PR #98 checkpoint
 Baseline 0027d429: GitHub CI passed (1888 tests, 9 skipped; all six worker tests including real Ruby and Node passed). Windows initial Ruby failure reproduced as fallback once; direct retry succeeded. Changed living_pen/language_workers.py timeout from 5 to 20 seconds and test_pen_language_workers.py to require native PNG/no fallback. Local modified-source six tests passed, three 512x512 PNGs decoded and pixel-identical. No new installs or registry additions. Recheck CI on the new commit and inspect sample before merge; then qualify Japanese Nadesiko and other workers separately.
+
+### 2026-11-30 - Nadesiko specialist checkpoint
+PR 98 regression failure reproduced: R6 scanned a temporary file path as a media-duration claim. Fixed in 9b6fc5e and all 39 delivery/worker tests passed on Windows. Separate stacked Nadesiko branch adds a pinned isolated profile, native Japanese spiral source, bounded geometry/PNG integration, tests and Windows/Linux CI. Local native Nadesiko, Ruby and JavaScript tests passed; native and Python spiral PNGs pixel-identical. No claim of full workforce or cloud production qualification.

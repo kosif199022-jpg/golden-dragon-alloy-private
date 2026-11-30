@@ -225,6 +225,29 @@ class LoadTests(unittest.TestCase):
 
 
 class PrivacyTests(unittest.TestCase):
+    def test_reviewed_nadesiko_lock_integrity_is_narrow(self):
+        path = 'living_pen/runtime_profiles/nadesiko/package-lock.json'
+        lock = ROOT / path
+        if not lock.is_file():
+            self.skipTest('optional Nadesiko runtime profile absent')
+        text = lock.read_text(encoding='utf-8')
+        rows = [(i, row.split('"')[3]) for i, row in enumerate(text.splitlines(), 1)
+                if row.strip().startswith('"integrity": "sha512-')]
+        self.assertEqual(len(rows), 24)
+        for line, token in rows:
+            finding = {'path': path, 'kind': 'high_entropy_string', 'line': line}
+            self.assertTrue(R._reviewed_nadesiko_integrity(finding, token, text))
+            self.assertEqual(R._triage(finding, token, text), 'reviewed_npm_integrity')
+            self.assertTrue(R._reviewed_nadesiko_integrity(
+                dict(finding, path='red-rose/' + path), token, text))
+            self.assertFalse(R._reviewed_nadesiko_integrity(finding, token, text + ' '))
+            self.assertFalse(R._reviewed_nadesiko_integrity(
+                dict(finding, path='other/package-lock.json'), token, text))
+            self.assertFalse(R._reviewed_nadesiko_integrity(
+                dict(finding, kind='github_token'), token, text))
+            self.assertFalse(R._reviewed_nadesiko_integrity(
+                dict(finding, line=1), token, text))
+
     def test_current_project_is_safe(self):
         r = R.run('release_privacy', {})['result']
         self.assertEqual(r['verdict'], 'safe', r['project']['unreviewed_findings'][:5])
