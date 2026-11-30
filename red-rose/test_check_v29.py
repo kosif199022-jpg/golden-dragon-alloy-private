@@ -201,6 +201,15 @@ class CheckTests(unittest.TestCase):
         r = rose_check.check('عايز فيديو', draft, [self.ok_evidence()], [str(self.good)])
         self.assertEqual(_rules(r), [], r['failures'])
 
+    def test_r6_path_is_not_a_media_claim(self):
+        entry = dict(width=640, height=360, duration=2.0, frames=60, fps=30.0)
+        for path in ("/tmp/rose_check_v29_8s/good.mp4", "C:/temp/8s/good.mp4",
+                     "/tmp/1920x1080/60frames/good.mp4"):
+            self.assertEqual(rose_check._number_mismatches(
+                path + "\n640x360, 2 seconds, 60 frames, 30 fps", [entry]), [])
+            self.assertIn("8 \u062b\u0627\u0646\u064a\u0629", rose_check._number_mismatches(
+                path + "\n8 seconds", [entry]))
+
     # R7 captions ------------------------------------------------------------
 
     def test_r7_caption_not_in_words_fails(self):

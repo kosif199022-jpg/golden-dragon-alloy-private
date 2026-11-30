@@ -295,7 +295,8 @@ def _media_rules(entry, failures):
 
 
 def _number_mismatches(text, probed):
-    t = (text or '').translate(_DIGITS)
+    # File paths are references, not claims about duration, dimensions or frame counts.
+    t = _PATH_RE.sub(' ', text or '').translate(_DIGITS)
     out = []
     dims = {(e['width'], e['height']) for e in probed if e.get('width') and e.get('height')}
     durs = [e['duration'] for e in probed if e.get('duration') is not None]
