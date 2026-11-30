@@ -96,6 +96,16 @@ from fusion_studio_v20 import greatcircle, plan as fusion_plan, frame_svg as fus
 
 # Each item has a concrete in-process implementation and a narrow allowed effect.
 REGISTRY = {
+ 'pen.shade': ('Five-element tonal study and native feature construction', 'write', 'pen_five_books'),
+ 'pen.manga': ('Circle-and-X construction with stages and native brush', 'write', 'pen_five_books'),
+ 'pen.anatomy': ('Proportion canons and contrapposto study', 'write', 'pen_five_books'),
+ 'pen.cartoon': ('Four-panel storyboard and black-mass composition', 'write', 'pen_five_books'),
+ 'pen.practice': ('365-day curriculum metadata or approved original drill image', 'mixed', 'pen_five_books'),
+ 'pen.magic-ink-v2': ('Thirteen native articulated clips; JSON or verified MP4', 'write', 'pen_five_books'),
+ 'pen.puzzle': ('Reference puzzle grid', 'write', 'pen_five_books'),
+ 'pen.speed-lines': ('Native manga focus and motion lines', 'write', 'pen_five_books'),
+ 'pen.analyze-ref': ('Reference value map, palette and readability', 'write', 'pen_five_books'),
+ 'pen.master-stage': ('Five-stage native drawing progression', 'write', 'pen_five_books'),
  'pen.scene': ('Native original scene with persistent strokes and Magic Ink bone-local motion', 'write', 'pen_scene'),
  'pen.video_repaint': ('Reference-driven five-pass local video repaint; original motion retained', 'write', 'pen_repaint'),
  'pen.fusion': ('Unified native scene, reference repaint, media and motion workflows', 'write', 'pen_fusion'),
@@ -333,7 +343,7 @@ ALIASES = {
 def list_capabilities():
     result=[]
     for ident,(description,effect,dependency) in REGISTRY.items():
-        if dependency in ('pen_scene','pen_fusion'):
+        if dependency in ('pen_scene','pen_fusion','pen_five_books'):
             from living_pen.bootstrap import report
             ready=report('core',False)['ready']
         elif dependency == 'pen_repaint':
@@ -430,6 +440,49 @@ def execute(db, capability, params, *, approve_write=False):
                         'detail':'Use --approve-write after reviewing output destination; nothing executed.'}
             inner['approve_write']=True
         output=module.run(op,inner)
+    elif capability=='pen.shade':
+        _guard_keys(params,('topic', 'media', 'paper', 'size', 'output'),('topic', 'output'))
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,media=params.get('media','graphite_2b'), paper=params.get('paper','bristol_smooth'), size=params.get('size',384)),approve_write=approve_write)
+    elif capability=='pen.manga':
+        _guard_keys(params,('jaw', 'yaw', 'pitch', 'stylization', 'stage', 'size', 'no_seeking', 'emotion', 'box_only', 'output'),('output',))
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,jaw=params.get('jaw','oval'), yaw=params.get('yaw',18.0), pitch=params.get('pitch',-6.0), stylization=params.get('stylization',1), stage=params.get('stage',5), size=params.get('size',384), no_seeking=params.get('no_seeking',False), emotion=params.get('emotion','neutral'), box_only=params.get('box_only',False)),approve_write=approve_write)
+    elif capability=='pen.anatomy':
+        _guard_keys(params,('profile', 'support_leg', 'weight_shift', 'mode', 'arm_abduction', 'output'),('output',))
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,profile=params.get('profile','adult_male'), support_leg=params.get('support_leg','right'), weight_shift=params.get('weight_shift',0.78), mode=params.get('mode','contrapposto'), arm_abduction=params.get('arm_abduction',24.0)),approve_write=approve_write)
+    elif capability=='pen.cartoon':
+        _guard_keys(params,('premise', 'setup', 'punchline', 'output'),('output',))
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,premise=params.get('premise','Two characters misunderstand a sign'), setup=params.get('setup','Wait, did you read the small print?'), punchline=params.get('punchline','It says push, not pull!')),approve_write=approve_write)
+    elif capability=='pen.practice':
+        _guard_keys(params,('day', 'output'),())
+        effect='write' if params.get('output','') else 'read'
+        if effect=='write' and not approve_write:
+            return {'capability':capability,'status':'approval_required','detail':'Use --approve-write; nothing executed.'}
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,day=params.get('day',1), output=params.get('output','')),approve_write=approve_write)
+    elif capability=='pen.magic-ink-v2':
+        _guard_keys(params,('clip', 'seconds', 'fps', 'output'),('clip', 'output'))
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,seconds=params.get('seconds',4.0), fps=params.get('fps',24)),approve_write=approve_write)
+    elif capability=='pen.puzzle':
+        _guard_keys(params,('reference', 'cols', 'rows', 'upright', 'scramble', 'output'),('reference', 'output'))
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,cols=params.get('cols',10), rows=params.get('rows',7), upright=params.get('upright',False), scramble=params.get('scramble',False)),approve_write=approve_write)
+    elif capability=='pen.speed-lines':
+        _guard_keys(params,('mode', 'size', 'count', 'output'),('output',))
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,mode=params.get('mode','radial_focus'), size=params.get('size',384), count=params.get('count',44)),approve_write=approve_write)
+    elif capability=='pen.analyze-ref':
+        _guard_keys(params,('reference', 'output'),('reference', 'output'))
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,),approve_write=approve_write)
+    elif capability=='pen.master-stage':
+        _guard_keys(params,('emotion', 'jaw', 'tile_size', 'output'),('output',))
+        from living_pen.five_books.registry_bridge import dispatch
+        output=dispatch(capability,dict(params,emotion=params.get('emotion','determination'), jaw=params.get('jaw','home_base'), tile_size=params.get('tile_size',220)),approve_write=approve_write)
     elif capability=='pen.scene':
         _guard_keys(params,('spec','output','frame'),('spec','output'))
         from living_pen.unified_scene import LivingPenScene, export

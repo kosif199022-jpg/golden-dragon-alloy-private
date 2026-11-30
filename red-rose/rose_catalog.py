@@ -181,7 +181,8 @@ def _flat_params(schema):
     return out
 
 
-_DEP = {'ffmpeg': (['ffmpeg', 'ffprobe'], []),
+_DEP = {'pen_five_books': ([], ['numpy', 'PIL']),
+        'ffmpeg': (['ffmpeg', 'ffprobe'], []),
         'cairosvg': (['ffmpeg', 'ffprobe'], ['cairosvg']),
         'pillow_cairosvg': (['ffmpeg', 'ffprobe'], ['cairosvg', 'PIL'])}
 

@@ -138,7 +138,7 @@ class SuperMindV43Tests(unittest.TestCase):
 
 class V43RegistryTests(unittest.TestCase):
     def test_both_registered_and_read_only(self):
-        self.assertEqual(len(REGISTRY),68)
+        self.assertEqual(len(REGISTRY),78)
         self.assertEqual(REGISTRY['pen.scene'][1], 'write')
         self.assertEqual(REGISTRY['pen.video_repaint'][1], 'write')
         for name in ("reel.motion","mind.audit"):

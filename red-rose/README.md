@@ -353,3 +353,7 @@ See [VIDEO_REPAINT.md](living_pen/VIDEO_REPAINT.md) for the approved local five-
 See [FUSION_RUNTIME.md](living_pen/FUSION_RUNTIME.md) for the unified seven-mode CLI, sample procedural scene, measured QA and release blockers.
 
 V69: mandatory dua input/renderer gate and improved bilingual knowledge retrieval. See V69_RUNTIME_GUIDE.md and V69_KNOWLEDGE_EVAL.json for use, validation and limitations.
+
+
+## V76 deep five-book candidate
+See `living_pen/five_books/INTEGRATION.md` for scope, reproducibility, and limits.
