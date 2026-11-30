@@ -93,3 +93,7 @@ Owner requested teaching drawing as human lessons. Proposed original parametric 
 
 ## V69 source review
 V34 previously guessed timings/selected clips; fast-reel selected seeks and looped short sources; VN V47 is read-only; V65 excludes dua. Explicit source/audio/caption bindings and staged digests now block unsupported plans. The V67 lexical ranker was evaluated on 32 synthetic bilingual questions with explicit gold paths; see V69_KNOWLEDGE_EVAL.json.
+
+
+## 2026-11-30 — native workforce scene bridge
+Existing Ruby/Node radial geometry, Nadesiko spiral, and Tonyu native motion can produce bounded normalized data. Blender is available on the owner's Windows machine; use a fixed original 3D benchmark and pass validated worker data instead of executing arbitrary task code. Retain Magic Ink as a separate optional repaint pass; compare visual outputs before claiming improvement. Candidate only until tested; global roster remains a qualification queue.
