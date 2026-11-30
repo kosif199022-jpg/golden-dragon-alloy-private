@@ -32,3 +32,12 @@ class WorkforceTests(unittest.TestCase):
             p=Path(d)/"test.mp4";p.write_bytes(b"existing")
             with self.assertRaises(ValueError):w.run(p,".",".",approved=True)
             self.assertEqual(p.read_bytes(),b"existing")
+
+    def test_catalog_distinguishes_research_from_native(self):
+        from living_pen.workforce_catalog import inventory
+        rows=inventory()['entries']
+        names={x['name'] for x in rows}
+        self.assertEqual(len(names),len(rows))
+        self.assertGreater(len(rows),100)
+        self.assertEqual(next(x for x in rows if x['name']=='Rust')['status'],'research-only')
+        self.assertEqual(next(x for x in rows if x['name']=='Ruby')['status'],'bounded-native-adapter')
