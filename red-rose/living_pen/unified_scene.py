@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import tempfile
 import numpy as np
-from .magic_ink import CLIPS, motion_plan
+from .five_books.motion_bridge import CLIPS, motion_plan
 from .story_painter import apply_mark
 from .strokes import Stroke, number
 from .global_media import MEDIA, pigment_field
@@ -55,7 +55,11 @@ class LivingPenScene:
         if not self.fps<=self.n<=30*self.fps: raise ValueError("duration must be 1..30 seconds")
         self.seed=integer(spec.get("seed",17),0,2**32-1)
         self.bg=color(spec.get("background",[18,31,56]))
-        self.camera=pair(spec.get("camera",[0,0]),-256,256)
+        camera=spec.get("camera",[0,0])
+        if isinstance(camera,dict):
+            from .five_books.motion_bridge import camera_offset
+            camera=camera_offset(camera)
+        self.camera=pair(camera,-256,256)
         self.rain=integer(spec.get("rain",0),0,200)
         self.moon=spec.get("moon")
         if self.moon is not None: self.moon=pair(self.moon,0,768)

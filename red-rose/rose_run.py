@@ -53,7 +53,8 @@ FALLBACK_EXAMPLE_WHEN_ABSENT = {
     'accounting.check.standards_checklist': ['items'],
     'accounting.check.journal_approval': ['entries'],
 }
-_DEP_NEEDS = {'ffmpeg': (['ffmpeg', 'ffprobe'], []),
+_DEP_NEEDS = {'pen_five_books': ([], ['numpy', 'PIL']),
+              'ffmpeg': (['ffmpeg', 'ffprobe'], []),
               'cairosvg': (['ffmpeg', 'ffprobe'], ['cairosvg']),
               'pillow_cairosvg': (['ffmpeg', 'ffprobe'], ['cairosvg', 'PIL'])}
 KNOWN_PROGRAMS = {'ffmpeg', 'ffprobe', 'blender', 'piper', 'espeak', 'espeak-ng', 'yt-dlp',
@@ -594,6 +595,8 @@ def run_op(op_id, params, approve_write=False, db_path=None, example_ok=False, _
     full_id = adapter if op is None else f'{adapter}.{op}'
     entry = _entry(full_id)
     effect = effect_of(adapter, op, entry)
+    if full_id=='pen.practice' and not params.get('output'):
+        effect='read'
     base = dict(id=full_id, adapter=adapter, op=op, effect=effect)
     describe = f'{ROSE_CMD} describe {full_id}'
     schema, complete, _ = schema_for(adapter, op)

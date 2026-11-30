@@ -333,6 +333,33 @@
       "summary": "Network (coded, untested): allow-listed HTTPS pages/files/crawl/links, robots and rate limits, yt-dlp for owned or licensed media, GitHub repo info; every connection needs --approve-write",
       "write": 6
     },
+    "pen.analyze-ref": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "تحليل المرجع",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Reference value map, palette and readability",
+      "write": 1
+    },
+    "pen.anatomy": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "التشريح والاتزان",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Proportion canons and contrapposto study",
+      "write": 1
+    },
+    "pen.cartoon": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "الإخراج الكرتوني",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Four-panel storyboard and black-mass composition",
+      "write": 1
+    },
     "pen.fusion": {
       "effect": "write",
       "kind": "flat",
@@ -342,6 +369,51 @@
       "summary": "Unified native scene, reference repaint, media and motion workflows",
       "write": 1
     },
+    "pen.magic-ink-v2": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "الحبر السحري الموسع",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Thirteen native articulated clips; JSON or verified MP4",
+      "write": 1
+    },
+    "pen.manga": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "بناء المانجا",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Circle-and-X construction with stages and native brush",
+      "write": 1
+    },
+    "pen.master-stage": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "مراحل الرسم الخمس",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Five-stage native drawing progression",
+      "write": 1
+    },
+    "pen.practice": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "التدريب الفني اليومي",
+      "op_count": 1,
+      "read": 0,
+      "summary": "365-day curriculum metadata or approved original drill image",
+      "write": 1
+    },
+    "pen.puzzle": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "شبكة الألغاز",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Reference puzzle grid",
+      "write": 1
+    },
     "pen.scene": {
       "effect": "write",
       "kind": "flat",
@@ -349,6 +421,24 @@
       "op_count": 1,
       "read": 0,
       "summary": "Native original scene with persistent strokes and Magic Ink bone-local motion",
+      "write": 1
+    },
+    "pen.shade": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "التظليل والخامات",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Five-element tonal study and native feature construction",
+      "write": 1
+    },
+    "pen.speed-lines": {
+      "effect": "write",
+      "kind": "flat",
+      "name_ar": "خطوط الحركة",
+      "op_count": 1,
+      "read": 0,
+      "summary": "Native manga focus and motion lines",
       "write": 1
     },
     "pen.video_repaint": {
@@ -614,9 +704,9 @@
     }
   },
   "counts": {
-    "adapters": 68,
-    "entries": 386,
-    "flat_adapters": 26,
+    "adapters": 78,
+    "entries": 396,
+    "flat_adapters": 36,
     "module_adapters": 42,
     "module_ops": 360
   },
@@ -26020,6 +26110,274 @@
       "sub_catalogue": null,
       "summary": "Read work_dir/sources.jsonl (written by the network ops) and return the latest records."
     },
+    "pen.analyze-ref": {
+      "adapter": "pen.analyze-ref",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.analyze-ref",
+      "keywords": [
+        "analyze",
+        "pen",
+        "ref",
+        "تحليل",
+        "مرجع"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "تحليل المرجع",
+      "name_en": "pen.analyze-ref",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": null,
+          "name": "reference",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "auto"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Reference value map, palette and readability"
+    },
+    "pen.anatomy": {
+      "adapter": "pen.anatomy",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.anatomy",
+      "keywords": [
+        "anatomy",
+        "pen",
+        "اتزان",
+        "تشريح"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "التشريح والاتزان",
+      "name_en": "pen.anatomy",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": "adult_male",
+          "name": "profile",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": "right",
+          "name": "support_leg",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": 0.78,
+          "name": "weight_shift",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "number"
+        },
+        {
+          "choices": null,
+          "default": "contrapposto",
+          "name": "mode",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": 24.0,
+          "name": "arm_abduction",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "number"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Proportion canons and contrapposto study"
+    },
+    "pen.cartoon": {
+      "adapter": "pen.cartoon",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.cartoon",
+      "keywords": [
+        "cartoon",
+        "pen",
+        "اخراج",
+        "كرتوني"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "الإخراج الكرتوني",
+      "name_en": "pen.cartoon",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": "Two characters misunderstand a sign",
+          "name": "premise",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": "Wait, did you read the small print?",
+          "name": "setup",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": "It says push, not pull!",
+          "name": "punchline",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Four-panel storyboard and black-mass composition"
+    },
     "pen.fusion": {
       "adapter": "pen.fusion",
       "approval": {
@@ -26095,6 +26453,523 @@
       "sub_catalogue": null,
       "summary": "Unified native scene, reference repaint, media and motion workflows"
     },
+    "pen.magic-ink-v2": {
+      "adapter": "pen.magic-ink-v2",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.magic-ink-v2",
+      "keywords": [
+        "ink",
+        "magic",
+        "pen",
+        "v2",
+        "حبر",
+        "سحري",
+        "موسع"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "الحبر السحري الموسع",
+      "name_en": "pen.magic-ink-v2",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": null,
+          "name": "clip",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "auto"
+        },
+        {
+          "choices": null,
+          "default": 4.0,
+          "name": "seconds",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "number"
+        },
+        {
+          "choices": null,
+          "default": 24,
+          "name": "fps",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Thirteen native articulated clips; JSON or verified MP4"
+    },
+    "pen.manga": {
+      "adapter": "pen.manga",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.manga",
+      "keywords": [
+        "manga",
+        "pen",
+        "بناء",
+        "مانجا"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "بناء المانجا",
+      "name_en": "pen.manga",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": "oval",
+          "name": "jaw",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": 18.0,
+          "name": "yaw",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "number"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "pitch",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "auto"
+        },
+        {
+          "choices": null,
+          "default": 1,
+          "name": "stylization",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": 5,
+          "name": "stage",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": 384,
+          "name": "size",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": false,
+          "name": "no_seeking",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "bool"
+        },
+        {
+          "choices": null,
+          "default": "neutral",
+          "name": "emotion",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": false,
+          "name": "box_only",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "bool"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Circle-and-X construction with stages and native brush"
+    },
+    "pen.master-stage": {
+      "adapter": "pen.master-stage",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.master-stage",
+      "keywords": [
+        "master",
+        "pen",
+        "stage",
+        "خمس",
+        "رسم",
+        "مراحل"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "مراحل الرسم الخمس",
+      "name_en": "pen.master-stage",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": "determination",
+          "name": "emotion",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": "home_base",
+          "name": "jaw",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": 220,
+          "name": "tile_size",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Five-stage native drawing progression"
+    },
+    "pen.practice": {
+      "adapter": "pen.practice",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.practice",
+      "keywords": [
+        "pen",
+        "practice",
+        "تدريب",
+        "فني",
+        "يومي"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "التدريب الفني اليومي",
+      "name_en": "pen.practice",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": 1,
+          "name": "day",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": "",
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "365-day curriculum metadata or approved original drill image"
+    },
+    "pen.puzzle": {
+      "adapter": "pen.puzzle",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.puzzle",
+      "keywords": [
+        "pen",
+        "puzzle",
+        "الغاز",
+        "شبكه"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "شبكة الألغاز",
+      "name_en": "pen.puzzle",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": null,
+          "name": "reference",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "auto"
+        },
+        {
+          "choices": null,
+          "default": 10,
+          "name": "cols",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": 7,
+          "name": "rows",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": false,
+          "name": "upright",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "bool"
+        },
+        {
+          "choices": null,
+          "default": false,
+          "name": "scramble",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "bool"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Reference puzzle grid"
+    },
     "pen.scene": {
       "adapter": "pen.scene",
       "approval": {
@@ -26167,6 +27042,196 @@
       "static_label": "needs_input",
       "sub_catalogue": null,
       "summary": "Native original scene with persistent strokes and Magic Ink bone-local motion"
+    },
+    "pen.shade": {
+      "adapter": "pen.shade",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.shade",
+      "keywords": [
+        "pen",
+        "shade",
+        "تظليل",
+        "خامات"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "التظليل والخامات",
+      "name_en": "pen.shade",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": null,
+          "name": "topic",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "auto"
+        },
+        {
+          "choices": null,
+          "default": "graphite_2b",
+          "name": "media",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": "bristol_smooth",
+          "name": "paper",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": 384,
+          "name": "size",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Five-element tonal study and native feature construction"
+    },
+    "pen.speed-lines": {
+      "adapter": "pen.speed-lines",
+      "approval": {
+        "needed": true,
+        "read_actions": []
+      },
+      "call_shape": "flat",
+      "effect": "write",
+      "example": null,
+      "example_when_absent": null,
+      "id": "pen.speed-lines",
+      "keywords": [
+        "lines",
+        "pen",
+        "speed",
+        "حركه",
+        "خطوط"
+      ],
+      "known_broken_reason": null,
+      "name_ar": "خطوط الحركة",
+      "name_en": "pen.speed-lines",
+      "needs": {
+        "db": false,
+        "files": [],
+        "network": false,
+        "pc_only": false,
+        "programs": [],
+        "python": [
+          "numpy",
+          "PIL"
+        ],
+        "work_dir": false
+      },
+      "op": null,
+      "params": [
+        {
+          "choices": null,
+          "default": "radial_focus",
+          "name": "mode",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "string"
+        },
+        {
+          "choices": null,
+          "default": 384,
+          "name": "size",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": 44,
+          "name": "count",
+          "note": null,
+          "range": null,
+          "required": false,
+          "role": null,
+          "slot": null,
+          "type": "integer"
+        },
+        {
+          "choices": null,
+          "default": null,
+          "name": "output",
+          "note": null,
+          "range": null,
+          "required": true,
+          "role": null,
+          "slot": null,
+          "type": "path"
+        }
+      ],
+      "result": {
+        "artifact": "file",
+        "outcome_path": "output"
+      },
+      "runs_with_defaults": false,
+      "schema_complete": true,
+      "static_label": "needs_input",
+      "sub_catalogue": null,
+      "summary": "Native manga focus and motion lines"
     },
     "pen.video_repaint": {
       "adapter": "pen.video_repaint",

@@ -35,7 +35,7 @@ class V30BridgeTests(unittest.TestCase):
         self.assertEqual(OPS,("compile","render"))
         self.assertEqual(EFFECTS,{"compile":"read","render":"write"})
         self.assertEqual(REGISTRY["storyboard.pipeline"][1],"mixed")
-        self.assertEqual(len(REGISTRY),68)
+        self.assertEqual(len(REGISTRY),78)
         self.assertEqual(REGISTRY['pen.scene'][1], 'write')
         self.assertEqual(REGISTRY['pen.video_repaint'][1], 'write')
 
