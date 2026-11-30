@@ -130,7 +130,7 @@ def register(sub):
     exercise = actions.add_parser("exercise", help="render a native drawing exercise")
     exercise.add_argument("topic",choices=["box","gesture","line-control","perspective-box","value-scale"])
     science = actions.add_parser("science", help="render geometry and physics exercises")
-    science.add_argument("topic", choices=["adaptive-curve","joint-chain","gravity-arc"])
+    science.add_argument("topic", choices=["adaptive-curve","joint-chain","gravity-arc","spring-follow"])
     science.add_argument("--out", required=True)
     science.add_argument("--approve-write", action="store_true")
     science.set_defaults(ext_func=handle)
