@@ -49,6 +49,10 @@ class BookExerciseTests(unittest.TestCase):
     def test_all_render(self):
         for name in bx.all_exercises():
             spec, report = bx.exercise(name)
+            if isinstance(spec, dict) and "raster" in spec:      # form painter exercises paint pixels directly
+                self.assertIn(report["lesson"], bs.LESSON_BY_ID)
+                self.assertTrue((bx.exercise(name)[0]["raster"] == spec["raster"]).all(), name)
+                continue
             img = render_spec(spec)
             self.assertEqual(img.shape, (512, 512, 3), name)
             self.assertGreater(int((img.sum(axis=2) < 300).sum()), 100, name)
@@ -319,3 +323,51 @@ class MediaV78Tests(unittest.TestCase):
         self.assertTrue(r["all_five"])
         for name in ("km-darks", "verlet-hair"):
             self.assertIn(bx.exercise(name)[1]["lesson"], bs.LESSON_BY_ID)
+
+
+class FormPainterTests(unittest.TestCase):
+    """Workshop 2026-11-30: how the pen reached the Disney-style lake girl (forms, Disney eye, measuring, layers)."""
+    from living_pen import form_painter as F
+
+    def test_form_sphere_is_volume_not_line(self):
+        _, r = bx.exercise("form-sphere")
+        self.assertTrue(r["forms_not_lines"])
+        self.assertGreater(r["lit"], r["shadow"] + .12)
+        self.assertGreater(r["darkest_inside"], .2)          # no black outline inside the form
+
+    def test_disney_eye_construction(self):
+        spec, r = bx.exercise("disney-eye")
+        self.assertTrue(r["ok"], r)
+        self.assertTrue(r["lid_covers_iris_top"])
+        self.assertEqual(spec["raster"].ndim, 3)
+        cv = self.F.FormCanvas(120, 90, 1.0, bg="#F2B48E")
+        closed = self.F.disney_eye(cv, [(14, 50), (40, 24), (82, 26), (100, 52)], [(100, 52), (60, 75), (14, 50)],
+                                   iris=(60, 39), r=21, blink=1.0)
+        self.assertFalse(closed["open"])
+
+    def test_measure_tools(self):
+        from PIL import Image
+        ref = Image.new("RGB", (200, 200), (90, 120, 150))
+        g = self.F.ref_grid(ref, (0, 0, 200, 200), step=50, scale=1)
+        self.assertEqual(g.size, (200, 200))
+        self.assertEqual(g.getpixel((100, 125)), (255, 0, 0))   # x=100 line is the red hundred line
+        cv = self.F.FormCanvas(200, 200, 1.0, bg="#000000")
+        cv.flat(self.F.ellipse(100, 100, 40, 40), "#FFFFFF")
+        ov, rep = self.F.silhouette_overlay(Image.fromarray(cv.array()), (0, 0, 0), ref)
+        self.assertGreater(rep["coverage"], .1)
+        self.assertEqual(ov.getpixel((60, 100))[0], 255)
+
+    def test_method_and_lessons_wired(self):
+        self.assertEqual([s["step"] for s in self.F.METHOD][:2], ["measure", "forms"])
+        for lid in ("VAL-16", "CAR-10", "CAR-11", "ANI-19", "OBS-09", "CMP-09", "FRM-14"):
+            self.assertIn(lid, bs.LESSON_BY_ID)
+        self.assertEqual(bs.LESSON_BY_ID["CAR-10"]["exercise"], "disney-eye")
+        self.assertIn("kit:workshop-lake-girl", bs.KITS)
+
+    def test_cli_draws_raster_exercise(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "eye.png")
+            p = subprocess.run([sys.executable, str(HERE / "rose.py"), "pen", "school", "draw", "disney-eye", "--out", out,
+                                "--approve-write"], cwd=HERE, capture_output=True, text=True, timeout=120)
+            res = json.loads(p.stdout)
+            self.assertTrue(res["ok"]); self.assertTrue(res["report"]["ok"]); self.assertTrue(os.path.exists(out))

@@ -405,6 +405,10 @@ The owner uploaded seven drawing books, which were reassembled from chunks and s
   - Kubelka-Munk pigment mixing, a bristle dry brush, a Verlet hair chain and an SDF five-value mannequin.
   - 139 lessons in total, plus 3 exercises (`km-darks`, `verlet-hair`, `sdf-five-values`).
   - Tests: `MediaV78Tests`.
+- **Form painter (lake-girl workshop).** `living_pen/form_painter.py` holds the method behind the Disney-style lake-girl video:
+  - Volumetric shading instead of black outlines, the Disney eye, a labelled reference grid with a silhouette overlay, and the `METHOD` steps.
+  - 146 lessons in total (VAL-16, CAR-10, CAR-11, ANI-19, OBS-09, CMP-09, FRM-14), plus 2 exercises (`form-sphere`, `disney-eye`). `pen school draw` accepts raster exercises.
+  - Tests: `FormPainterTests`. The full scene script stays in the session scratchpad, not in Git.
 - **First full showcase.** A 5-second girl-fishing video (1080x1920, 24 fps), drawn entirely with the pen:
   - The background was painted with the story_painter brush; the girl and fish were drawn with Stroke and Qalam ink.
   - Uses IK, springs, stagger, contact shadows and complementary darks.

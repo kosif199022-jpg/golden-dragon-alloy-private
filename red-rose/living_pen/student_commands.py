@@ -47,7 +47,7 @@ def _school(args):
     if out.suffix.lower() != ".png":
         raise ValueError("PNG output required")
     spec, report = exercise(args.exercise)
-    image = render_spec(spec)
+    image = spec["raster"] if isinstance(spec, dict) and "raster" in spec else render_spec(spec)
     data = png_bytes(image)
     with out.open("xb") as f:
         f.write(data)
