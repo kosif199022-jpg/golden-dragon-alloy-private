@@ -870,7 +870,30 @@ def _token_at(text, line, column):
     return m.group(0) if m else ''
 
 
-def _triage(finding, token):
+def _reviewed_nadesiko_integrity(finding, token, text):
+    """Recognize only integrity fields of the reviewed, exact npm lockfile."""
+    path = finding['path']
+    if path not in ('living_pen/runtime_profiles/nadesiko/package-lock.json',
+                    'red-rose/living_pen/runtime_profiles/nadesiko/package-lock.json'):
+        return False
+    if finding['kind'] != 'high_entropy_string':
+        return False
+    if not re.fullmatch(r'sha512-[A-Za-z0-9+/]{86}==', token):
+        return False
+    lines = text.splitlines()
+    line = finding['line']
+    if not 1 <= line <= len(lines):
+        return False
+    if not re.fullmatch(r'\s*"integrity": "' + re.escape(token) + r'",?\s*', lines[line - 1]):
+        return False
+    # Git blob identity of the inspected lock (24 npm integrity fields).
+    # Normalize checkout line endings only; all other modifications require review.
+    data = text.replace('\r\n', '\n').encode('utf-8')
+    header = ('blob %d\0' % len(data)).encode('ascii')
+    return hashlib.sha1(header + data).hexdigest() == '44b6ae75caa0ad0e8097be6d59d7abb450588ed8'
+
+
+def _triage(finding, token, text=''):
     """Explain a heuristic secret finding, or leave it 'unreviewed' (which blocks a release)."""
     kind, base = finding['kind'], finding['path'].split('/')[-1].split('::')[0]
     low = token.lower()
@@ -879,6 +902,8 @@ def _triage(finding, token):
         return 'labelled_demo_value' if any(m in low for m in _DEMO_MARKERS) else 'unreviewed'
     if kind == 'private_key_header':
         return 'test_fixture' if is_test else 'unreviewed'
+    if _reviewed_nadesiko_integrity(finding, token, text):
+        return 'reviewed_npm_integrity'
     if re.fullmatch(r'[0-9a-f]{32,}', low.strip('.:`)\'"')):
         return 'hex_digest'
     if any(m in low for m in _DEMO_MARKERS):
@@ -943,7 +968,7 @@ def _scan(paths_sizes, texts):
     for f, text in findings:
         tok = _token_at(text, f['line'], f['column'])
         triaged.append({'path': f['path'], 'line': f['line'], 'kind': f['kind'], 'masked': f['masked'],
-                        'triage': _triage(f, tok)})
+                        'triage': _triage(f, tok, text)})
     unreviewed = [t for t in triaged if t['triage'] == 'unreviewed']
     counts = {}
     for t in triaged:
