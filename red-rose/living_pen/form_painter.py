@@ -272,48 +272,49 @@ def _resample(pts, n):
 
 
 def disney_eye(cv, top, bot, iris, r, gaze=(0, 0), blink=0., smile=0., side=-1, iris_col="#65733C",
-               sclera="#FFF7DF", lash=(40, 24, 18), X=None):
+               sclera="#FFF7DF", lash=(40, 24, 18), X=None, flicks=3, scale=None):
     """Build one eye. top: outer corner -> over the top -> inner corner; bot: inner -> under -> outer.
 
     side = -1 when the outer corner is on the left of the image, +1 on the right. Returns a report of the parts.
     """
     X = X or (lambda p: p)
+    s = scale if scale is not None else r / 21.   # sizes below were tuned on r = 21
     T = lambda pts: [X(p) for p in pts]  # noqa: E731
-    bot_s = [(x, y - 4 * smile * math.sin(math.pi * i / (len(bot) - 1))) for i, (x, y) in enumerate(bot)]
+    bot_s = [(x, y - 4 * s * smile * math.sin(math.pi * i / (len(bot) - 1))) for i, (x, y) in enumerate(bot)]
     n = 12
     tp = _resample(top, n); bt = _resample(bot_s[::-1], n)
     if math.hypot(bt[0][0] - tp[0][0], bt[0][1] - tp[0][1]) > math.hypot(bt[-1][0] - tp[0][0], bt[-1][1] - tp[0][1]):
         bt = bt[::-1]
     lid = [(a[0] + (b[0] - a[0]) * min(.97, blink), a[1] + (b[1] - a[1]) * min(.97, blink)) for a, b in zip(tp, bt)]
     white = T(smooth(top + bot_s[1:-1], closed=True, step=1.2))
-    lidw = [3.4, 3.2, 2.9, 2.6, 2.2, 1.9, 1.6, 1.4, 1.2, 1.0, .9, .7]
+    lidw = [w * s for w in (3.4, 3.2, 2.9, 2.6, 2.2, 1.9, 1.6, 1.4, 1.2, 1.0, .9, .7)]
     rep = {"open": blink < .9}
     if blink < .9:
         vis = cv.full(T(lid + bt[::-1])); whM = cv.full(white) * vis
-        cv.paint(white, sclera, "#E7D2C0", "#FFFDF4", relief=7, clip=vis)
+        cv.paint(white, sclera, "#E7D2C0", "#FFFDF4", relief=7 * s, clip=vis)
         ix, iy = iris[0] + gaze[0], iris[1] + gaze[1]
-        cv.flat(T(ellipse(ix, iy, r * .92, r, n=40)), "#3A4120", clip=whM)                       # dark limbal ring
+        cv.flat(T(ellipse(ix, iy, r * .92, r, n=40)), mix(iris_col, "#000000", .62), clip=whM)                       # dark limbal ring
         cv.paint(T(ellipse(ix, iy, r * .80, r * .87, n=40)), iris_col, mix(iris_col, "#000000", .38),
-                 mix(iris_col, "#FFFFFF", .25), relief=5, L=np.array([.3, .55, .78]), clip=whM)
-        cv.soft(T(ellipse(ix + 1, iy + r * .42, r * .52, r * .34)), mix(iris_col, "#FFFF99", .45), .55, 2.5, clip=whM)
+                 mix(iris_col, "#FFFFFF", .25), relief=5 * s, L=np.array([.3, .55, .78]), clip=whM)
+        cv.soft(T(ellipse(ix + 1, iy + r * .42, r * .52, r * .34)), mix(iris_col, "#FFFF99", .45), .55, 2.5 * s, clip=whM)
         for j in range(16):
             a = j * math.tau / 16 + .2
             cv.stroke(T([(ix + r * .46 * math.cos(a), iy + r * .5 * math.sin(a)), (ix + r * .78 * math.cos(a), iy + r * .84 * math.sin(a))]),
-                      [.9, .5], mix(iris_col, "#000000", .4), .45, clip=whM)
-        cv.paint(T(ellipse(ix + .5, iy + .5, r * .54, r * .57, n=32)), "#171611", "#171611", "#2C2A22", relief=3, clip=whM)
-        cv.soft(T([(p[0], p[1] - 2) for p in tp] + [(p[0], p[1] + 9) for p in tp[::-1]]), "#8C5A4C", .42, 3, clip=whM)
-        cv.dot(*X((ix - r * .34, iy - r * .38)), r * .25, "#FFFFFF", .97, soft=.6, clip=whM)
-        cv.dot(*X((ix + r * .36, iy + r * .30)), r * .11, "#FFFFFF", .9, soft=.4, clip=whM)
+                      [.9 * s, .5 * s], mix(iris_col, "#000000", .4), .45, clip=whM)
+        cv.paint(T(ellipse(ix + .5, iy + .5, r * .54, r * .57, n=32)), "#171611", "#171611", "#2C2A22", relief=3 * s, clip=whM)
+        cv.soft(T([(p[0], p[1] - 2 * s) for p in tp] + [(p[0], p[1] + 9 * s) for p in tp[::-1]]), "#8C5A4C", .42, 3 * s, clip=whM)
+        cv.dot(*X((ix - r * .34, iy - r * .38)), r * .25, "#FFFFFF", .97, soft=.6 * s, clip=whM)
+        cv.dot(*X((ix + r * .36, iy + r * .30)), r * .11, "#FFFFFF", .9, soft=.4 * s, clip=whM)
         cv.stroke(lid and T(lid), lidw, lash, .95)
         rep.update(iris=(ix, iy), r=r)
     else:
-        cv.stroke(T([(p[0], p[1] + 2) for p in bt]), lidw, lash, .95)
+        cv.stroke(T([(p[0], p[1] + 2 * s) for p in bt]), lidw, lash, .95)
     ox, oy = tp[0]
-    for dx, dy, ln in ((0, 0, 15), (4, -6, 13), (9, -10, 10)):
+    for dx, dy, ln in [(v[0] * s, v[1] * s, v[2] * s) for v in ((0, 0, 15), (4, -6, 13), (9, -10, 10))][:flicks]:
         p0 = (ox + (-dx if side > 0 else dx), oy + dy * (1 - blink))
         cv.stroke(T([p0, (p0[0] + side * ln * .45, p0[1] - ln * .4 * (1 - blink * .5)), (p0[0] + side * ln * .9, p0[1] - ln * .55 * (1 - blink * .5))]),
-                  [1.9, 1.2, .2], lash, .9)
-    cv.stroke(T(bot_s[1:-1]), [.4, .9, 1.1, 1.1, .9, .4][:max(2, len(bot_s) - 2)], "#9A5A48", .45, soft=.6)
+                  [1.9 * s, 1.2 * s, .2 * s], lash, .9)
+    cv.stroke(T(bot_s[1:-1]), [w * s for w in (.4, .9, 1.1, 1.1, .9, .4)][:max(2, len(bot_s) - 2)], "#9A5A48", .45, soft=.6 * s)
     rep["lid"] = lid
     return rep
 

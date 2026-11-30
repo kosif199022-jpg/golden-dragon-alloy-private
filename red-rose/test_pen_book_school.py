@@ -371,3 +371,31 @@ class FormPainterTests(unittest.TestCase):
                                 "--approve-write"], cwd=HERE, capture_output=True, text=True, timeout=120)
             res = json.loads(p.stdout)
             self.assertTrue(res["ok"]); self.assertTrue(res["report"]["ok"]); self.assertTrue(os.path.exists(out))
+
+
+class CharacterSheetTests(unittest.TestCase):
+    """Model sheet measured from a reference, and likeness scoring of a drawing against it."""
+    from living_pen import character_sheet as CS
+
+    def test_sheet_and_likeness(self):
+        from PIL import Image
+        ref = Image.new("RGB", (100, 200), (110, 20, 30))
+        ref.paste((230, 160, 130), (40, 10, 60, 40))
+        sheet = self.CS.make_sheet("t", [ref], {"coat": [(0, (10, 100, 90, 190))], "skin": [(0, (42, 12, 58, 38))]},
+                                   {"head_top": (50, 10), "chin": (50, 40), "feet": (50, 220), "eye_l": (45, 25), "eye_r": (55, 25)})
+        self.assertEqual(sheet["parts"]["coat"]["hex"], "#6E141E")
+        self.assertEqual(sheet["proportions"]["heads_tall"], 7.0)
+        good = self.CS.likeness(sheet, ref, {"coat": (10, 100, 90, 190), "skin": (42, 12, 58, 38)})
+        self.assertTrue(good["ok"])
+        bad = self.CS.likeness(sheet, Image.new("RGB", (100, 200), (40, 40, 160)), {"coat": (10, 100, 90, 190)})
+        self.assertFalse(bad["ok"]); self.assertEqual(bad["worst"], "coat")
+        self.assertLess(self.CS.delta_e((255, 255, 255), (254, 254, 254)), 1)
+        with self.assertRaises(ValueError):
+            self.CS.likeness(sheet, ref, {"hat": (0, 0, 5, 5)})
+
+    def test_eye_scales_down(self):
+        from living_pen import form_painter as F
+        cv = F.FormCanvas(60, 40, 2.0, bg="#F2B48E")
+        rep = F.disney_eye(cv, [(8, 22), (18, 14), (30, 12), (42, 16), (50, 24)], [(50, 24), (40, 30), (28, 32), (16, 29), (8, 22)],
+                           (29, 19), 7, flicks=0)
+        self.assertTrue(rep["open"])
