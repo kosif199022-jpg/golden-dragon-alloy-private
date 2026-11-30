@@ -285,3 +285,37 @@ class DeepReadTests(unittest.TestCase):
         for name in ("lip-sync", "stagger-vibration", "age-growth", "contact-shadow", "eye-pair-tilt"):
             _, r = bx.exercise(name)
             self.assertIn(r["lesson"], bs.LESSON_BY_ID)
+
+
+class MediaV78Tests(unittest.TestCase):
+    """V78 ideas rebuilt natively: Kubelka-Munk, bristle brush, Verlet chain, SDF values, balloon words."""
+    from living_pen import book_media as M
+
+    def test_km_round_trip_and_darks(self):
+        import numpy as np
+        r = np.array([.2, .5, .8])
+        self.assertTrue(np.allclose(self.M.reflect(self.M.ks(r)), r, atol=1e-9))
+        mid = self.M.km_mix({"ultramarine": .5, "burnt_sienna": .5})["rgb"]
+        a, b = self.M.km_mix({"ultramarine": 1})["rgb"], self.M.km_mix({"burnt_sienna": 1})["rgb"]
+        self.assertLess(sum(mid), sum((x + y) / 2 for x, y in zip(a, b)))
+        with self.assertRaises(ValueError):
+            self.M.km_mix({"unobtainium": 1})
+
+    def test_bristle_dry_brush(self):
+        out, r = self.M.bristle_stroke([(10, 40, 1), (380, 40, .8)], 80, 400)
+        self.assertGreater(r["dry_skips"], 0)
+        self.assertGreater(out[:, 10:60].mean(), out[:, 330:380].mean())   # full at the start, dry at the end
+
+    def test_verlet_and_balloon(self):
+        ch = self.M.VerletChain((0, 0), links=8, length=10)
+        for _ in range(40):
+            ch.step(wind=.3, collider=((5, 40), 12))
+        self.assertLess(ch.stretch(), .05)
+        self.assertFalse(self.M.balloon_ok(" ".join(["kalam"] * 19))["ok"])
+        self.assertTrue(self.M.balloon_ok("ana gay")["better"])
+
+    def test_sdf_five_values(self):
+        _, r = bx.exercise("sdf-five-values")
+        self.assertTrue(r["all_five"])
+        for name in ("km-darks", "verlet-hair"):
+            self.assertIn(bx.exercise(name)[1]["lesson"], bs.LESSON_BY_ID)

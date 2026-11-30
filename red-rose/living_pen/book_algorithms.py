@@ -316,3 +316,5 @@ ALGO_EXERCISES = {"ik-reach": ik_reach, "expression-blend": expression_blend,
 
 from .book_deep import DEEP_EXERCISES  # noqa: E402  (third pass over the books)
 ALGO_EXERCISES.update(DEEP_EXERCISES)
+from .book_media import MEDIA_EXERCISES  # noqa: E402  (V78 ideas, rebuilt natively)
+ALGO_EXERCISES.update(MEDIA_EXERCISES)

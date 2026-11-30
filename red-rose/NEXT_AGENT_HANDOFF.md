@@ -401,3 +401,11 @@ The owner uploaded seven drawing books, which were reassembled from chunks and s
   - STO-02 adapts Hart's left-to-right reading rule to Arabic (right to left).
   - Added `living_pen/book_deep.py`, with 5 measured exercises: `lip-sync`, `stagger-vibration`, `age-growth`, `contact-shadow` and `eye-pair-tilt`.
   - Tests: `DeepReadTests`. A test caught vibration frames that nearly overlapped, and that was fixed.
+- **V78 package (read, not executed).** Its ideas were rebuilt in `living_pen/book_media.py`:
+  - Kubelka-Munk pigment mixing, a bristle dry brush, a Verlet hair chain and an SDF five-value mannequin.
+  - 139 lessons in total, plus 3 exercises (`km-darks`, `verlet-hair`, `sdf-five-values`).
+  - Tests: `MediaV78Tests`.
+- **First full showcase.** A 5-second girl-fishing video (1080x1920, 24 fps), drawn entirely with the pen:
+  - The background was painted with the story_painter brush; the girl and fish were drawn with Stroke and Qalam ink.
+  - Uses IK, springs, stagger, contact shadows and complementary darks.
+  - The scene script lives in the session scratchpad, not in Git. The video was delivered to the owner.
