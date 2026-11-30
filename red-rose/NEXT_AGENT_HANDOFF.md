@@ -391,3 +391,7 @@ The owner uploaded seven drawing books, which were reassembled from chunks and s
   - Added 26 native exercises, plus `pen school analyze value-map|palette` and `pen learn record --scores`.
   - The critic scorecard gives pass only when every score is at least 8.
   - The uploaded scripts and V76 modules were read, not executed or copied.
+- **Third batch.** The V77 package was read, not executed. Its ideas were rebuilt in `living_pen/book_algorithms.py`, which adds:
+  - 4 more exercises.
+  - VAL-10 and CMP-04 (90 lessons in total).
+  - `pen school analyze hatching|balance`.

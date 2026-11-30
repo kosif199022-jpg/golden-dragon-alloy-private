@@ -31,7 +31,7 @@ class BookSchoolTests(unittest.TestCase):
     def test_every_exercise_is_served(self):
         for L in bs.LESSONS:
             if L["exercise"]:
-                self.assertTrue(L["exercise"] in bx.NATIVE or L["exercise"] in bx.EXISTING, L["exercise"])
+                self.assertTrue(L["exercise"] in bx.all_exercises() or L["exercise"] in bx.EXISTING, L["exercise"])
 
     def test_routing(self):
         self.assertEqual(bs.lessons_for("ارسم بنت واقفة وقفة مرتاحة")[0]["id"], "FIG-07")
@@ -47,7 +47,7 @@ class BookSchoolTests(unittest.TestCase):
 
 class BookExerciseTests(unittest.TestCase):
     def test_all_render(self):
-        for name in bx.NATIVE:
+        for name in bx.all_exercises():
             spec, report = bx.exercise(name)
             img = render_spec(spec)
             self.assertEqual(img.shape, (512, 512, 3), name)
@@ -163,3 +163,75 @@ class KitLessonTests(unittest.TestCase):
         arr, rep = bx.value_map(grad, 5)
         self.assertEqual(arr.shape, (10, 100, 3)); self.assertEqual(len(rep["share"]), 5)
         self.assertLess(int(arr[0, 0, 0]), int(arr[0, -1, 0]))  # dark input -> dark band
+
+
+class AlgorithmTests(unittest.TestCase):
+    def setUp(self):
+        from living_pen import book_algorithms as A
+        self.A = A
+
+    def test_ik(self):
+        r = self.A.solve_2bone_ik((0, 0), (1.2, .5), 1, 1)
+        self.assertTrue(r["reached"])
+        import math
+        self.assertAlmostEqual(math.dist((0, 0), r["joint"]), 1, places=6)
+        self.assertAlmostEqual(math.dist(r["joint"], (1.2, .5)), 1, places=6)
+        far = self.A.solve_2bone_ik((0, 0), (5, 0), 1, 1)
+        self.assertFalse(far["reached"]); self.assertAlmostEqual(far["end"][0], 2, places=5)
+        with self.assertRaises(ValueError):
+            self.A.solve_2bone_ik((0, 0), (1, 0), 0, 1)
+
+    def test_balance_and_mass(self):
+        self.assertAlmostEqual(sum(self.A.SEGMENT_MASS.values()) + sum(
+            self.A.SEGMENT_MASS[k] for k in ("upper_arm", "forearm", "hand", "thigh", "shank", "foot")), 1, places=3)
+        for kind in ("contrapposto", "balance"):
+            self.assertTrue(self.A.balance_check(bx._stick_pose(kind))["balanced"], kind)
+        P = dict(bx._stick_pose("balance"), support=(.3, .92))
+        self.assertFalse(self.A.balance_check(P)["balanced"])
+
+    def test_expression_blend(self):
+        self.assertEqual(self.A.blend_expression({"anger": 1}), self.A.MOOD_VECTORS["anger"])
+        mid = self.A.blend_expression({"neutral": 1, "anger": 1})
+        self.assertAlmostEqual(mid[0], -.0175)
+        with self.assertRaises(ValueError):
+            self.A.blend_expression({"rage": 1})
+
+    def test_rdp_and_ou(self):
+        line = [(i / 10, 0) for i in range(11)]
+        self.assertEqual(self.A.rdp(line, .01), [(0, 0), (1, 0)])
+        _, r = bx.exercise("simplify-degrees")
+        pts = [d["points"] for d in r["degrees"]]
+        self.assertEqual(pts, sorted(pts, reverse=True))
+        wander = self.A.ou_seeking_line(line, sigma=.01, seed=2)
+        self.assertLess(max(abs(y) for _, y in wander), .1)
+
+    def test_180_rule(self):
+        r = self.A.line_of_action((0, 0), (1, 0), [(.5, 1), (.2, .5), (.5, -1)])
+        self.assertEqual(r["crossing_shots"], [2]); self.assertEqual(r["repaired"][2], (.5, 1))
+        self.assertTrue(self.A.line_of_action((0, 0), (1, 0), [(.5, 1), (.9, 2)])["valid"])
+        with self.assertRaises(ValueError):
+            self.A.line_of_action((0, 0), (0, 0), [(1, 1)])
+
+    def test_darks_and_quadrants(self):
+        r = self.A.complementary_darks([200, 60, 40])
+        self.assertTrue(r["never_pure_black"])
+        lum = [sum(c) for c in r["darks"]]
+        self.assertEqual(lum, sorted(lum, reverse=True))
+        import numpy as np
+        img = np.full((20, 20, 3), 255, np.uint8); img[:10, :10] = 0
+        q = self.A.quadrant_mass(img)
+        self.assertEqual(q["quadrants"][0], 1.0); self.assertEqual(q["balance"], 0.0)
+
+    def test_reference_hatching_follows_value(self):
+        import numpy as np
+        yy, xx = np.mgrid[0:120, 0:120] / 120.
+        u, v = (xx - .5) / .36, (yy - .5) / .36
+        q = u * u + v * v; w = np.sqrt(np.clip(1 - q, 0, 1))
+        img = np.where(q < 1, 30 + 215 * np.clip(-.55 * u - .6 * v + .58 * w, 0, 1), 240).astype(np.uint8)
+        spec, r = self.A.reference_hatching(img)
+        self.assertGreater(r["strokes"], 50)
+        out = render_spec(spec)
+        lit = out[160:200, 160:200].mean(); dark = out[310:350, 310:350].mean()   # lit upper-left vs shadow side
+        self.assertGreater(lit, dark)
+        with self.assertRaises(ValueError):
+            self.A.reference_hatching(np.full((40, 40), 200, np.uint8))

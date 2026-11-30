@@ -3,7 +3,7 @@
 pen school list [--track T]          syllabus of book lessons
 pen school show <LESSON-ID>          one lesson card with book page refs
 pen school draw <exercise> --out x.png --approve-write
-pen school analyze value-map|palette <image> [--out x.png --approve-write]
+pen school analyze value-map|palette|hatching|balance <image> [--out x.png --approve-write]
 pen learn brief "<task>"             read-only pre-job brief
 pen learn record --task ... --lessons A,B (--outcome pass|revise|fail | --scores line=8,value=7)
                  [--mistake ... --rule ... --trigger ...] --approve-write
@@ -65,6 +65,26 @@ def _analyze(args):
     with Image.open(src) as im:
         im.thumbnail((1024, 1024))
         rgb = im.convert("RGB")
+    if args.kind == "hatching":
+        if not (args.out and args.approve_write):
+            _out({"ok": False, "error": "hatching renders a PNG: give --out x.png --approve-write"})
+            return 3
+        from .book_algorithms import reference_hatching
+        from .render import render_spec, png_bytes
+        out = Path(args.out)
+        if out.suffix.lower() != ".png":
+            raise ValueError("PNG output required")
+        import numpy as np
+        spec, report = reference_hatching(np.asarray(rgb.resize((min(rgb.width, 320), max(8, round(rgb.height * min(rgb.width, 320) / rgb.width))))))
+        data = png_bytes(render_spec(spec))
+        with out.open("xb") as f:
+            f.write(data)
+        _out({"ok": True, "output": str(out), "sha256": hashlib.sha256(data).hexdigest(), **report})
+        return 0
+    if args.kind == "balance":
+        from .book_algorithms import quadrant_mass
+        _out({"ok": True, **quadrant_mass(rgb)})
+        return 0
     if args.kind == "palette":
         _out({"ok": True, **palette(rgb, args.count)})
         return 0
@@ -137,15 +157,15 @@ def handle(args):
 
 
 def register(actions):
-    from .book_exercises import NATIVE
+    from .book_exercises import all_exercises
     from .book_school import TRACKS
     school = actions.add_parser("school", help="book school: lessons extracted from the drawing books")
     ss = school.add_subparsers(dest="school_action", required=True)
     ls = ss.add_parser("list"); ls.add_argument("--track", choices=sorted(TRACKS))
     sh = ss.add_parser("show"); sh.add_argument("lesson")
-    dr = ss.add_parser("draw"); dr.add_argument("exercise", choices=sorted(NATIVE))
+    dr = ss.add_parser("draw"); dr.add_argument("exercise", choices=sorted(all_exercises()))
     dr.add_argument("--out", required=True); dr.add_argument("--approve-write", action="store_true")
-    an = ss.add_parser("analyze"); an.add_argument("kind", choices=["value-map", "palette"])
+    an = ss.add_parser("analyze"); an.add_argument("kind", choices=["value-map", "palette", "hatching", "balance"])
     an.add_argument("image"); an.add_argument("--count", type=int, default=5)
     an.add_argument("--out"); an.add_argument("--approve-write", action="store_true")
     for p in (ls, sh, dr, an):

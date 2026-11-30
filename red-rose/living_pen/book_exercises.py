@@ -292,10 +292,10 @@ def _stick_pose(kind):
     else:  # one-leg balance, torso leaning forward, free leg lifted back
         P = dict(head=(.47, .13), neck=(.5, .22), sh_l=(.39, .22), sh_r=(.61, .24),
                  spine_mid=(.52, .36), pelvis_c=(.54, .5), hip_l=(.47, .51), hip_r=(.6, .49),
-                 knee_l=(.51, .7), ankle_l=(.5, .9), toe_l=(.54, .92),
+                 knee_l=(.53, .7), ankle_l=(.52, .9), toe_l=(.56, .92),
                  knee_r=(.72, .6), ankle_r=(.84, .72), toe_r=(.87, .7),
                  elbow_l=(.25, .26), hand_l=(.13, .24), elbow_r=(.74, .27), hand_r=(.86, .25),
-                 support=(.5, .92))
+                 support=(.52, .92))
     return P
 
 
@@ -546,9 +546,11 @@ def _poly_ellipse(cx, cy, rx, ry, n=48, a0=0., a1=TAU):
 def _face(sh, cx, cy, r, mood):
     """Bean head with brows, eyes and mouth set together for one mood (MAN-05)."""
     sh.ellipse(cx, cy, r, r * 1.08, width=2.4)
-    M = {  # brow inner/outer lift, eye openness, mouth curve, mouth open
+    M = mood if isinstance(mood, tuple) else {  # brow inner/outer lift, eye openness, mouth curve, mouth open
         "neutral": (0, 0, 1., 0., 0.), "joy": (.01, .01, .55, .9, .3), "anger": (-.035, .015, .8, -.4, 0.),
         "sadness": (.03, -.01, .8, -.7, 0.), "surprise": (.04, .03, 1.4, 0., .9), "worry": (.03, -.005, 1.1, -.3, .2)}[mood]
+    if len(M) != 5:
+        raise ValueError("face controls must have five values")
     bin_, bout, eye, curve, open_ = M
     for side in (-1, 1):
         ex, ey = cx + side * r * .38, cy - r * .1
@@ -940,7 +942,13 @@ EXISTING = {
 }
 
 
+def all_exercises():
+    from .book_algorithms import ALGO_EXERCISES
+    return {**NATIVE, **ALGO_EXERCISES}
+
+
 def exercise(name):
-    if name not in NATIVE:
+    table = all_exercises()
+    if name not in table:
         raise ValueError(f"unknown native book exercise: {name}")
-    return NATIVE[name]()
+    return table[name]()
