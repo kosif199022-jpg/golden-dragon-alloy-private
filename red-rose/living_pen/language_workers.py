@@ -49,7 +49,7 @@ def _execute(worker, n):
         raise FileNotFoundError(exe)
     path = str(Path(path).resolve())
     with tempfile.TemporaryDirectory() as cwd:
-        common = dict(cwd=cwd, env=_environment(), timeout=5,
+        common = dict(cwd=cwd, env=_environment(), timeout=20,
                       capture_output=True, text=True, encoding="utf-8", check=True)
         version = subprocess.run([path,"--version"], **common).stdout.strip()
         result = subprocess.run([path,flag,script],

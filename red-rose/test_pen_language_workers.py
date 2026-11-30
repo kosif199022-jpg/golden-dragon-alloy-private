@@ -40,17 +40,30 @@ class TestLanguageWorkers(unittest.TestCase):
         self.assertEqual(receipt["executed"],"javascript")
         self.assertTrue(receipt["fallback"])
 
+    def _assert_native_png(self, worker):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as buf:
+            out=Path(tmp)/"native.png"
+            args=argparse.Namespace(approve_write=True,out=str(out),petals=8,worker=worker,size=128)
+            self.assertEqual(workers.handle(args),0)
+            import json
+            receipt=json.loads(buf.getvalue())
+            self.assertEqual(receipt["executed"],worker)
+            self.assertFalse(receipt["fallback"])
+            self.assertTrue(out.read_bytes().startswith(b"\x89PNG"))
+
     @unittest.skipUnless(shutil.which("ruby"),"Ruby not installed")
     def test_actual_ruby(self):
         _,receipt=workers.plan(8,"ruby",128)
         self.assertEqual(receipt["executed"],"ruby")
         self.assertTrue(receipt["version"])
+        self._assert_native_png("ruby")
 
     @unittest.skipUnless(shutil.which("node"),"Node not installed")
     def test_actual_javascript(self):
         _,receipt=workers.plan(8,"javascript",128)
         self.assertEqual(receipt["executed"],"javascript")
         self.assertTrue(receipt["version"])
+        self._assert_native_png("javascript")
 
     def test_write_gate_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):

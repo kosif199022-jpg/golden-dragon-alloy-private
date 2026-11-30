@@ -11,3 +11,6 @@ python -m unittest test_pen_language_workers -v
 ```
 
 Receipts identify the actual worker, version, geometry and output hashes and failures. Keep this CLI-only pilot out of the capability registry until exact-head tests and qualification. Ruby and JavaScript native tests skip when unavailable; Python fallback tests always run. Next: approved pinned setup profiles, Nadesiko/Tonyu/SATySFi native probes, differentiated geometry and motion jobs, full registry reconciliation and visual A/B benchmarks. Existing Magic Ink, V69 protections and scene renderers remain unchanged. No production quality or language-wide coverage claim.
+
+## Windows qualification checkpoint (2026-11-30)
+Initial exact-head Windows run failed native Ruby once, then the same runtime succeeded on retry. Cold-start latency is suspected, not proven. Each subprocess has a bounded 20-second timeout (previously 5). Both native-runtime tests now require actual PNG export and a no-fallback receipt. Local modified-source run: six tests passed; Ruby 3.4.12, Node 26.13.0 and Python exported identical nonblank 512x512 PNGs; independent pixel comparison passed. Fresh exact-commit CI and visual review remain required. This remains a narrow geometry pilot, not a certified global workforce.
