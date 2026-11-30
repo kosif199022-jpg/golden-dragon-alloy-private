@@ -100,6 +100,8 @@ def register(sub):
     register_magic_ink(actions)
     from .japanese_art import register as register_japanese_art
     register_japanese_art(actions)
+    from .student_commands import register as register_student
+    register_student(actions)
     media = actions.add_parser("media", help="experimental local mixed-media renderer")
     media.add_argument("spec")
     media.add_argument("--out", required=True)

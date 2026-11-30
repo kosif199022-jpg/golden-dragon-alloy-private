@@ -374,3 +374,14 @@ PR 98 regression failure reproduced: R6 scanned a temporary file path as a media
 
 ### 2026-11-30 — workforce 3D preview / PR #100
 Nadesiko PR #99 merged into main at 842da29. Tonyu original probe passed Windows/Linux CI on d81de83; expanded PR #100 remains draft pending new exact-head full regression and review. New workforce_director.py validates actual Ruby and Node radial data, Nadesiko spiral and Tonyu gait, feeds original workers/dragon_blender.py scene and optionally repaints using existing Magic Ink VideoPainter. Native output at b28d027: Blender 5.2.3 LTS, 60 frames, 12 fps, 360x202, exactly 5 seconds, 932629 marks, full independent FFmpeg decode and contact sheet reviewed. Stylized block-like characters, approximate gait and sword contacts; not Disney quality. Video and receipt: https://github.com/kosif199022-jpg/red-rose-outputs/releases/tag/living-pen-workforce-preview-b28d027 (private outputs repo). No raw media committed to source. At 6c046ed, 18 targeted Windows tests passed, catalogue has 168 mixed candidates, 5 bounded native adapters, Blender experimental bridge. setup_workforce_cloud.sh provisions pinned Node profiles on approved request; actual Claude Cloud not tested. No capability registry promotion or exhaustive worldwide research claim. Next: qualify Go/C++/Rust and shaders against real scene IR, improve rig contacts/materials and lighting, full 24fps render, isolated packaging test, current CI and release gate review. Reproduce: python -m unittest -v test_pen_workforce_director test_pen_tonyu_probe test_pen_language_workers test_pen_nadesiko_worker; python rose.py pen workforce-dragon --nadesiko-dir TRUSTED_PROFILE --tonyu-dir TRUSTED_COMPILER --out NEW.mp4 --preview --paint --approve-write.
+
+### 2026-11-30 — Living Pen book school and student journal
+The owner uploaded seven drawing books, which were reassembled from chunks and sha256-verified. They were read privately; the five scanned ones went through Tesseract OCR.
+- Added `living_pen/book_school.py` (63 lessons across 10 tracks, with page refs into each PDF).
+- Added `living_pen/book_exercises.py` (15 native measured exercises, plus `twins_check` and `silhouette_check`).
+- Added `living_pen/continuous_learning.py` (the private Leitner journal; mistakes become rules).
+- Added `living_pen/student_commands.py` (the `pen school` and `pen learn` CLI), registered in `living_pen/cli.py`.
+- Added `living_pen/STUDENT_SCHOOL.md`, plus the student constitution in `living_pen/AGENTS.md` and `CLAUDE.md`.
+- Tests: `test_pen_book_school.py` and `test_pen_continuous_learning.py`, 21 passed. The existing pen suite also passed: 155 passed, 3 skipped.
+- Books and journal are not in Git.
+- Next: wire the brief into the workforce director and academy coordinator, so they request it automatically before a job.

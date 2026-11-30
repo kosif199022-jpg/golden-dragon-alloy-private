@@ -19,6 +19,9 @@ Before any task, read AGENT_NOTES.md and relevant recorded lessons. Run task-spe
 
 التعلم هنا تطوير للوردة الحمراء نفسها (أدوات، خوارزميات، ذاكرة، اختبارات)، وليس إعادة تدريب أي نموذج.
 
+## القلم الحي تلميذ (2026-11-30)
+أي شغلانة رسم بالقلم الحي تبدأ بـ `python rose.py pen learn brief "<المهمة>"` وتخلص بـ `pen learn record ... --approve-write`، والتفاصيل في دستور التلميذ (`living_pen/AGENTS.md`) و`living_pen/STUDENT_SCHOOL.md`. الكتب ونصوصها ودفتر التلميذ خاصين، وممنوع يدخلوا Git.
+
 ## قواعد لا تُكسر
 
 - **لا أسرار ولا ملفات شخصية** في Git: لا مفاتيح، ولا باسوردات، ولا `~/.red-rose/*`، ولا قواعد بيانات، ولا وسائط خاصة، ولا `questions/owner_1400/` في الحزم.
