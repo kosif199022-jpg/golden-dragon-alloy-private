@@ -74,5 +74,50 @@ def science_plan(topic):
         points=[r["root"],r["joint"],r["end"]]
     elif topic=="gravity-arc":
         points=[projectile((.08,.75),(.84,-2.2),4.4,i/40) for i in range(41)]
+    elif topic=="spring-follow":
+        points=[[.08+.84*i/120,.5+spring_offset(.28,0,1,42,3,4*i/120)] for i in range(121)]
     else:raise ValueError("unknown science topic")
     return dict(width=512,height=512,anchors={},strokes=[dict(points=points,width=5,pressure=.95,angle=45)])
+
+def spring_offset(displacement, velocity, mass, stiffness, damping, t):
+    """Analytic damped linear spring, relative to a stationary equilibrium.
+    Handles under-, critically and over-damped cases without time-step drift.
+    Intended for small secondary-motion offsets, not full cloth simulation.
+    """
+    x=_num(displacement,-10000,10000)
+    v=_num(velocity,-10000,10000)
+    m=_num(mass,.001,1000)
+    k=_num(stiffness,.001,100000)
+    c=_num(damping,0,100000)
+    t=_num(t,0,60)
+    a=c/(2*m)
+    w2=k/m
+    delta=w2-a*a
+    if abs(delta)<=1e-10*max(w2,a*a,1):
+        return math.exp(-a*t)*(x+(v+a*x)*t)
+    if delta>0:
+        w=math.sqrt(delta)
+        return math.exp(-a*t)*(x*math.cos(w*t)+(v+a*x)/w*math.sin(w*t))
+    q=math.sqrt(-delta)
+    r1=-w2/(a+q)
+    r2=-a-q
+    A=(v-r2*x)/(r1-r2)
+    return A*math.exp(r1*t)+(x-A)*math.exp(r2*t)
+
+def limited_two_link(root,target,upper,lower,flex_min=0.,flex_max=150.,bend=1):
+    """Planar hinge with configurable flexion measured from straight.
+    Bounds are rig parameters, not universal human anatomical measurements.
+    """
+    u,l=_num(upper,.0001,10000),_num(lower,.0001,10000)
+    lo,hi=_num(flex_min,0,180),_num(flex_max,0,180)
+    if lo>hi:raise ValueError("reversed flexion bounds")
+    a,b=_pt(root),_pt(target)
+    dx,dy=b[0]-a[0],b[1]-a[1]
+    raw=math.hypot(dx,dy)
+    def reach(deg):
+        return math.sqrt(max(0.,(u-l)**2+4*u*l*math.cos(math.radians(deg)/2)**2))
+    d=max(reach(hi),min(reach(lo),raw))
+    ex,ey=(dx/raw,dy/raw) if raw else (1.,0.)
+    result=two_link(a,(a[0]+d*ex,a[1]+d*ey),u,l,bend)
+    result["clamped"]=abs(raw-d)>1e-9
+    return result
