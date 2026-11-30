@@ -395,3 +395,9 @@ The owner uploaded seven drawing books, which were reassembled from chunks and s
   - 4 more exercises.
   - VAL-10 and CMP-04 (90 lessons in total).
   - `pen school analyze hatching|balance`.
+- **Fourth pass: deep read of all seven books, chapter by chapter.** Every uncovered chapter was read from the private OCR, and each page ref was re-checked.
+  - 46 new lessons, 136 in total, plus two new tracks: `nature` (animals, trees, fruit, markings) and `story` (agenda, reading order, rhythm, pantomime, angle thumbnails, scenes that only explain).
+  - Highlights: mouth without outline, ear placement, eyes in pairs, clothing folds, knee and foot, hand segments, age proportions, running, muscle forms, chibi, Disney dialogue sync, stagger, contact shadow, pose test, the seven steps, Hart comedy staging and cutting.
+  - STO-02 adapts Hart's left-to-right reading rule to Arabic (right to left).
+  - Added `living_pen/book_deep.py`, with 5 measured exercises: `lip-sync`, `stagger-vibration`, `age-growth`, `contact-shadow` and `eye-pair-tilt`.
+  - Tests: `DeepReadTests`. A test caught vibration frames that nearly overlapped, and that was fixed.

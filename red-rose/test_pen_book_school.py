@@ -235,3 +235,53 @@ class AlgorithmTests(unittest.TestCase):
         self.assertGreater(lit, dark)
         with self.assertRaises(ValueError):
             self.A.reference_hatching(np.full((40, 40), 200, np.uint8))
+
+
+class DeepReadTests(unittest.TestCase):
+    """Third pass over the books: dialogue sync, stagger, growth, contact shadow, eye pairs."""
+    from living_pen import book_deep as D
+
+    def test_new_tracks_and_lessons(self):
+        for lid in ("ANI-18", "FIG-21", "STO-02", "NAT-04", "FRM-10", "CMP-08"):
+            self.assertIn(lid, bs.LESSON_BY_ID)
+        self.assertIn("story", bs.TRACKS); self.assertIn("nature", bs.TRACKS)
+        self.assertGreaterEqual(len(bs.LESSONS), 130)
+        self.assertEqual(bs.lessons_for("ليب سينك لشخصية بتتكلم")[0]["id"], "ANI-18")
+
+    def test_lip_sync_rules(self):
+        r = self.D.lip_sync_schedule([(0, "m"), (0.02, "a"), (0.3, "o"), (0.5, "p"), (0.52, "e")], 24, "strong")
+        closed = [k for k in r["keys"] if k["shape"] == "closed"]
+        self.assertEqual(closed[0]["frame"], 0)                       # on the sound, not ahead
+        self.assertGreaterEqual(r["min_closed_hold"], 2)
+        self.assertTrue(all(a["for_frame"] - a["frame"] <= 5 for a in r["body_accents"]))
+        self.assertEqual(r["body_accents"][1], {"frame": 2, "for_frame": 7})
+        self.assertTrue(r["end_keeps_last_shape"])
+        with self.assertRaises(ValueError):
+            self.D.lip_sync_schedule([(0, "q")])
+        with self.assertRaises(ValueError):
+            self.D.lip_sync_schedule([(0, "a")], strength="loud")
+
+    def test_stagger_and_vibration(self):
+        self.assertEqual(self.D.stagger_sequence(4, 9), [4, 5, 4, 5, 6, 5, 6, 7, 6, 7, 8, 7, 8, 9])
+        pts, gap = self.D.vibration_positions(10, .4, .02)
+        self.assertGreater(gap, .01)
+        self.assertGreater(pts[-1][0], pts[0][0])
+        with self.assertRaises(ValueError):
+            self.D.stagger_sequence(4, 5)
+
+    def test_growth_factors(self):
+        a, b = self.D.growth_proportions(0), self.D.growth_proportions(1)
+        self.assertAlmostEqual(b["head"] / a["head"], 2); self.assertAlmostEqual(b["torso"] / a["torso"], 3)
+        self.assertAlmostEqual(b["arms"] / a["arms"], 4); self.assertAlmostEqual(b["legs"] / a["legs"], 5)
+        self.assertAlmostEqual(a["heads_tall"], 4, places=1)
+        self.assertGreater(b["heads_tall"], 6.5); self.assertEqual(b["eye_axis_from_top"], .5)
+
+    def test_shadow_and_eyes(self):
+        lo, hi = self.D.contact_shadow(.3, 0), self.D.contact_shadow(.3, .4)
+        self.assertGreater(lo["width"], hi["width"]); self.assertGreater(lo["opacity"], hi["opacity"])
+        self.assertEqual(hi["x"], .3)
+        for tilt in (-35, 0, 12):
+            self.assertAlmostEqual(self.D.eye_pair(.5, .5, tilt, .2)["angle_to_axis_deg"], 90)
+        for name in ("lip-sync", "stagger-vibration", "age-growth", "contact-shadow", "eye-pair-tilt"):
+            _, r = bx.exercise(name)
+            self.assertIn(r["lesson"], bs.LESSON_BY_ID)

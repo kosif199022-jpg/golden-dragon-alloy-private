@@ -313,3 +313,6 @@ def complementary_darks(rgb, steps=4):
 
 ALGO_EXERCISES = {"ik-reach": ik_reach, "expression-blend": expression_blend,
                   "simplify-degrees": simplification_degrees, "camera-180": camera_180}
+
+from .book_deep import DEEP_EXERCISES  # noqa: E402  (third pass over the books)
+ALGO_EXERCISES.update(DEEP_EXERCISES)
