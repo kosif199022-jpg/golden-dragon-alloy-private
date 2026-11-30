@@ -385,3 +385,9 @@ The owner uploaded seven drawing books, which were reassembled from chunks and s
 - Tests: `test_pen_book_school.py` and `test_pen_continuous_learning.py`, 21 passed. The existing pen suite also passed: 155 passed, 3 skipped.
 - Books and journal are not in Git.
 - Next: wire the brief into the workforce director and academy coordinator, so they request it automatically before a job.
+- **Second batch (same day).** The owner uploaded 13 animation/reel skill kits, a Figma file and the earlier V75/V76 pen upgrade zips.
+  - Techniques were folded in natively: 88 lessons in total, plus a `style` track.
+  - Lessons cite their sources as `kit:<name>` (registered in `book_school.KITS`).
+  - Added 26 native exercises, plus `pen school analyze value-map|palette` and `pen learn record --scores`.
+  - The critic scorecard gives pass only when every score is at least 8.
+  - The uploaded scripts and V76 modules were read, not executed or copied.

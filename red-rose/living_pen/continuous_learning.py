@@ -206,6 +206,51 @@ def record(journal, task, lessons, outcome, mistakes=(), note="", date=None):
     return validate_journal(new)
 
 
+# HAB-04: the examiner scores the rendered result, never the code (from the owner's motion-reel kit).
+CRITERIA = {
+    "observation": "النسب والزوايا مطابقة للمرجع أو للبناء",
+    "value": "القيم الخمسة موجودة والشكل مقروء بالنور والضل",
+    "line": "الخط واثق ومدبب ومفيش شخبطة",
+    "composition": "التكوين متصمم للمقاس ومفيش منطقة ميتة",
+    "readability": "مقروء على عرض الموبايل (360 بكسل)",
+    "style": "ستايل واحد ودستور الألوان محترم",
+    "motion": "حركة بسوستة ووزن ومتابعة، مفيش ظهور فجأة",
+    "polish": "مفيش فريم فاضي ولا أثر غلط ولا حرف مقطوع",
+}
+
+
+def scorecard_outcome(scores):
+    """Return (outcome, reasons) from 1..10 scores: pass if every score >= 8, fail if any < 6."""
+    if not isinstance(scores, dict) or not scores:
+        raise ValueError("scores must be a non-empty {criterion: 1..10}")
+    for k, v in scores.items():
+        if k not in CRITERIA:
+            raise ValueError(f"unknown criterion: {k} (use {', '.join(CRITERIA)})")
+        if type(v) is not int or not 1 <= v <= 10:
+            raise ValueError(f"score for {k} must be 1..10")
+    low = sorted((v, k) for k, v in scores.items())
+    if low[0][0] < 6:
+        return "fail", [k for v, k in low if v < 6]
+    if low[0][0] < 8:
+        return "revise", [k for v, k in low if v < 8][:3]
+    return "pass", []
+
+
+def parse_scores(text):
+    """'observation=8,value=7' -> {'observation': 8, 'value': 7}."""
+    out = {}
+    for part in (text or "").split(","):
+        if not part.strip():
+            continue
+        if "=" not in part:
+            raise ValueError("scores look like observation=8,value=7")
+        k, v = (x.strip() for x in part.split("=", 1))
+        if not v.isdigit():
+            raise ValueError(f"score for {k} must be a whole number")
+        out[k] = int(v)
+    return out
+
+
 def due_reviews(journal):
     jobs = journal["jobs"]
     rows = [(m["box"], m["due_job"], lid) for lid, m in journal["mastery"].items()
@@ -266,7 +311,9 @@ def brief(task, journal=None, limit=6):
             "next_new": next_lessons(journal, 3),
             "protocol": ["قبل الشغل: اقرا الدروس والقواعد اللي فوق وطبّقها في الخطة.",
                          "أثناء الشغل: جاوب سؤال الناقد لكل درس بدليل من الرسم نفسه.",
-                         "بعد الشغل: سجّل الدروس اللي اتطبقت وحكم الفاحص وأي غلطة بقاعدتها (pen learn record)."]}
+                         "قبل التسليم: قيّم الرسم نفسه بكارت الناقد (1..10 لكل معيار)، ومفيش تسليم إلا لما الكل يبقى 8 أو أكتر.",
+                         "بعد الشغل: سجّل الدروس اللي اتطبقت والدرجات وأي غلطة بقاعدتها (pen learn record --scores ...)."],
+            "scorecard": CRITERIA}
 
 
 def status(journal):

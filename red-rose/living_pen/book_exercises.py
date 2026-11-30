@@ -532,12 +532,401 @@ def silhouette_check(image, background=(250, 245, 233), tolerance=60):
             "note": "heuristic; fill the pose with ink and review the silhouette visually"}
 
 
+# ======================= second batch: owner's kits + deeper book points =======================
+import random as _random
+
+WARM = [214, 120, 40]
+COOL = [52, 84, 150]
+
+
+def _poly_ellipse(cx, cy, rx, ry, n=48, a0=0., a1=TAU):
+    return [(cx + rx * math.cos(a0 + (a1 - a0) * i / n), cy + ry * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+
+
+def _face(sh, cx, cy, r, mood):
+    """Bean head with brows, eyes and mouth set together for one mood (MAN-05)."""
+    sh.ellipse(cx, cy, r, r * 1.08, width=2.4)
+    M = {  # brow inner/outer lift, eye openness, mouth curve, mouth open
+        "neutral": (0, 0, 1., 0., 0.), "joy": (.01, .01, .55, .9, .3), "anger": (-.035, .015, .8, -.4, 0.),
+        "sadness": (.03, -.01, .8, -.7, 0.), "surprise": (.04, .03, 1.4, 0., .9), "worry": (.03, -.005, 1.1, -.3, .2)}[mood]
+    bin_, bout, eye, curve, open_ = M
+    for side in (-1, 1):
+        ex, ey = cx + side * r * .38, cy - r * .1
+        sh.ellipse(ex, ey, r * .16, r * .2 * eye, width=2)
+        sh.dot(ex + r * .03, ey + r * .03, r * .05)
+        inner, outer = (ex - side * r * .18, ey - r * .34 - bin_), (ex + side * r * .2, ey - r * .34 - bout)
+        sh.line(_straight(inner, outer, 3), width=2.6, angle=_nib(inner, outer))
+    my = cy + r * .5
+    if open_ > .5:
+        sh.ellipse(cx, my, r * .14, r * .18 * open_, width=2.2)
+    else:
+        sh.line([(cx - r * .3, my - curve * r * .02), (cx, my + curve * r * .14), (cx + r * .3, my - curve * r * .02)],
+                width=2.4)
+        if open_:
+            sh.line([(cx - r * .2, my + curve * r * .05), (cx + r * .2, my + curve * r * .05)], width=1.4)
+    return {"brow_inner_lift": bin_, "eye_open": eye, "mouth_curve": curve}
+
+
+MOODS = ("neutral", "joy", "anger", "sadness", "surprise", "worry")
+
+
+def expression_sheet():
+    """MAN-05: six expressions on one head; brows, eyes and mouth change together."""
+    sh = _Sheet(); rows = {}
+    for i, mood in enumerate(MOODS):
+        rows[mood] = _face(sh, .2 + .3 * (i % 3), .28 + .42 * (i // 3), .11, mood)
+    plan, spec = sh.spec()
+    distinct = len({tuple(v.values()) for v in rows.values()}) == len(MOODS)
+    return spec, {"lesson": "MAN-05", "moods": rows, "all_distinct": distinct}
+
+
+def speed_lines(kind="focus", n=48, seed=7):
+    """MAN-06: radial focus lines with an empty centre, or parallel motion lines; all tapered."""
+    if kind not in ("focus", "motion"):
+        raise ValueError("kind must be focus or motion")
+    rng = _random.Random(seed); sh = _Sheet(); taper = lambda t: 1 - t ** 1.4
+    cx, cy, hole = .5, .5, .17
+    if kind == "focus":
+        for i in range(n):
+            a = TAU * i / n + rng.uniform(-.03, .03)
+            r0 = .72; r1 = hole + rng.uniform(.0, .12)
+            sh.line([(cx + r0 * math.cos(a), cy + r0 * math.sin(a)), (cx + r1 * math.cos(a), cy + r1 * math.sin(a))],
+                    width=2 + 2.5 * rng.random(), pressure=1, angle=_nib((0, 0), (math.cos(a), math.sin(a))),
+                    duration=.05, profile=taper)
+        clear = hole
+    else:
+        for i in range(n // 2):
+            y = .1 + .8 * i / (n // 2 - 1) + rng.uniform(-.006, .006)
+            x0 = .02 + rng.uniform(0, .1); x1 = .55 + rng.uniform(0, .3)
+            sh.line([(x0, y), (x1, y)], width=1.6 + 2 * rng.random(), pressure=1, angle=90, duration=.05,
+                    profile=taper)
+        sh.ellipse(.82, .5, .07, .07, width=3)
+        clear = None
+    plan, spec = sh.spec()
+    return spec, {"lesson": "MAN-06", "kind": kind, "lines": len(spec["strokes"]), "clear_radius": clear}
+
+
+def speech_balloons():
+    """CAR-08: speech oval, shout burst and thought cloud, each tail pointing at its speaker's mouth."""
+    sh = _Sheet(); out = []
+    specs = (("speech", .27, .18, (.22, .42)), ("shout", .73, .2, (.8, .44)), ("thought", .52, .6, (.33, .84)))
+    for kind, bx, by, mouth in specs:
+        rx, ry = .17, .1
+        if kind == "speech":
+            sh.ellipse(bx, by, rx, ry, width=2.6)
+        elif kind == "shout":
+            pts = [(bx + (rx if i % 2 == 0 else rx * .7) * math.cos(TAU * i / 22),
+                    by + (ry if i % 2 == 0 else ry * .7) * math.sin(TAU * i / 22)) for i in range(23)]
+            for a, b in zip(pts, pts[1:]):
+                sh.line(_straight(a, b, 2), width=2.6, angle=_nib(a, b))
+        else:
+            for i in range(9):
+                a = TAU * i / 9
+                sh.ellipse(bx + rx * .85 * math.cos(a), by + ry * .8 * math.sin(a), .045, .04, width=2.2)
+        # tail from the balloon edge toward the mouth
+        ang = math.atan2(mouth[1] - by, mouth[0] - bx)
+        base = (bx + rx * .95 * math.cos(ang), by + ry * .95 * math.sin(ang))
+        tip = (base[0] + (mouth[0] - base[0]) * .8, base[1] + (mouth[1] - base[1]) * .8)
+        if kind == "thought":
+            for k in range(1, 3):
+                q = k / 3
+                sh.dot(base[0] + (mouth[0] - base[0]) * q, base[1] + (mouth[1] - base[1]) * q, .012 / k + .004)
+        else:
+            nx, ny = -math.sin(ang) * .03, math.cos(ang) * .03
+            sh.line([(base[0] + nx, base[1] + ny), tip, (base[0] - nx, base[1] - ny)], width=2.4)
+        sh.ellipse(mouth[0], mouth[1] - .05, .06, .07, width=2.2, rgb=SOFT)           # the speaker's head
+        sh.line([(mouth[0] - .02, mouth[1]), (mouth[0] + .02, mouth[1])], width=2.2, rgb=ACCENT)
+        out.append({"kind": kind, "tail_to_mouth": round(math.dist(tip, mouth), 4),
+                    "center_to_mouth": round(math.dist((bx, by), mouth), 4)})
+    plan, spec = sh.spec()
+    return spec, {"lesson": "CAR-08", "balloons": out,
+                  "tails_point_at_speaker": all(b["tail_to_mouth"] < b["center_to_mouth"] for b in out)}
+
+
+def girdle_pose(abduction_deg):
+    """Front-view right shoulder for arm abduction 0..180 deg (FIG-14).
+
+    Above 30 deg roughly one third of further elevation comes from the shoulder
+    blade rotating, which lifts the shoulder crest; the clavicle follows it.
+    """
+    if not 0 <= abduction_deg <= 180:
+        raise ValueError("abduction must be 0..180 degrees")
+    scap = max(0., abduction_deg - 30) / 3
+    sterno = (.5, .36)
+    clav_len = .14
+    clav_ang = math.radians(-6 - scap * .55)                 # clavicle tilts up as the blade rotates
+    acromion = (sterno[0] + clav_len * math.cos(clav_ang), sterno[1] + clav_len * math.sin(clav_ang))
+    arm = math.radians(90 - abduction_deg)                   # 0 deg hangs down
+    elbow = (acromion[0] + .2 * math.sin(math.radians(abduction_deg)), acromion[1] + .2 * math.cos(math.radians(abduction_deg)))
+    return {"sterno": sterno, "acromion": acromion, "elbow": elbow, "scapular_rotation_deg": round(scap, 2),
+            "glenohumeral_deg": round(abduction_deg - scap, 2), "arm_dir": arm}
+
+
+def shoulder_girdle():
+    sh = _Sheet(); rows = []
+    for k, ab in enumerate((0, 90, 170)):
+        P = girdle_pose(ab); dx = -.3 + .3 * k
+        mv = lambda p: (p[0] + dx - .05, p[1] + .1)
+        sh.line(_straight(mv((.36, .36)), mv(P["sterno"]), 3), width=1.4, rgb=GUIDE)
+        sh.line(_straight(mv(P["sterno"]), mv(P["acromion"])), width=2.6, angle=_nib(P["sterno"], P["acromion"]))
+        sh.line(_straight(mv(P["acromion"]), mv(P["elbow"])), width=2.6, angle=_nib(P["acromion"], P["elbow"]))
+        sh.dot(*mv(P["acromion"]), r=.01, rgb=ACCENT)
+        sh.line([(mv(P["sterno"])[0] - .02, mv((0, .36))[1]), (mv(P["sterno"])[0] + .2, mv((0, .36))[1])],
+                width=1, rgb=GUIDE)
+        rows.append({"abduction": ab, "acromion_y": round(P["acromion"][1], 4),
+                     "scapular_rotation_deg": P["scapular_rotation_deg"]})
+    plan, spec = sh.spec()
+    rises = rows[0]["acromion_y"] > rows[1]["acromion_y"] > rows[2]["acromion_y"]
+    return spec, {"lesson": "FIG-14", "poses": rows, "shoulder_crest_rises": rises}
+
+
+def annotation_path(kind="circle", center=(.5, .5), size=(.2, .07), frames=12, seed=3, rtl=True):
+    """STY-04: hand-drawn circle or underline as frame-by-frame partial paths with small jitter."""
+    if kind not in ("circle", "underline") or not 8 <= frames <= 15:
+        raise ValueError("kind circle|underline, frames 8..15")
+    rng = _random.Random(seed) if seed is not None else None
+    jit = (lambda k: rng.uniform(-k, k)) if rng else (lambda k: 0.)
+    cx, cy = center; rx, ry = size
+    if kind == "circle":
+        start = -2.2 if rtl else math.pi + .9               # starts upper right for Arabic
+        sweep = -(TAU + .45) if rtl else TAU + .45          # closes past its start
+        pts = []
+        for i in range(61):
+            q = i / 60; a = start + sweep * q
+            j = 1 + jit(.012)
+            pts.append((cx + rx * j * math.cos(a), cy + ry * j * math.sin(a) - .006 * q))
+    else:
+        x0, x1 = (cx + rx, cx - rx) if rtl else (cx - rx, cx + rx)
+        pts = [(x0 + (x1 - x0) * i / 40, cy + ry + jit(.002) + .004 * math.sin(i / 6)) for i in range(41)]
+    eased = [min_jerk(f / (frames - 1)) for f in range(frames)]
+    cuts = [max(2, round(e * (len(pts) - 1)) + 1) for e in eased]
+    return pts, cuts
+
+
+def hand_annotation():
+    sh = _Sheet()
+    circ, cuts_c = annotation_path("circle", (.5, .33), (.24, .09))
+    under, cuts_u = annotation_path("underline", (.5, .64), (.22, .02))
+    sh.line(_straight((.34, .33), (.66, .33)), width=6, rgb=GUIDE, angle=90)       # the word stand-in
+    sh.line(_straight((.33, .62), (.67, .62)), width=6, rgb=GUIDE, angle=90)
+    sh.line(circ, width=3, rgb=ACCENT, pressure=.95, duration=.4)
+    sh.line(under, width=3.2, rgb=ACCENT, pressure=.95, duration=.35, angle=90)
+    # frame strip of the circle being drawn (small, bottom)
+    for f, c in enumerate(cuts_c[::2]):
+        part = [(.08 + .12 * f + (x - .5) * .22, .86 + (y - .33) * .22) for x, y in circ[:c]]
+        sh.line(part, width=1.6, rgb=INK, duration=.05)
+    plan, spec = sh.spec()
+    clean, _ = annotation_path("circle", (.5, .33), (.24, .09), seed=None)
+    jitter = max(math.dist(p, q) / .09 for p, q in zip(circ, clean))   # relative to the half height
+    return spec, {"lesson": "STY-04", "frames": len(cuts_c), "underline_starts_right": under[0][0] > under[-1][0],
+                  "circle_overshoot_rad": .45, "max_relative_jitter": round(jitter, 4)}
+
+
+def boil_outline(points, seed, amount=.004):
+    rng = _random.Random(seed)
+    return [(x + rng.uniform(-amount, amount), y + rng.uniform(-amount, amount)) for x, y in points]
+
+
+def line_boil(frames=3):
+    """STY-05: the same outline redrawn with a fresh small jitter per drawing (on twos)."""
+    sh = _Sheet(); base = _poly_ellipse(.5, .45, .2, .24, 36)
+    devs = []
+    for f in range(frames):
+        b = boil_outline(base, 100 + f)
+        devs.append(max(math.dist(p, q) for p, q in zip(base, b)))
+        shift = (f - (frames - 1) / 2) * .0
+        sh.line([(x + shift, y) for x, y in b], width=2.2, rgb=[INK, ACCENT, COOL][f % 3], pressure=.8)
+    plan, spec = sh.spec()
+    return spec, {"lesson": "STY-05", "drawings": frames, "fps_on_twos": 12,
+                  "max_deviation": round(max(devs), 4), "frames_differ": len({tuple(map(tuple, boil_outline(base, 100 + f)[:3])) for f in range(frames)}) == frames}
+
+
+SPRINGS = {"snappy": (26., .9), "default": (16., .8), "heavy": (10., 1.0), "playful": (14., .45)}
+
+
+def spring(t, preset="default"):
+    """Closed-form damped spring from 0 to 1 (pure function of time in seconds)."""
+    if preset not in SPRINGS:
+        raise ValueError("unknown spring preset")
+    w, z = SPRINGS[preset]
+    if t <= 0:
+        return 0.
+    if z >= 1:
+        return 1 - (1 + w * t) * math.exp(-w * t)
+    wd = w * math.sqrt(1 - z * z)
+    return 1 - math.exp(-z * w * t) * (math.cos(wd * t) + z / math.sqrt(1 - z * z) * math.sin(wd * t))
+
+
+def pop_scale(q):
+    """0.8 -> 1.05 -> 1.0 entrance over q in [0,1]."""
+    q = min(1., max(0., q))
+    return .8 + .25 * min_jerk(q / .6) if q < .6 else 1.05 - .05 * min_jerk((q - .6) / .4)
+
+
+def spring_curves():
+    sh = _Sheet(); stats = {}
+    sh.line([(.08, .85), (.94, .85)], width=1.2, rgb=GUIDE); sh.line([(.08, .3), (.94, .3)], width=1, rgb=GUIDE)
+    for name, rgb in zip(SPRINGS, (ACCENT, INK, SOFT, COOL)):
+        vals = [spring(i / 60, name) for i in range(61)]
+        sh.line([(.08 + .86 * i / 60, .85 - .55 * v) for i, v in enumerate(vals)], width=2.2, rgb=rgb, pressure=.9)
+        t95 = next((i / 60 for i, v in enumerate(vals) if v >= .95), None)
+        stats[name] = {"overshoot": round(max(vals) - 1, 4), "t95": t95}
+    plan, spec = sh.spec()
+    return spec, {"lesson": "STY-09", "springs": stats}
+
+
+def warm_cool_light():
+    """STY-02: night scene hatched cool, a warm lamp glow with its own radius."""
+    sh = _Sheet(); lx, ly, R = .62, .4, .22
+    inside_glow = lambda x, y: math.hypot(x - lx, y - ly) < R
+    _hatch_inside(sh, lambda x, y: not inside_glow(x, y), lambda x, y: 1., 0, -.6, .022, 1.6, COOL, (0, 0, 1, 1))
+    _hatch_inside(sh, lambda x, y: not inside_glow(x, y) and y > .7, lambda x, y: 1., 0, .5, .03, 1.6, COOL, (0, .7, 1, 1))
+    for k, r in enumerate((.05, .1, .15)):
+        sh.ellipse(lx, ly, r, r, width=1.4, rgb=WARM, pressure=.5 + .15 * (2 - k))
+    # cone of light on the ground
+    sh.line([(lx - .03, ly + .02), (lx - .16, .86)], width=1.6, rgb=WARM)
+    sh.line([(lx + .03, ly + .02), (lx + .16, .86)], width=1.6, rgb=WARM)
+    sh.line([(lx, .2), (lx, ly - .04)], width=2, rgb=INK)
+    sh.ellipse(lx, ly, .03, .04, width=2.4, rgb=INK)
+    plan, spec = sh.spec()
+    return spec, {"lesson": "STY-02", "light": (lx, ly), "glow_radius": R}
+
+
+def view_for_angle(facing_deg, camera_deg):
+    """STY-07: which drawn view to show from the angle between facing and camera directions."""
+    d = abs((facing_deg - camera_deg + 180) % 360 - 180)
+    view = "front" if d <= 25 else "three-quarter" if d <= 70 else "side" if d <= 115 else "back"
+    mirrored = ((facing_deg - camera_deg) % 360) > 180
+    return {"view": view, "mirrored": mirrored and view not in ("front", "back"), "angle": round(d, 2)}
+
+
+def view_angle():
+    """Turnaround of a bean head with one signature (round glasses) in four views."""
+    sh = _Sheet(); out = []
+    for k, (yaw, name) in enumerate(((0, "front"), (45, "three-quarter"), (90, "side"), (180, "back"))):
+        cx, cy, r = .14 + .24 * k, .45, .09
+        sh.ellipse(cx, cy, r, r * 1.15, width=2.4)
+        if yaw < 180:
+            y = math.radians(yaw)
+            for off in (-.45, .45):
+                lam = y + off
+                if math.cos(lam) > .05:
+                    gx = cx + r * math.sin(lam)
+                    sh.ellipse(gx, cy - .01, .026 * math.cos(lam) + .004, .024, width=2.2, rgb=ACCENT)
+        else:
+            sh.line([(cx - r * .9, cy - .015), (cx + r * .9, cy - .015)], width=2.2, rgb=ACCENT)   # glasses strap
+        out.append({"yaw": yaw, "view": view_for_angle(yaw, 0)["view"], "expected": name})
+    plan, spec = sh.spec()
+    return spec, {"lesson": "STY-07", "views": out, "views_match": all(v["view"] == v["expected"] for v in out)}
+
+
+def idle_schedule(characters=3, seconds=10., fps=24, period=3.2, seed=11):
+    """STY-08: per-character blink frames (staggered, never frame 0) and a breathing bob."""
+    if type(characters) is not int or not 1 <= characters <= 12:
+        raise ValueError("characters must be 1..12")
+    rng = _random.Random(seed); out = []
+    total = int(seconds * fps)
+    for c in range(characters):
+        phase = period * (c + .5) / characters + rng.uniform(-.2, .2)
+        frames, t = [], phase
+        while t * fps < total:
+            f = max(1, int(round(t * fps)))
+            frames.append(f)
+            t += period * rng.uniform(.8, 1.25)
+        bob = [round(.006 * math.sin(TAU * (f / fps) / 3.6 + c), 5) for f in range(0, total, fps)]
+        out.append({"blinks": frames, "breath_bob": bob})
+    return out
+
+
+def idle_schedule_sheet():
+    sh = _Sheet(); rows = idle_schedule()
+    for c, row in enumerate(rows):
+        y = .3 + .2 * c
+        sh.line([(.06, y), (.94, y)], width=1.2, rgb=GUIDE)
+        for f in row["blinks"]:
+            x = .06 + .88 * f / 240
+            sh.line([(x, y - .04), (x, y + .04)], width=3, rgb=[ACCENT, INK, COOL][c])
+    plan, spec = sh.spec()
+    frames = [f for r in rows for f in r["blinks"]]
+    return spec, {"lesson": "STY-08", "rows": rows, "no_frame_zero": 0 not in frames,
+                  "no_shared_frames": len(frames) == len(set(frames))}
+
+
+def staging_check(characters, walls, body_width):
+    """STY-10: characters [{name,x,reach}] on a line, walls [x...]; clearances by calculation."""
+    if body_width <= 0:
+        raise ValueError("body_width must be positive")
+    rows, ok = [], True
+    xs = sorted(characters, key=lambda c: c["x"])
+    for c in xs:
+        reach = c.get("reach", 0.)
+        wall = min((abs(c["x"] - w) - reach for w in walls), default=float("inf"))
+        nb = min((abs(c["x"] - o["x"]) for o in xs if o is not c), default=float("inf"))
+        good = wall >= body_width and nb >= 1.2 * body_width
+        ok &= good
+        rows.append({"name": c["name"], "wall_clearance": round(wall, 4), "neighbour": round(nb, 4), "ok": good})
+    return {"ok": ok, "rows": rows}
+
+
+def staging_sheet():
+    sh = _Sheet(); bw = .1
+    cast = [{"name": "A", "x": .3}, {"name": "B", "x": .43}, {"name": "C", "x": .58, "reach": .04}]
+    walls = [.15, .8]
+    res = staging_check(cast, walls, bw)
+    for w in walls:
+        sh.line(_straight((w, .2), (w, .8)), width=4, rgb=INK, angle=0)
+    for c, r in zip(sorted(cast, key=lambda c: c["x"]), res["rows"]):
+        sh.ellipse(c["x"], .38, .035, .04, width=2.4, rgb=INK if r["ok"] else ACCENT)
+        sh.line(_straight((c["x"], .42), (c["x"], .62)), width=2.4, rgb=INK if r["ok"] else ACCENT)
+    plan, spec = sh.spec()
+    return spec, dict(lesson="STY-10", **res)
+
+
+def value_map(image, levels=5):
+    """VAL-09: quantize an approved local reference into equal-count value bands (1 = lightest)."""
+    import numpy as np
+    arr = np.asarray(image)
+    if arr.ndim == 3:
+        arr = arr[:, :, :3] @ np.array([.299, .587, .114])
+    if arr.ndim != 2 or arr.size == 0 or not 2 <= levels <= 9:
+        raise ValueError("image and 2..9 levels expected")
+    edges = np.quantile(arr, np.linspace(0, 1, levels + 1)[1:-1])
+    bands = levels - np.digitize(arr, edges)                    # 1 lightest .. levels darkest
+    shades = np.linspace(245, 30, levels)
+    out = shades[bands - 1].astype(np.uint8)
+    share = [round(float((bands == k).mean()), 4) for k in range(1, levels + 1)]
+    return np.stack([out] * 3, axis=2), {"lesson": "VAL-09", "levels": levels, "share": share}
+
+
+def palette(image, count=5):
+    """COL-04: deterministic k-means palette from an approved local reference, sorted dark to light."""
+    import numpy as np
+    arr = np.asarray(image)[:, :, :3].reshape(-1, 3).astype(float)
+    if not 2 <= count <= 8 or len(arr) < count:
+        raise ValueError("count must be 2..8")
+    step = max(1, len(arr) // 20000); px = arr[::step]
+    lum = px @ np.array([.299, .587, .114]); order = np.argsort(lum)
+    centers = px[order[np.linspace(0, len(px) - 1, count).astype(int)]].copy()
+    for _ in range(12):
+        lab = np.argmin(((px[:, None, :] - centers[None]) ** 2).sum(2), axis=1)
+        for k in range(count):
+            if (lab == k).any():
+                centers[k] = px[lab == k].mean(0)
+    lab = np.argmin(((px[:, None, :] - centers[None]) ** 2).sum(2), axis=1)
+    rows = sorted(({"rgb": [int(round(v)) for v in centers[k]], "share": round(float((lab == k).mean()), 4)}
+                   for k in range(count)), key=lambda r: sum(r["rgb"]))
+    return {"lesson": "COL-04", "swatches": [dict(r, hex="#%02x%02x%02x" % tuple(r["rgb"])) for r in rows]}
+
 NATIVE = {
     "shaded-sphere": shaded_sphere, "hatched-sphere": hatched_sphere, "gradient-strip": gradient_strip,
     "form-primitives": form_primitives, "head-proportions": head_proportions, "head-turn": head_turn,
     "tapered-strokes": tapered_strokes, "contrapposto": contrapposto, "balance-line": balance_line,
     "foreshortened-limb": foreshortened_limb, "bouncing-ball": bouncing_ball, "spacing-chart": spacing_chart,
     "arc-path": arc_path, "cartoon-heads": cartoon_heads, "seeking-lines": seeking_lines,
+    "expression-sheet": expression_sheet, "speed-lines": speed_lines, "speech-balloons": speech_balloons,
+    "shoulder-girdle": shoulder_girdle, "hand-annotation": hand_annotation, "line-boil": line_boil,
+    "spring-curves": spring_curves, "warm-cool-light": warm_cool_light, "view-angle": view_angle,
+    "idle-schedule": idle_schedule_sheet, "staging-check": staging_sheet,
 }
 
 # Exercises served by earlier academy modules (kept, not duplicated).
@@ -547,6 +936,7 @@ EXISTING = {
     "gesture": "pen exercise gesture", "figure": "pen lesson figure",
     "trace-upside-down": "academy observation_plan(image, upside_down=True) — needs an approved local reference",
     "silhouette-check": "book_exercises.silhouette_check(image)", "twins-check": "book_exercises.twins_check(pairs)",
+    "value-map": "pen school analyze value-map <image>", "palette": "pen school analyze palette <image>",
 }
 
 

@@ -3,8 +3,9 @@
 pen school list [--track T]          syllabus of book lessons
 pen school show <LESSON-ID>          one lesson card with book page refs
 pen school draw <exercise> --out x.png --approve-write
+pen school analyze value-map|palette <image> [--out x.png --approve-write]
 pen learn brief "<task>"             read-only pre-job brief
-pen learn record --task ... --lessons A,B --outcome pass|revise|fail
+pen learn record --task ... --lessons A,B (--outcome pass|revise|fail | --scores line=8,value=7)
                  [--mistake ... --rule ... --trigger ...] --approve-write
 pen learn status | next              progress of the student
 """
@@ -34,6 +35,8 @@ def _school(args):
             raise ValueError(f"unknown lesson: {args.lesson}")
         _out({"ok": True, "lesson": bs.LESSON_BY_ID[args.lesson]})
         return 0
+    if args.school_action == "analyze":
+        return _analyze(args)
     # draw
     if not args.approve_write:
         _out({"ok": False, "error": "--approve-write required"})
@@ -49,6 +52,36 @@ def _school(args):
     with out.open("xb") as f:
         f.write(data)
     _out({"ok": True, "output": str(out), "sha256": hashlib.sha256(data).hexdigest(), "report": report})
+    return 0
+
+
+def _analyze(args):
+    """Read-only analysis of an approved local reference; writing a PNG needs --approve-write."""
+    from PIL import Image
+    from .book_exercises import palette, value_map
+    src = Path(args.image)
+    if src.stat().st_size > 40_000_000:
+        raise ValueError("image exceeds 40 MB")
+    with Image.open(src) as im:
+        im.thumbnail((1024, 1024))
+        rgb = im.convert("RGB")
+    if args.kind == "palette":
+        _out({"ok": True, **palette(rgb, args.count)})
+        return 0
+    arr, report = value_map(rgb, args.count)
+    if args.out:
+        if not args.approve_write:
+            _out({"ok": False, "error": "--approve-write required"})
+            return 3
+        out = Path(args.out)
+        if out.suffix.lower() != ".png":
+            raise ValueError("PNG output required")
+        from .render import png_bytes
+        data = png_bytes(arr)
+        with out.open("xb") as f:
+            f.write(data)
+        report["output"] = str(out); report["sha256"] = hashlib.sha256(data).hexdigest()
+    _out({"ok": True, **report})
     return 0
 
 
@@ -69,6 +102,14 @@ def _learn(args):
         _out({"ok": True, "next": [cl._lesson_card(lid, journal) for lid in cl.next_lessons(journal, args.k)]})
         return 0
     # record
+    reasons = []
+    if args.scores:
+        outcome, reasons = cl.scorecard_outcome(cl.parse_scores(args.scores))
+        if args.outcome and args.outcome != outcome:
+            raise ValueError(f"--outcome {args.outcome} contradicts the scorecard ({outcome})")
+        args.outcome = outcome
+    if not args.outcome:
+        raise ValueError("give --outcome or --scores")
     if not args.approve_write:
         _out({"ok": False, "error": "--approve-write required to update the student journal"})
         return 3
@@ -82,6 +123,7 @@ def _learn(args):
     saved = cl.save_journal(new, path, approve_write=True)
     _out({"ok": True, "journal": saved, "jobs": new["jobs"],
           "mastery": {lid: new["mastery"][lid] for lid in dict.fromkeys(lessons)},
+          "outcome": args.outcome, "weakest": reasons,
           "rules": len(new["rules"]), "next": cl.next_lessons(new, 3)})
     return 0
 
@@ -103,7 +145,10 @@ def register(actions):
     sh = ss.add_parser("show"); sh.add_argument("lesson")
     dr = ss.add_parser("draw"); dr.add_argument("exercise", choices=sorted(NATIVE))
     dr.add_argument("--out", required=True); dr.add_argument("--approve-write", action="store_true")
-    for p in (ls, sh, dr):
+    an = ss.add_parser("analyze"); an.add_argument("kind", choices=["value-map", "palette"])
+    an.add_argument("image"); an.add_argument("--count", type=int, default=5)
+    an.add_argument("--out"); an.add_argument("--approve-write", action="store_true")
+    for p in (ls, sh, dr, an):
         p.set_defaults(ext_func=handle)
 
     learn = actions.add_parser("learn", help="student journal: brief before a job, record after it")
@@ -112,7 +157,8 @@ def register(actions):
     rc = ll.add_parser("record")
     rc.add_argument("--task", required=True)
     rc.add_argument("--lessons", required=True, help="comma separated lesson ids, e.g. FIG-07,VAL-01")
-    rc.add_argument("--outcome", required=True, choices=["pass", "revise", "fail"])
+    rc.add_argument("--outcome", choices=["pass", "revise", "fail"])
+    rc.add_argument("--scores", help="critic scorecard 1..10, e.g. observation=8,value=7,line=9 (sets the outcome)")
     rc.add_argument("--mistake"); rc.add_argument("--rule")
     rc.add_argument("--trigger", action="append")
     rc.add_argument("--note")

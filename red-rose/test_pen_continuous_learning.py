@@ -34,7 +34,7 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(len(j["rules"]), 1); self.assertEqual(j["rules"][0]["count"], 2)
         b = cl.brief("ارسم وقفة لولد", j)
         self.assertEqual(b["rules"][0]["rule"], "ميّل الحوض عكس الكتف")
-        self.assertEqual(len(b["protocol"]), 3)
+        self.assertEqual(len(b["protocol"]), 4); self.assertIn("line", b["scorecard"])
         self.assertEqual(cl.brief("منظر طبيعي بحر", cl.empty_journal())["rules"], [])
 
     def test_next_lessons_respects_prereqs(self):
@@ -99,3 +99,31 @@ class LearnCliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScorecardTests(unittest.TestCase):
+    def test_outcomes(self):
+        self.assertEqual(cl.scorecard_outcome({"line": 9, "value": 8}), ("pass", []))
+        self.assertEqual(cl.scorecard_outcome({"line": 9, "value": 7}), ("revise", ["value"]))
+        self.assertEqual(cl.scorecard_outcome({"line": 5, "value": 9})[0], "fail")
+        for bad in ({}, {"vibes": 9}, {"line": 11}, {"line": "9"}):
+            with self.assertRaises(ValueError):
+                cl.scorecard_outcome(bad)
+
+    def test_parse(self):
+        self.assertEqual(cl.parse_scores("line=8, value=7"), {"line": 8, "value": 7})
+        with self.assertRaises(ValueError):
+            cl.parse_scores("line:8")
+
+    def test_cli_scores_set_outcome(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(os.environ, LIVING_PEN_JOURNAL=os.path.join(d, "j.json"))
+            p = subprocess.run([sys.executable, str(HERE / "rose.py"), "pen", "learn", "record", "--task", "t",
+                                "--lessons", "STY-03", "--scores", "style=9,composition=7", "--approve-write"],
+                               cwd=HERE, capture_output=True, text=True, env=env, timeout=120)
+            r = json.loads(p.stdout)
+            self.assertEqual((r["outcome"], r["weakest"]), ("revise", ["composition"]))
+            p = subprocess.run([sys.executable, str(HERE / "rose.py"), "pen", "learn", "record", "--task", "t",
+                                "--lessons", "STY-03", "--scores", "style=9", "--outcome", "fail", "--approve-write"],
+                               cwd=HERE, capture_output=True, text=True, env=env, timeout=120)
+            self.assertEqual(p.returncode, 1)

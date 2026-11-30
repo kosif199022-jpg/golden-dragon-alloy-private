@@ -47,6 +47,8 @@ Example routing: director gives Nadesiko a path, Ruby a composition grammar, Ton
 4. **من غير أدلة مفيش ترقية:** الدرس مايطلعش صندوق غير بحكم فاحص حقيقي. ممنوع تقول «اتعلم» أو «أتقن» من غير سجل.
 5. **حقوق الكتب:** الكتب ونصوص الـ OCR والصور مابتدخلش Git ولا أي حزمة. الكود فيه صياغة أصلية للمبدأ ورقم الصفحة بس. المراجع للدراسة والتعلم، مش للنسخ أو التتبيع في الشغل النهائي.
 6. **الدفتر خاص:** `~/.red-rose/living_pen/student_journal.json` مابيتعملهوش commit، ومابيترفعش، ومابيتشاركش من غير موافقة.
-7. **المنهج بيكبر:** أي كتاب أو مرجع جديد يضيف دروس في `book_school.py` بمصدر وصفحة، و`validate_lessons()` تعدّي، وتمرين أصلي يتضاف لما يكون ممكن، وصف في `DISCOVERIES.md`.
+7. **كارت الناقد قبل «خلص»:** قيّم الرسم نفسه (مش الكود) من 1 لـ 10 على معايير `CRITERIA`، وسجّل بـ `--scores`. مفيش تسليم إلا لما كل معيار يبقى 8 أو أكتر.
+8. **الحزم مصدر أساليب بس:** من حزم المهارات اللي صاحب المشروع بيرفعها بنتعلم التقنية ونكتبها بصياغتنا. ماننسخش منها كود، ولا أصول، ولا خطوط، ولا شخصيات، ولا علامات تجارية، ومانشغّلش سكربتاتها من غير مراجعة.
+9. **المنهج بيكبر:** أي كتاب أو مرجع جديد يضيف دروس في `book_school.py` بمصدر وصفحة، و`validate_lessons()` تعدّي، وتمرين أصلي يتضاف لما يكون ممكن، وصف في `DISCOVERIES.md`.
 
 English summary: the Living Pen is a student. Every drawing job starts with a read-only `pen learn brief` (lessons, standing mistake rules, due reviews). It ends with an approved `pen learn record` (applied lessons, examiner verdict, mistakes turned into rules). Mastery advances only on recorded examiner evidence. Book content stays private: original paraphrases and page refs only, never committed PDFs, OCR text or images. The journal is private local state. Details: `living_pen/STUDENT_SCHOOL.md`.

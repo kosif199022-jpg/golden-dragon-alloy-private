@@ -12,7 +12,7 @@ class BookSchoolTests(unittest.TestCase):
         self.assertTrue(bs.validate_lessons())
         self.assertGreaterEqual(len(bs.LESSONS), 60)
         self.assertEqual(sorted(bs.syllabus()), sorted(bs.LESSON_BY_ID))
-        used = {s["book"] for L in bs.LESSONS for s in L["sources"]}
+        used = {s["book"] for L in bs.LESSONS for s in L["sources"] if s["book"] in bs.BOOKS}
         self.assertEqual(used, set(bs.BOOKS))  # every uploaded book teaches something
 
     def test_prereqs_come_first(self):
@@ -26,7 +26,7 @@ class BookSchoolTests(unittest.TestCase):
         for L in bs.LESSONS:
             for k in ("principle_ar", "practice_ar", "check_ar", "critic_ar"):
                 self.assertLessEqual(len(L[k]), 600)
-            self.assertTrue(all(set(s["pages"]) <= set("0123456789 ,-") for s in L["sources"]))
+            self.assertTrue(all(set(s["pages"]) <= set("0123456789 ,-") for s in L["sources"] if s["book"] in bs.BOOKS))
 
     def test_every_exercise_is_served(self):
         for L in bs.LESSONS:
@@ -115,3 +115,51 @@ class SchoolCliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KitLessonTests(unittest.TestCase):
+    def test_kits_cited_and_style_track(self):
+        kits = {s["book"] for L in bs.LESSONS for s in L["sources"] if s["book"].startswith("kit:")}
+        self.assertGreaterEqual(len(kits), 10)
+        self.assertTrue(kits <= set(bs.KITS))
+        self.assertGreaterEqual(sum(L["track"] == "style" for L in bs.LESSONS), 13)
+        self.assertEqual(bs.lesson_card("STY-03")["sources"][0]["title"], bs.KITS["kit:islamic-2d"])
+
+    def test_kit_routing(self):
+        self.assertEqual(bs.lessons_for("ريل دعاء فيه قصة صحابي")[0]["id"], "STY-03")
+        self.assertEqual(bs.lessons_for("دايرة حمرا على كلمة")[0]["id"], "STY-04")
+        self.assertEqual(bs.lessons_for("شخصية بترمش")[0]["id"], "STY-08")
+
+    def test_kit_measurements(self):
+        _, r = bx.expression_sheet(); self.assertTrue(r["all_distinct"])
+        _, r = bx.speech_balloons(); self.assertTrue(r["tails_point_at_speaker"])
+        _, r = bx.shoulder_girdle(); self.assertTrue(r["shoulder_crest_rises"])
+        self.assertAlmostEqual(bx.girdle_pose(120)["scapular_rotation_deg"], 30)
+        _, r = bx.hand_annotation()
+        self.assertTrue(8 <= r["frames"] <= 15 and r["underline_starts_right"] and r["max_relative_jitter"] < .04)
+        _, r = bx.line_boil(); self.assertTrue(r["frames_differ"]); self.assertLess(r["max_deviation"], .01)
+        _, r = bx.spring_curves(); s = r["springs"]
+        self.assertGreater(s["playful"]["overshoot"], .05); self.assertLessEqual(s["heavy"]["overshoot"], .001)
+        self.assertLess(s["snappy"]["t95"], s["heavy"]["t95"])
+        self.assertAlmostEqual(bx.pop_scale(.6), 1.05); self.assertAlmostEqual(bx.pop_scale(1), 1.0)
+        _, r = bx.view_angle(); self.assertTrue(r["views_match"])
+        self.assertEqual(bx.view_for_angle(0, 100)["view"], "side")
+        self.assertEqual(bx.view_for_angle(10, 200)["view"], "back")
+        _, r = bx.idle_schedule_sheet(); self.assertTrue(r["no_frame_zero"] and r["no_shared_frames"])
+        bad = bx.staging_check([{"name": "a", "x": .2}, {"name": "b", "x": .25}], [.15], .1)
+        self.assertFalse(bad["ok"])
+        _, r = bx.staging_sheet(); self.assertTrue(r["ok"])
+        with self.assertRaises(ValueError):
+            bx.speed_lines("zigzag")
+        with self.assertRaises(ValueError):
+            bx.annotation_path(frames=30)
+
+    def test_analysis_tools(self):
+        import numpy as np
+        img = np.zeros((40, 50, 3), np.uint8); img[:, :25] = (200, 40, 40); img[:, 25:] = (30, 60, 200)
+        pal = bx.palette(img, 2)["swatches"]
+        self.assertEqual({tuple(s["rgb"]) for s in pal}, {(200, 40, 40), (30, 60, 200)})
+        grad = np.tile(np.linspace(0, 255, 100, dtype=np.uint8), (10, 1))
+        arr, rep = bx.value_map(grad, 5)
+        self.assertEqual(arr.shape, (10, 100, 3)); self.assertEqual(len(rep["share"]), 5)
+        self.assertLess(int(arr[0, 0, 0]), int(arr[0, -1, 0]))  # dark input -> dark band
