@@ -97,3 +97,7 @@ V34 previously guessed timings/selected clips; fast-reel selected seeks and loop
 
 ## 2026-11-30 — native workforce scene bridge
 Existing Ruby/Node radial geometry, Nadesiko spiral, and Tonyu native motion can produce bounded normalized data. Blender is available on the owner's Windows machine; use a fixed original 3D benchmark and pass validated worker data instead of executing arbitrary task code. Retain Magic Ink as a separate optional repaint pass; compare visual outputs before claiming improvement. Candidate only until tested; global roster remains a qualification queue.
+
+
+## 2026-11-30 — native Go physics candidate
+The first integrated 3D shot had analytic spark paths and a flat cape. Go is an installed candidate for a bounded deterministic particle and damped-spring solver, using standard library only, fixed input, independent Python oracle and offline toolchain. Drive actual cape, particles and light from validated samples; preserve the previous render path unless explicitly selected. Measure rather than claim cinematic improvement.
