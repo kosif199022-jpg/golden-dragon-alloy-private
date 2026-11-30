@@ -221,6 +221,84 @@
         "type": "auto"
       }
     },
+    "pen.analyze-ref": {
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "reference": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "auto"
+      }
+    },
+    "pen.anatomy": {
+      "arm_abduction": {
+        "choices": null,
+        "default": 24.0,
+        "required": false,
+        "type": "number"
+      },
+      "mode": {
+        "choices": null,
+        "default": "contrapposto",
+        "required": false,
+        "type": "string"
+      },
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "profile": {
+        "choices": null,
+        "default": "adult_male",
+        "required": false,
+        "type": "string"
+      },
+      "support_leg": {
+        "choices": null,
+        "default": "right",
+        "required": false,
+        "type": "string"
+      },
+      "weight_shift": {
+        "choices": null,
+        "default": 0.78,
+        "required": false,
+        "type": "number"
+      }
+    },
+    "pen.cartoon": {
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "premise": {
+        "choices": null,
+        "default": "Two characters misunderstand a sign",
+        "required": false,
+        "type": "string"
+      },
+      "punchline": {
+        "choices": null,
+        "default": "It says push, not pull!",
+        "required": false,
+        "type": "string"
+      },
+      "setup": {
+        "choices": null,
+        "default": "Wait, did you read the small print?",
+        "required": false,
+        "type": "string"
+      }
+    },
     "pen.fusion": {
       "mode": {
         "choices": null,
@@ -241,6 +319,172 @@
         "type": "path"
       }
     },
+    "pen.magic-ink-v2": {
+      "clip": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "auto"
+      },
+      "fps": {
+        "choices": null,
+        "default": 24,
+        "required": false,
+        "type": "integer"
+      },
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "seconds": {
+        "choices": null,
+        "default": 4.0,
+        "required": false,
+        "type": "number"
+      }
+    },
+    "pen.manga": {
+      "box_only": {
+        "choices": null,
+        "default": false,
+        "required": false,
+        "type": "bool"
+      },
+      "emotion": {
+        "choices": null,
+        "default": "neutral",
+        "required": false,
+        "type": "string"
+      },
+      "jaw": {
+        "choices": null,
+        "default": "oval",
+        "required": false,
+        "type": "string"
+      },
+      "no_seeking": {
+        "choices": null,
+        "default": false,
+        "required": false,
+        "type": "bool"
+      },
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "pitch": {
+        "choices": null,
+        "default": null,
+        "required": false,
+        "type": "auto"
+      },
+      "size": {
+        "choices": null,
+        "default": 384,
+        "required": false,
+        "type": "integer"
+      },
+      "stage": {
+        "choices": null,
+        "default": 5,
+        "required": false,
+        "type": "integer"
+      },
+      "stylization": {
+        "choices": null,
+        "default": 1,
+        "required": false,
+        "type": "integer"
+      },
+      "yaw": {
+        "choices": null,
+        "default": 18.0,
+        "required": false,
+        "type": "number"
+      }
+    },
+    "pen.master-stage": {
+      "emotion": {
+        "choices": null,
+        "default": "determination",
+        "required": false,
+        "type": "string"
+      },
+      "jaw": {
+        "choices": null,
+        "default": "home_base",
+        "required": false,
+        "type": "string"
+      },
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "tile_size": {
+        "choices": null,
+        "default": 220,
+        "required": false,
+        "type": "integer"
+      }
+    },
+    "pen.practice": {
+      "day": {
+        "choices": null,
+        "default": 1,
+        "required": false,
+        "type": "integer"
+      },
+      "output": {
+        "choices": null,
+        "default": "",
+        "required": false,
+        "type": "path"
+      }
+    },
+    "pen.puzzle": {
+      "cols": {
+        "choices": null,
+        "default": 10,
+        "required": false,
+        "type": "integer"
+      },
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "reference": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "auto"
+      },
+      "rows": {
+        "choices": null,
+        "default": 7,
+        "required": false,
+        "type": "integer"
+      },
+      "scramble": {
+        "choices": null,
+        "default": false,
+        "required": false,
+        "type": "bool"
+      },
+      "upright": {
+        "choices": null,
+        "default": false,
+        "required": false,
+        "type": "bool"
+      }
+    },
     "pen.scene": {
       "frame": {
         "choices": null,
@@ -259,6 +503,64 @@
         "default": null,
         "required": true,
         "type": "auto"
+      }
+    },
+    "pen.shade": {
+      "media": {
+        "choices": null,
+        "default": "graphite_2b",
+        "required": false,
+        "type": "string"
+      },
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "paper": {
+        "choices": null,
+        "default": "bristol_smooth",
+        "required": false,
+        "type": "string"
+      },
+      "size": {
+        "choices": null,
+        "default": 384,
+        "required": false,
+        "type": "integer"
+      },
+      "topic": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "auto"
+      }
+    },
+    "pen.speed-lines": {
+      "count": {
+        "choices": null,
+        "default": 44,
+        "required": false,
+        "type": "integer"
+      },
+      "mode": {
+        "choices": null,
+        "default": "radial_focus",
+        "required": false,
+        "type": "string"
+      },
+      "output": {
+        "choices": null,
+        "default": null,
+        "required": true,
+        "type": "path"
+      },
+      "size": {
+        "choices": null,
+        "default": 384,
+        "required": false,
+        "type": "integer"
       }
     },
     "pen.video_repaint": {

@@ -22,7 +22,7 @@ class QATraceTests(unittest.TestCase):
         self.assertEqual(set(data), {f'A{i:02d}' for i in range(1,36)})
         self.assertEqual(coverage['historical_design_target'],1400)
         self.assertFalse(coverage['original_1400_question_archive_complete'])
-        self.assertEqual(len(REGISTRY),68)
+        self.assertEqual(len(REGISTRY),78)
         self.assertEqual(REGISTRY['pen.scene'][1], 'write')
         self.assertEqual(REGISTRY['pen.video_repaint'][1], 'write')
         self.assertIn('qa.trace',REGISTRY)

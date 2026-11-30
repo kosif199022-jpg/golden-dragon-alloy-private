@@ -153,5 +153,7 @@ def register(sub):
     register_workforce(actions)
     from .workforce_catalog import register as register_workforce_catalog
     register_workforce_catalog(actions)
+    from .five_books.upgrade_cli import register_v2_extensions
+    register_v2_extensions(actions)
     from .bootstrap import register as register_bootstrap
     register_bootstrap(p, actions)

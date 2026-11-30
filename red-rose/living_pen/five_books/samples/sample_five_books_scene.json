@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "title": "Five-Books Showcase Procedural Scene (PR #92 Unified Compatible)",
+  "width": 360,
+  "height": 640,
+  "fps": 24,
+  "frames": 48,
+  "background": [248, 246, 240],
+  "rain": 35,
+  "moon": {
+    "enabled": true,
+    "x": 285,
+    "y": 95,
+    "radius": 28,
+    "shading_model": "hammond_five_elements"
+  },
+  "camera": {
+    "mode": "drama_low_angle",
+    "subject_line": [[110, 320], [250, 320]],
+    "shot_positions": [
+      [180, 520],
+      [130, 480],
+      [230, 490]
+    ]
+  },
+  "rigs": [
+    {
+      "id": "lead_figure",
+      "canon": "adult_male",
+      "clip": "contrapposto-shift",
+      "support_leg": "right",
+      "weight_shift": 0.78,
+      "stylization_degree": 1,
+      "seeking_lines": true
+    }
+  ],
+  "layers": [
+    {
+      "name": "construction_guides",
+      "stage": 1,
+      "media": "col_erase_clay"
+    },
+    {
+      "name": "seeking_lines_pass",
+      "stage": 2,
+      "media": "graphite_2b"
+    },
+    {
+      "name": "ink_contours",
+      "stage": 4,
+      "media": "verithin_hard"
+    },
+    {
+      "name": "five_elements_shading",
+      "stage": 5,
+      "media": "tortillion_blender"
+    }
+  ]
+}

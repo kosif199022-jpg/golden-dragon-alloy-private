@@ -31,7 +31,7 @@ class CapabilityTest(unittest.TestCase):
 
     def test_native_adapter_registry_v16(self):
         records=list_capabilities()
-        self.assertEqual(len(records),68)
+        self.assertEqual(len(records),78)
         self.assertEqual(REGISTRY['pen.scene'][1], 'write')
         self.assertEqual(REGISTRY['pen.video_repaint'][1], 'write')
         self.assertEqual({r['id'] for r in records},set(REGISTRY))

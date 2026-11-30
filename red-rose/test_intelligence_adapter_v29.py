@@ -13,7 +13,7 @@ class V29AdapterTests(unittest.TestCase):
         self.assertIn("intelligence.director", REGISTRY)
         self.assertEqual(REGISTRY["intelligence.director"][1], "read")
         self.assertNotIn("intelligence.director", CODED_UNTESTED)
-        self.assertEqual(len(REGISTRY),68)
+        self.assertEqual(len(REGISTRY),78)
         self.assertEqual(REGISTRY['pen.scene'][1], 'write')
         self.assertEqual(REGISTRY['pen.video_repaint'][1], 'write')
 

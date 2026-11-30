@@ -60,7 +60,17 @@
     "video.shot_score": "تقييم اللقطات",
     "video.preview": "معاينة الستوري بورد",
     "video.produce": "إنتاج فيديو من ستوري بورد",
-    "character.svg": "شخصية SVG"
+    "character.svg": "شخصية SVG",
+    "pen.shade": "التظليل والخامات",
+    "pen.manga": "بناء المانجا",
+    "pen.anatomy": "التشريح والاتزان",
+    "pen.cartoon": "الإخراج الكرتوني",
+    "pen.practice": "التدريب الفني اليومي",
+    "pen.magic-ink-v2": "الحبر السحري الموسع",
+    "pen.puzzle": "شبكة الألغاز",
+    "pen.speed-lines": "خطوط الحركة",
+    "pen.analyze-ref": "تحليل المرجع",
+    "pen.master-stage": "مراحل الرسم الخمس"
   },
   "ops": {
     "math.geometry.transform": "تحويل هندسي بمصفوفة",
@@ -145,35 +155,118 @@
     "playbook.library.stats": "إحصاءات الخطط"
   },
   "synonyms": {
-    "كينتيك": ["kinetic"],
-    "كينيتك": ["kinetic"],
-    "كينيتيك": ["kinetic"],
-    "كنيتيك": ["kinetic"],
-    "متحرك": ["animated", "motion", "kinetic"],
-    "عنوان": ["title", "kinetic"],
-    "ريلز": ["reel", "reels", "vertical", "short"],
-    "ريل": ["reel", "reels", "vertical"],
-    "كابشن": ["caption", "subtitle", "captions"],
-    "ترجمه": ["subtitle", "caption", "srt"],
-    "تسويه": ["reconcile", "reconciliation"],
-    "مطابقه": ["reconcile", "match"],
-    "كشف": ["statement"],
-    "بنك": ["bank"],
-    "دفتر": ["ledger"],
-    "صوت": ["audio", "sound", "voice"],
-    "فيديو": ["video"],
-    "صوره": ["image", "photo"],
-    "شعار": ["logo", "brand"],
-    "رسم": ["chart", "draw"],
-    "خريطه": ["map", "route"],
-    "موسيقي": ["music"],
-    "ترند": ["trend"],
-    "reconciliation": ["reconcile"],
-    "subtitles": ["subtitle", "srt"],
-    "captions": ["caption"],
-    "reels": ["reel", "vertical"],
-    "loudness": ["lufs"],
-    "lufs": ["loudness"],
-    "ledger": ["book", "accounting"]
+    "كينتيك": [
+      "kinetic"
+    ],
+    "كينيتك": [
+      "kinetic"
+    ],
+    "كينيتيك": [
+      "kinetic"
+    ],
+    "كنيتيك": [
+      "kinetic"
+    ],
+    "متحرك": [
+      "animated",
+      "motion",
+      "kinetic"
+    ],
+    "عنوان": [
+      "title",
+      "kinetic"
+    ],
+    "ريلز": [
+      "reel",
+      "reels",
+      "vertical",
+      "short"
+    ],
+    "ريل": [
+      "reel",
+      "reels",
+      "vertical"
+    ],
+    "كابشن": [
+      "caption",
+      "subtitle",
+      "captions"
+    ],
+    "ترجمه": [
+      "subtitle",
+      "caption",
+      "srt"
+    ],
+    "تسويه": [
+      "reconcile",
+      "reconciliation"
+    ],
+    "مطابقه": [
+      "reconcile",
+      "match"
+    ],
+    "كشف": [
+      "statement"
+    ],
+    "بنك": [
+      "bank"
+    ],
+    "دفتر": [
+      "ledger"
+    ],
+    "صوت": [
+      "audio",
+      "sound",
+      "voice"
+    ],
+    "فيديو": [
+      "video"
+    ],
+    "صوره": [
+      "image",
+      "photo"
+    ],
+    "شعار": [
+      "logo",
+      "brand"
+    ],
+    "رسم": [
+      "chart",
+      "draw"
+    ],
+    "خريطه": [
+      "map",
+      "route"
+    ],
+    "موسيقي": [
+      "music"
+    ],
+    "ترند": [
+      "trend"
+    ],
+    "reconciliation": [
+      "reconcile"
+    ],
+    "subtitles": [
+      "subtitle",
+      "srt"
+    ],
+    "captions": [
+      "caption"
+    ],
+    "reels": [
+      "reel",
+      "vertical"
+    ],
+    "loudness": [
+      "lufs"
+    ],
+    "lufs": [
+      "loudness"
+    ],
+    "ledger": [
+      "book",
+      "accounting"
+    ]
   }
 }
