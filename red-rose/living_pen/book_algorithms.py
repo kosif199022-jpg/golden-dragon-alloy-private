@@ -228,17 +228,17 @@ def ou_seeking_line(points, sigma=.01, theta=.35, seed=1):
 def simplification_degrees():
     """MAN-02: one contour at four degrees of simplification, plus three seeking passes."""
     sh = _Sheet()
-    base = [(.5 + .16 * math.cos(t) * (1 + .18 * math.cos(3 * t) + .06 * math.sin(7 * t)),
-             .3 + .2 * math.sin(t) * (1 + .1 * math.sin(2 * t))) for t in (TAU * i / 160 for i in range(161))]
+    base = [(.5 + .09 * math.cos(t) * (1 + .18 * math.cos(3 * t) + .06 * math.sin(7 * t)),
+             .3 + .14 * math.sin(t) * (1 + .1 * math.sin(2 * t))) for t in (TAU * i / 160 for i in range(161))]
     rows = []
-    for k, eps in enumerate((0., .006, .02, .045)):
+    for k, eps in enumerate((0., .004, .012, .03)):
         simp = rdp(base, eps) if eps else base
-        dx = -.33 + .22 * k
+        dx = -.345 + .23 * k
         sh.line([(x + dx, y + .02) for x, y in simp], width=2.2, angle=45)
         rows.append({"epsilon": eps, "points": len(simp)})
     for s in range(3):
-        sh.line([(x, y + .42) for x, y in ou_seeking_line(base, seed=s + 1)], width=1.3, rgb=SOFT, pressure=.5)
-    sh.line([(x, y + .42) for x, y in base], width=2.6, rgb=INK)
+        sh.line([(x, y + .4) for x, y in ou_seeking_line(base, sigma=.003, theta=.15, seed=s + 1)], width=1.3, rgb=SOFT, pressure=.5)
+    sh.line([(x, y + .4) for x, y in base], width=2.6, rgb=INK)
     _, spec = sh.spec()
     return spec, {"lesson": "MAN-02", "degrees": rows}
 
