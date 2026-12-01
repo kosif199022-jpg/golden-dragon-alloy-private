@@ -118,3 +118,6 @@ V76 expands the V75 local portable candidate to ten school routes and thirteen c
 | 2026-11-30 | درس: قيود القص الصلبة بتخلي القماش لوح (ميل 1° في ريح 34°) | بناء `verlet_rope.Cloth` | كوفية ومعطف بيميلوا مع الريح | مُدمج | قص لين 0.02 + روابط طويلة (LRA) ضد المط: ميل 23°، مط 0.7٪ | `verlet_rope.selftest` |
 | 2026-11-30 | درس: Schlick لمية n=1.333 خطؤه لحد 0.059 قرب 80° | `optics.selftest` | لقطات البرك القريبة | مُدمج كقاعدة | Schlick للعام، `fresnel_exact` للقطات القريبة | `optics.selftest` |
 | 2026-11-30 | حد معروف: نزول الحوض المقاس 6.7 سم والحقيقي 4–5 سم | `gait.selftest` | — | مقترح | السبب غياب دوران الحوض الأفقي ورافعة الكعب؛ تتضاف لاحقًا | `gait.selftest: bob_m` |
+
+## 2026-11-30 — native Go physics candidate
+The first integrated 3D shot had analytic spark paths and a flat cape. Go is an installed candidate for a bounded deterministic particle and damped-spring solver, using standard library only, fixed input, independent Python oracle and offline toolchain. Drive actual cape, particles and light from validated samples; preserve the previous render path unless explicitly selected. Measure rather than claim cinematic improvement.

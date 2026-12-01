@@ -28,6 +28,7 @@ NATIVE={"Python":("core rendering and planning","https://www.python.org/"),
         "Ruby":("bounded radial geometry","https://www.ruby-lang.org/"),
         "JavaScript":("bounded radial geometry","https://nodejs.org/"),
         "Nadesiko":("bounded spiral geometry","https://github.com/kujirahand/nadesiko3"),
+        "Go":("bounded cape and particle physics","https://go.dev/"),
         "Tonyu":("bounded gait probe","https://github.com/hoge1e3/tonyu2-compiler")}
 def inventory(nadesiko_dir=None,tonyu_dir=None):
     rows=[];seen=set()

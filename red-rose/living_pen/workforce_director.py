@@ -15,7 +15,7 @@ from .tonyu_motion_probe import native_motion
 
 HERE=Path(__file__).resolve().parent
 
-def collect(nadesiko_dir, tonyu_dir, *, approved=False):
+def collect(nadesiko_dir, tonyu_dir, *, approved=False, go_physics=False):
     if approved is not True:
         raise PermissionError("approved native execution required")
     result={"schema":"living-pen.workforce.v1","workers":{}}
@@ -30,6 +30,10 @@ def collect(nadesiko_dir, tonyu_dir, *, approved=False):
     result["tonyu"]=motion["frames"]
     result["workers"]["tonyu"]={"commit":motion["compiler_commit"],"native":True}
     result["workers"]["python"]={"native":True}
+    if go_physics:
+        from .go_physics import native
+        result["physics"],version=native(approved=True)
+        result["workers"]["go"]={"version":version,"native":True}
     return result
 
 def validate_bundle(data):
@@ -45,9 +49,12 @@ def validate_bundle(data):
                 raise ValueError("invalid radial point")
     spiral._validate(data["nadesiko"],32)
     validate_motion(data["tonyu"])
+    if "physics" in data:
+        from .go_physics import validate
+        validate(data["physics"])
     return data
 
-def run(out, nadesiko_dir, tonyu_dir, *, approved=False, paint=False, preview=False):
+def run(out, nadesiko_dir, tonyu_dir, *, approved=False, paint=False, preview=False, go_physics=False):
     if approved is not True:
         raise PermissionError("--approve-write required")
     out=Path(out).absolute()
@@ -57,7 +64,7 @@ def run(out, nadesiko_dir, tonyu_dir, *, approved=False, paint=False, preview=Fa
     blender=shutil.which("blender")
     if not blender or not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         raise RuntimeError("Blender and FFmpeg required")
-    bundle=validate_bundle(collect(nadesiko_dir,tonyu_dir,approved=True))
+    bundle=validate_bundle(collect(nadesiko_dir,tonyu_dir,approved=True,go_physics=go_physics))
     version=subprocess.check_output([blender,"--version"],text=True,timeout=20).splitlines()[0]
     with tempfile.TemporaryDirectory(prefix="pen-workforce-",dir=out.parent) as temp:
         root=Path(temp)
@@ -97,12 +104,13 @@ def register(actions):
     p.add_argument("--nadesiko-dir",required=True)
     p.add_argument("--tonyu-dir",required=True)
     p.add_argument("--out",required=True)
+    p.add_argument("--go-physics",action="store_true",help="require native Go dynamics and detailed materials")
     p.add_argument("--paint",action="store_true")
     p.add_argument("--preview",action="store_true")
     p.add_argument("--approve-write",action="store_true")
     def handle(args):
         try:
-            print(json.dumps(run(args.out,args.nadesiko_dir,args.tonyu_dir,approved=args.approve_write,paint=args.paint,preview=args.preview)))
+            print(json.dumps(run(args.out,args.nadesiko_dir,args.tonyu_dir,approved=args.approve_write,paint=args.paint,preview=args.preview,go_physics=args.go_physics)))
             return 0
         except PermissionError as e:
             print(json.dumps({"ok":False,"error":str(e)}))

@@ -1,0 +1,30 @@
+name: Living Pen Go physics
+on:
+  pull_request:
+    paths:
+      - 'red-rose/living_pen/**'
+      - 'red-rose/test_pen_go_physics.py'
+      - '.github/workflows/living-pen-go.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-physics:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.6'
+          cache: false
+      - run: go version
+      - working-directory: red-rose
+        run: python -m unittest -v test_pen_go_physics
