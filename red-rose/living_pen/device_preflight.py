@@ -1,5 +1,7 @@
 """Living Pen preflight. Host verification is an agent attestation, not network discovery."""
 import json
+import sys
+from pathlib import Path
 from . import bootstrap, workforce_catalog
 
 QUESTION = "هل أنت موصل بالكمبيوتر دلوقتي؟"
@@ -8,6 +10,15 @@ PROFILES = {
     "animation": ("core", "motion", "physics"),
     "video": ("core", "motion", "video", "vector", "physics"),
 }
+
+def existing_environments(home=None):
+    """Read-only candidates; never execute a discovered interpreter automatically."""
+    home = Path.home() if home is None else Path(home)
+    root = home / "dragon-tools" / "living-pen-lab" / ".venv"
+    paths = (root / "Scripts" / "python.exe", root / "bin" / "python")
+    return [{"interpreter": str(p), "status": "candidate_not_tested"}
+            for p in paths if p.is_file() and (root / "pyvenv.cfg").is_file()]
+
 
 def plan(task, connection="unknown", host_verified=False,
          nadesiko_dir=None, tonyu_dir=None):
@@ -32,7 +43,9 @@ def plan(task, connection="unknown", host_verified=False,
                 profiles=profiles, native_candidates=candidates,
                 research_inventory=workers,
                 missing_wheel_candidates=missing,
-                next_step="Select only task-relevant profiles and adapters; obtain required install approval; run bootstrap in an isolated environment and re-probe; smoke-test selected native workers before rendering.",
+                current_isolated=sys.prefix != sys.base_prefix,
+                existing_environment_candidates=existing_environments(),
+                next_step="Before installing, review any existing_environment_candidates, verify the intended interpreter and repeat the preflight using it. Select only task-relevant profiles and adapters; obtain required install approval; run bootstrap in an isolated environment and re-probe; smoke-test selected native workers before rendering.",
                 warning="Host verification flag is an attestation; PATH presence is not successful execution. No install, network connection or rendering performed.")
 
 def register(actions):
