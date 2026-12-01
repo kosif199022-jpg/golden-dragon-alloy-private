@@ -48,7 +48,7 @@ def native(worker="c",steps=32):
         src=root/("curve.c" if worker=="c" else "curve.cpp")
         out=root/"curve.wasm"
         src.write_text(SOURCE,encoding="utf-8")
-        kw=dict(cwd=t,env=_environment(),capture_output=True,text=True,
+        kw=dict(cwd=t,env=dict(_environment(),ZIG_GLOBAL_CACHE_DIR=str(root/'global-cache'),ZIG_LOCAL_CACHE_DIR=str(root/'local-cache')),capture_output=True,text=True,
                 encoding="utf-8",check=True)
         version=subprocess.run([zig,"version"],timeout=15,**kw).stdout.strip()
         subprocess.run([zig,"cc" if worker=="c" else "c++","-target",
