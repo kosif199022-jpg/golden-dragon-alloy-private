@@ -173,6 +173,8 @@ def register(actions):
 
     learn = actions.add_parser("learn", help="student journal: brief before a job, record after it")
     ll = learn.add_subparsers(dest="learn_action", required=True)
+    from .learning_units import register as register_units
+    register_units(ll)
     br = ll.add_parser("brief"); br.add_argument("task"); br.add_argument("--limit", type=int, default=6)
     rc = ll.add_parser("record")
     rc.add_argument("--task", required=True)
