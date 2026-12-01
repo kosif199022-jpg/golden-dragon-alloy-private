@@ -172,3 +172,5 @@ def register(sub):
     register_bootstrap(p, actions)
     from .device_preflight import register as register_device_preflight
     register_device_preflight(actions)
+    from .language_lab import register as register_language_lab
+    register_language_lab(actions)
