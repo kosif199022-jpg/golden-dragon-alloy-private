@@ -166,6 +166,8 @@ def register(sub):
     register_v2_extensions(actions)
     from .compiled_curve import register as register_compiled_curve
     register_compiled_curve(actions)
+    from .global_drawing import register as register_global_drawing
+    register_global_drawing(actions)
     from .bootstrap import register as register_bootstrap
     register_bootstrap(p, actions)
     from .device_preflight import register as register_device_preflight
