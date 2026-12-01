@@ -108,3 +108,13 @@ Existing Ruby/Node radial geometry, Nadesiko spiral, and Tonyu native motion can
 
 ## V76 five-book integration candidate
 V76 expands the V75 local portable candidate to ten school routes and thirteen clips. Native brush bridge handles strokes, CPU masks handle washes. Source archives contain code and notes, not full books. Full repository regression remains required.
+
+
+## 2026-11-30 — V77 Living Pen science library (`living_pen/science/`)
+| التاريخ | الاكتشاف | المصدر | الفائدة | الحالة | القرار وسببه | الاختبار |
+|---|---|---|---|---|---|---|
+| 2026-11-30 | 10 وحدات رياضيات وفيزياء أصلية (numpy) + 39 درس في `living_pen/science/LESSONS.json` | قائمة كتب صاحب المشروع (Feynman، PBR 4th، Nature of Code، 3D Math Primer مجانًا؛ Bridson، NURBS Book، Numerical Recipes للنظرية) | مشي من غير انزلاق قدم، ضفيرة وكوفية بتتبع الجسم، مطر بسرعات حقيقية، انعكاس شارع مبلول، منحنيات بسرعة ثابتة، انتشار حبر | قيد المراجعة (PR) | تبنّي: الكود اتكتب من النظرية، مفيش نص كتب منقول. لا يكرر `numerics.py` (V75) ولا `science_school.py` (فرع غير مدموج): مفيش تداخل في الدوال | `test_pen_science_v77.py` + `rose.py pen-science selftest` |
+| 2026-11-30 | درس: إسقاط Jacobi على شبكة متجمعة بفروق مركزية بيسيب divergence ~64٪ (رقعة شطرنج) | بناء `ink_fluid.py` | سوائل وحبر من غير ضغط وهمي | مُدمج | اتبدل بحل طيفي رمزه مطابق لعامل الـ divergence: 1e-16 | `ink_fluid.selftest` |
+| 2026-11-30 | درس: قيود القص الصلبة بتخلي القماش لوح (ميل 1° في ريح 34°) | بناء `verlet_rope.Cloth` | كوفية ومعطف بيميلوا مع الريح | مُدمج | قص لين 0.02 + روابط طويلة (LRA) ضد المط: ميل 23°، مط 0.7٪ | `verlet_rope.selftest` |
+| 2026-11-30 | درس: Schlick لمية n=1.333 خطؤه لحد 0.059 قرب 80° | `optics.selftest` | لقطات البرك القريبة | مُدمج كقاعدة | Schlick للعام، `fresnel_exact` للقطات القريبة | `optics.selftest` |
+| 2026-11-30 | حد معروف: نزول الحوض المقاس 6.7 سم والحقيقي 4–5 سم | `gait.selftest` | — | مقترح | السبب غياب دوران الحوض الأفقي ورافعة الكعب؛ تتضاف لاحقًا | `gait.selftest: bob_m` |
