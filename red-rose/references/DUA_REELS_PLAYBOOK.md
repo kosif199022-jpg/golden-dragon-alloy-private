@@ -50,7 +50,7 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
 - Update the follower count (`COUNTER` in the script) when it changes.
 
 ### 0.5 Still binding (2026-11-27)
-- Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are reported, not silently changed.
+- Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are CORRECTED automatically while the text is rebuilt (owner rule 2026-12-01, replaces "report, don't change"): clear spelling/grammar only (hamzas, taa marbuta, tanween, missing or swapped letters), never the wording; the corrected word keeps the source lettering (splice the reel's own traced glyphs, else the closest library font for the whole line); list every fix before → after with SRC|NEW 300% crops.
 - No black first frame; no filter over footage unless the source has it.
 - Use every Red Rose, Golden Dragon and Living Pen capability that applies.
 - Not final until checked: side-by-side frames at the same times, 300% crops proving the text is rebuilt and sharp,
