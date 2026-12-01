@@ -30,6 +30,9 @@ import rose_io as rio
 ROOT = Path(__file__).resolve().parent
 POLICY_FILE = ROOT / 'PACKAGE_MANIFEST.json'
 GENERATED_NAME = 'PACKAGE_MANIFEST.json'
+# Installed copies and archives carry the generated manifest under GENERATED_NAME, which
+# shadows the policy; the policy itself travels alongside under this name.
+POLICY_COPY_NAME = 'PACKAGE_POLICY.json'
 PACK_DIR = 'red-rose'
 MANIFEST_SCHEMA = 'red-rose/package-manifest/1'
 
@@ -38,7 +41,10 @@ class PackError(Exception):
     """A packaging rule failed; the message is shown to the owner as is."""
 
 
-def load_policy(path=POLICY_FILE):
+def load_policy(path=None):
+    if path is None:
+        copy = ROOT / POLICY_COPY_NAME
+        path = copy if copy.is_file() else POLICY_FILE
     try:
         data = json.loads(Path(path).read_text(encoding='utf-8'))
     except (OSError, ValueError) as exc:
@@ -81,6 +87,15 @@ def collect(root=ROOT, policy=None):
     for name in policy.get('root_json', []):
         if (root / name).is_file():
             found.add(name)
+    docs = policy.get('root_docs', {})
+    reserved = {GENERATED_NAME, POLICY_COPY_NAME}
+    for path in sorted(root.iterdir()):
+        if path.is_file() and path.suffix.lower() in docs.get('include_suffixes', []):
+            if path.name in reserved or _excluded(path.name, policy) or \
+                    any(fnmatch.fnmatchcase(path.name, pat) for pat in docs.get('exclude_names', [])):
+                skipped += 1
+                continue
+            found.add(path.name)
     for folder in policy['dirs']:
         base = root / folder
         if not base.is_dir():
@@ -153,11 +168,18 @@ def _version():
         return 'unknown', None
 
 
-def build_manifest(root, files):
+def _policy_bytes(policy):
+    return (json.dumps(policy, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+
+
+def build_manifest(root, files, extra=None):
+    """extra: {rel: bytes} written next to the files (the policy copy)."""
     version, commit = _version()
     entries = []
     for rel in files:
         data = (Path(root) / rel).read_bytes()
+        entries.append({'path': rel, 'bytes': len(data), 'sha256': _sha256_bytes(data)})
+    for rel, data in sorted((extra or {}).items()):
         entries.append({'path': rel, 'bytes': len(data), 'sha256': _sha256_bytes(data)})
     return {
         'schema': MANIFEST_SCHEMA,
@@ -245,12 +267,15 @@ def pack(out_dir, approve_write=False, root=ROOT):
     if target.exists():
         return ({'ok': False, 'outcome': 'error', 'error': 'archive already exists; choose a new --out folder',
                  'path': str(target)}, 1)
-    manifest = build_manifest(root, plan['files'])
+    extra = {POLICY_COPY_NAME: _policy_bytes(policy)}
+    manifest = build_manifest(root, plan['files'], extra)
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix('.skill.tmp')
     with zipfile.ZipFile(tmp, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
         for rel in plan['files']:
             zf.write(Path(root) / rel, arcname=f'{PACK_DIR}/{rel}')
+        for rel, data in extra.items():
+            zf.writestr(f'{PACK_DIR}/{rel}', data)
         zf.writestr(f'{PACK_DIR}/{GENERATED_NAME}',
                     json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=False) + '\n')
     os.replace(tmp, target)
@@ -418,13 +443,16 @@ def install_skill(target=None, approve_write=False, root=ROOT):
     staging = target.parent / f'red-rose.staging-{stamp}'
     if staging.exists():
         return ({'ok': False, 'outcome': 'error', 'error': 'staging folder exists; retry in a second'}, 1)
-    manifest = build_manifest(root, plan['files'])
+    extra = {POLICY_COPY_NAME: _policy_bytes(load_policy())}
+    manifest = build_manifest(root, plan['files'], extra)
     target.parent.mkdir(parents=True, exist_ok=True)
     try:
         for rel in plan['files']:
             dst = staging / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / rel, dst)
+        for rel, data in extra.items():
+            (staging / rel).write_bytes(data)
         (staging / GENERATED_NAME).write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         backup = None

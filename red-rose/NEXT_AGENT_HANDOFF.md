@@ -451,3 +451,6 @@ Additive `living_pen/animation_academy.py`, `test_animation_academy.py`, `ANIMAT
 
 ## 2026-12-01 — Illusion of Life study
 `living_pen/disney_study.py`, `test_disney_study.py`, `DISNEY_STUDY_PROTOCOL.md`, `pen disney-study` added. Full 546-page text index only; selected chapter 3 lessons. Twelve calibrated numeric proxies, 72 teacher plans compiled, independent 3-second before/after ball study decoded. Remaining semantic reading, visual review, runtime integration and main promotion pending.
+
+## 2026-12-01 — owner-PC adoption of main 0ba7f6b + packaging fixes (branch fix/red-rose-install-pack-living-pen-20261201, PR pending CI)
+Files changed vs main: `PACKAGE_MANIFEST.json` (dirs + root_docs), `rose_pack.py` (PACKAGE_POLICY.json copy, root_docs collect), `rose_selfcheck.py` (mixed read path), `qa_trace.py`, `roadmap_1400.py` (pc_only when private source absent), `living_pen/disney_acting.py` (hair cap), tests `test_skill_package_v29.py`, `test_qa_trace_v18.py`, `test_disney_acting.py`. Evidence and causes in DISCOVERIES.md (same date). Verified: pack -> pack-verify ok (508 files, selfcheck failed 0, title-frame-ar selftest ok). Next: exact-head CI on the PR must pass before merge; local Windows full suite on this tree: 2110 tests OK (3 skipped).

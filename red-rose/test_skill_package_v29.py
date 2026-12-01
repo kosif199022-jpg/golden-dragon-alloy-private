@@ -246,6 +246,33 @@ class PackageTests(unittest.TestCase):
         self.assertTrue((target / 'SKILL.md').is_file())
         self.assertTrue((Path(doc2['backup']) / 'SKILL.md').is_file())
 
+    def test_install_ships_living_pen_docs_and_working_policy(self):
+        # Regression 2026-12-01: install-skill shipped 265 of ~750 files and dropped living_pen/,
+        # magic_pen/, scripts/, characters/ and the root guides SKILL.md tells agents to read; the
+        # generated manifest also replaced the policy, so check-skill failed in the installed copy.
+        import rose_pack
+        target = self.work / 'skills_full' / 'red-rose'
+        doc, code = rose_pack.install_skill(str(target), approve_write=True)
+        self.assertEqual(code, 0, doc)
+        for folder in ('living_pen', 'magic_pen', 'scripts', 'characters'):
+            if not (ROOT / folder).is_dir():
+                continue
+            for src in (ROOT / folder).rglob('*.py'):
+                if '__pycache__' in src.parts or src.name.startswith('test_'):
+                    continue
+                rel = src.relative_to(ROOT)
+                self.assertTrue((target / rel).is_file(), rel)
+        for name in ('AGENT_NOTES.md', 'NEXT_AGENT_HANDOFF.md', 'AGENTS.md', 'V74_LIVING_PEN_SPEC.md'):
+            if (ROOT / name).is_file():
+                self.assertTrue((target / name).is_file(), name)
+        self.assertFalse(any(target.glob('test_*')))
+        self.assertFalse(any(target.glob('QUESTIONS_*')))
+        env = dict(os.environ, RED_ROSE_DB=str(self.work / 'inst.sqlite3'), PYTHONDONTWRITEBYTECODE='1')
+        for args in (['pen', '--help'], ['check-skill']):
+            proc = subprocess.run([sys.executable, '-X', 'utf8', str(target / 'rose.py'), *args],
+                                  capture_output=True, timeout=600, env=env, cwd=str(target))
+            self.assertEqual(proc.returncode, 0, (args, proc.stdout[-600:], proc.stderr[-600:]))
+
     def test_install_refuses_target_inside_working_folder(self):
         import rose_pack
         doc, code = rose_pack.install_skill(str(ROOT / 'tmp_should_not_exist'), approve_write=True)

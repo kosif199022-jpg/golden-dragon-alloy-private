@@ -132,3 +132,5 @@ For conflicting aggregate figures use metric-reconcile with explicit definitions
 
 ## V69 runtime dua gate and ranked search
 Read V69_RUNTIME_GUIDE.md. Runtime enforcement is now present at the named entrypoints; old generic dua plans without an explicit hashed asset/word timing contract fail before writes. VN remains analysis only and montage-code remains general-only. V69 search uses bilingual grouped lexical terms and path/title weighting; fixture results in V69_KNOWLEDGE_EVAL.json, not a private-corpus accuracy claim. Keep independent visual/audio, licensing and write gates. Never use alternate paths to evade a failed gate.
+
+## 2026-12-01 — adopted Red Rose + Living Pen from main 0ba7f6b on the owner PC; fixed install/pack dropping living_pen, archive selfcheck failures and portrait hair crossing the skull. Trial outputs: Desktop/New folder/output/living_pen_main_trial. Details: DISCOVERIES.md.

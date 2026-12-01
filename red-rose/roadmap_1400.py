@@ -47,6 +47,9 @@ def _sha256(path):
 def load_questions(path=SOURCE):
     """Return the 1,400 rows after checking hash, ids and the 280x5 structure."""
     path = Path(path)
+    if not path.is_file():
+        # questions/owner_1400 is private owner material and is excluded from packed/installed copies.
+        raise ValueError(f'pc_only: {path.name} is not in this copy (private, never packed)')
     if _sha256(path) != SOURCE_SHA256:
         raise ValueError('RED_ROSE_1400.json changed: hash differs from the owner-approved file')
     data = json.loads(path.read_text(encoding='utf-8'))
