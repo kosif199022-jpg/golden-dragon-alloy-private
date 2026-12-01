@@ -51,6 +51,8 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
 
 ### 0.5 Still binding (2026-11-27)
 - Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are CORRECTED automatically while the text is rebuilt (owner rule 2026-12-01, replaces "report, don't change"): clear spelling/grammar only (hamzas, taa marbuta, tanween, missing or swapped letters), never the wording; the corrected word keeps the source lettering (splice the reel's own traced glyphs, else the closest library font for the whole line); list every fix before → after with SRC|NEW 300% crops.
+- Text must be CLEAR and readable on a phone (owner rule 2026-12-01): same look/colour/position/motion as the source, but clean vector edges, no broken/merged letters, dots and harakat placed cleanly, enough contrast (strengthen the source's own shadow/outline or softly darken behind the text on bright footage), no tiny lines. Build it with Living Pen (`living-pen/modules/toolkit`: smoothing, HarfBuzz shaping, Clipper outlines; `living-pen/fusion` `magic_ink`). Check every line at 100% and 300%.
+- Dip-to-black transitions between shots are copied from the source as they are (owner confirmed).
 - No black first frame; no filter over footage unless the source has it.
 - Use every Red Rose, Golden Dragon and Living Pen capability that applies.
 - Not final until checked: side-by-side frames at the same times, 300% crops proving the text is rebuilt and sharp,
