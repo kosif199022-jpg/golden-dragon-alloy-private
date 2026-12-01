@@ -53,4 +53,40 @@ class UnifiedSceneTest(unittest.TestCase):
             out=Path(td)/"test.mp4"; r=export(LivingPenScene(data),out,True)
             self.assertEqual(r["frames"],12); self.assertGreater(out.stat().st_size,0)
 
+    def test_toon_native_fusion(self):
+        from living_pen.fusion_runtime import run
+        data=sample()
+        data.update(width=64,height=64,frames=12,fps=12,rain=0,rigs=[],moon=None,camera=[0,0])
+        data["layers"]=[{"id":"ink","strokes":[{"id":"line","points":[[8,10],[28,24],[52,14]],"color":[200,100,60],"radius":4,"medium":"toon","travel":[0,12]}]}]
+        scene=LivingPenScene(data)
+        a,n=scene.render_frame(0)
+        self.assertGreater(n,0)
+        self.assertTrue(np.any(a!=np.array(scene.bg)))
+        np.testing.assert_array_equal(a,scene.render_frame(0)[0])
+        self.assertFalse(np.array_equal(a,scene.render_frame(11)[0]))
+        data["toon_finish"]=0.6
+        finished=LivingPenScene(data)
+        self.assertFalse(np.array_equal(a,finished.render_frame(0)[0]))
+        np.testing.assert_array_equal(finished.render_frame(0)[0],finished.render_frame(0)[0])
+        with tempfile.TemporaryDirectory() as td:
+            src=Path(td)/"scene.json"; src.write_text(json.dumps(data),encoding="utf-8")
+            out=Path(td)/"scene.png"
+            with self.assertRaises(PermissionError): run("native-scene",src,out)
+            self.assertFalse(out.exists())
+            self.assertTrue(run("native-scene",src,out,approved=True)["ok"])
+            before=out.read_bytes()
+            with self.assertRaises(ValueError): run("native-scene",src,out,approved=True)
+            self.assertEqual(out.read_bytes(),before)
+        data["toon_finish"]=1.1
+        with self.assertRaises(ValueError): LivingPenScene(data)
+
+    def test_toon_rig_attachment(self):
+        data=sample()
+        data["layers"][1]["strokes"][1]["medium"]="toon"
+        scene=LivingPenScene(data)
+        self.assertLess(scene.metrics()["max_bone_drift"],1e-6)
+        a,_=scene.render_frame(0)
+        np.testing.assert_array_equal(a,scene.render_frame(0)[0])
+        self.assertFalse(np.array_equal(a,scene.render_frame(12)[0]))
+
 if __name__=="__main__": unittest.main()
