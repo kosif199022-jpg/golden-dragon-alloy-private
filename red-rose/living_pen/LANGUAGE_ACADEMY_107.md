@@ -1,0 +1,28 @@
+# Native language academy — 107-engine learning track
+
+This is an additive development track, not a release certificate. The curriculum lists the 107 owner-machine qualification identities. Five reusable exercises currently have executable adapters; the other 102 entries are proposed lessons. Each exercise must become a real scene channel with an original runtime, version/source/inputs/output provenance, bounds checks, meaningful ablation and regression tests. Do not claim learning of an entire language from one exercise.
+
+## Run
+From red-rose:
+```
+python -m living_pen.language_lab list
+python rose.py pen language-lesson camera --frames 72 --out camera.json --approve-write
+python -m unittest test_language_lab -v
+```
+For Python-only operation no foreign runtime is needed; JavaScript requires Node, Ruby requires Ruby, Go requires Go, Java requires a JDK supporting source-file launch. Missing runtime fails closed. Templates are original, bounded, fixed; no automatic installation, shell evaluation, or overwrite.
+
+| Lesson | Native language | Channel | Exercise |
+|---|---|---|---|
+| cast | JavaScript | rod.follow_through | sine arc, endpoints zero |
+| blink | Ruby | face.blink | Gaussian pulse |
+| gust | Go | cloth.wind | windowed oscillator |
+| splash | Java | water.splash | parabolic arc |
+| camera | Python | camera.emphasis | smooth focus pulse |
+
+Use sample_channel(receipt, frame, start, end, amplitude) to map a curve to a shot; its result is zero outside the interval. This API is a bridge, not yet a full character/scene renderer. See language_curriculum_107.json for the remaining exercises and language_lab.py for source references.
+
+## Prior production evidence (local historical checkpoint, 2026-12-01)
+A 30-second portrait proof ran at 540x960, 24fps, 720 frames, with full decode passing. 37/107 receipt outputs were used; 12 fresh native jobs had pixel ablation at selected frames. This is distinct from the five reusable lessons in this branch. 70 outputs remained unused, Taichi and Skia fresh runs failed in that Python environment, and final visual QA/1080x1920 production were not completed. The private local scripts, receipts and media have not been copied into Git. No 107/107 production or studio-quality claim.
+
+## Acceptance
+Preserve existing gates and prior work; test current HEAD, full regression and actual scenes before promotion. The next engineer should generalize the remaining production scripts into native workers, starting with restoring Taichi/Skia environments, then integrate scene channels into the existing IR. No third-party runtime binary or personal media should be committed.

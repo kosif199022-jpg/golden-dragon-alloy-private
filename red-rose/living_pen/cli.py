@@ -172,3 +172,11 @@ def register(sub):
     register_bootstrap(p, actions)
     from .device_preflight import register as register_device_preflight
     register_device_preflight(actions)
+    from .language_lab import register as register_language_lab
+    register_language_lab(actions)
+    from .cartoon_school import register as register_cartoon_school
+    register_cartoon_school(actions)
+    from .animation_academy import register as register_animation_academy
+    register_animation_academy(actions)
+    from .disney_study import register as register_disney_study
+    register_disney_study(actions)

@@ -439,3 +439,15 @@ C and C++ freestanding WASM compiled by Zig and executed by Node on owner PC ret
 
 ## 2026-12-01 — global drawing workers
 Owner requests international drawing languages, not just Japanese. New `global-draw --worker wenyan|lua|hsp|paper --out new.png --approve-write` uses fixed programs in isolated local profiles and validates normalized geometry. Wenyan 0.3.4 installed from official npm package; actual owner PC produced 17 validated points each for Wenyan, Lua 5.4, HSP3 3.7 and Paper.js 0.12.18, no fallback. Geometry verified; complete render/CI qualification pending. Other catalog entries remain research or previously bounded adapters, not automatically installed or executable. Never treat profile presence as successful execution. Preserve explicit write and host preflight gates.
+
+## 2026-12-01 — Native language academy 107 candidate
+See `living_pen/LANGUAGE_ACADEMY_107.md`, `language_curriculum_107.json`, `language_lab.py`, `test_language_lab.py`. Five original executable motion lessons ran locally (Node, Ruby, Go, Java, Python), six focused tests passed on the standalone module. CLI registration added; exact-head CI and full regression still required. Prior film proof: 37/107 outputs, 12 fresh pixel-ablation checks, 720 frames, full decode; no final qualification. Do not bypass existing merge gates or merge historic drafts indiscriminately.
+
+## 2026-12-01 — four-reference cartoon school
+New `living_pen/cartoon_school.py`, `CARTOON_SCHOOL_FOUR_REFERENCES.md`, `test_cartoon_school.py` and `pen cartoon-lesson` route. Four original teacher-plan exercises: modular animal construction, expression landmarks, analytic hand/prop grip, deterministic tapered ink. Six isolated geometry tests passed in ChatGPT environment. Owner device offline; exact-head renderer/CI and main merge not certified. Source PDF pages are identified in the guide; no book binaries or copied illustrations committed.
+
+## 2026-12-01 — animation academy eight-reference update
+Additive `living_pen/animation_academy.py`, `test_animation_academy.py`, `ANIMATION_ACADEMY_EIGHT_REFERENCES.md`, CLI `pen animation-study`. Preserves existing turtle `motion_school.py`. Ten isolated numeric tests, 72 teacher-plan compiles and CLI guard verified locally. Owner Windows machine offline; full renderer, film integration, 107 fresh native runs and main promotion pending. Only selected reference pages studied; no copyrighted drawings or PDFs committed.
+
+## 2026-12-01 — Illusion of Life study
+`living_pen/disney_study.py`, `test_disney_study.py`, `DISNEY_STUDY_PROTOCOL.md`, `pen disney-study` added. Full 546-page text index only; selected chapter 3 lessons. Twelve calibrated numeric proxies, 72 teacher plans compiled, independent 3-second before/after ball study decoded. Remaining semantic reading, visual review, runtime integration and main promotion pending.

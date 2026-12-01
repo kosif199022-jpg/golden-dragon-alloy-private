@@ -1,0 +1,653 @@
+{
+  "schema": "living-pen.language-curriculum.v1",
+  "note": "Owner-machine qualification snapshot, not current execution proof. Proposed exercises require original runtime and meaningful acceptance tests.",
+  "entries": [
+    {
+      "name": "AnimCJK",
+      "stage": "geometry",
+      "exercise": "calligraphic stroke order",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Asymptote",
+      "stage": "geometry",
+      "exercise": "perspective curve construction",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "CeTZ",
+      "stage": "geometry",
+      "exercise": "technical construction guides",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "CGAL",
+      "stage": "geometry",
+      "exercise": "convex collision hull",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "CindyScript",
+      "stage": "geometry",
+      "exercise": "eye contour",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Geogram",
+      "stage": "geometry",
+      "exercise": "rock triangulation",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Geometry Central",
+      "stage": "geometry",
+      "exercise": "surface geodesics",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "OpenCascade",
+      "stage": "geometry",
+      "exercise": "precise silhouette curves",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Penrose",
+      "stage": "geometry",
+      "exercise": "constraint-based composition",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Spiro",
+      "stage": "geometry",
+      "exercise": "continuous curvature",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "METAFONT",
+      "stage": "geometry",
+      "exercise": "pressure glyph",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "MetaPost",
+      "stage": "geometry",
+      "exercise": "vector foam",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Typst",
+      "stage": "geometry",
+      "exercise": "vector lighting plate",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "OCaml",
+      "stage": "geometry",
+      "exercise": "shoreline geometry",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Logo",
+      "stage": "geometry",
+      "exercise": "turtle ornaments",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Nadesiko",
+      "stage": "geometry",
+      "exercise": "spiral mane motif",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "HSP",
+      "stage": "geometry",
+      "exercise": "ear silhouette",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Wenyan",
+      "stage": "geometry",
+      "exercise": "parabolic contour",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Haxe",
+      "stage": "geometry",
+      "exercise": "sleeve curve",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "CoffeeScript",
+      "stage": "geometry",
+      "exercise": "wave spline",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "LiveScript",
+      "stage": "geometry",
+      "exercise": "foam curve",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Paper.js",
+      "stage": "geometry",
+      "exercise": "Bezier face contour",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Processing",
+      "stage": "geometry",
+      "exercise": "fur tuft",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Anti-Grain Geometry",
+      "stage": "drawing",
+      "exercise": "antialiasing coverage",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Atrament",
+      "stage": "drawing",
+      "exercise": "adaptive ink stroke",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Design By Numbers",
+      "stage": "drawing",
+      "exercise": "grayscale texture",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "DXOpal",
+      "stage": "drawing",
+      "exercise": "sprite gesture",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Excalidraw",
+      "stage": "drawing",
+      "exercise": "layout thumbnail",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "libmypaint",
+      "stage": "drawing",
+      "exercise": "pressure brush",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "LineDraw",
+      "stage": "drawing",
+      "exercise": "contour hatching",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "OPENRNDR",
+      "stage": "drawing",
+      "exercise": "rope contour",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "p5.js",
+      "stage": "drawing",
+      "exercise": "procedural texture",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Pencil Code",
+      "stage": "drawing",
+      "exercise": "turtle shell ornament",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Perfect Freehand",
+      "stage": "drawing",
+      "exercise": "variable-width stroke",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Pyxel",
+      "stage": "drawing",
+      "exercise": "particle sprite",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "resvg",
+      "stage": "drawing",
+      "exercise": "vector rasterization",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Rough.js",
+      "stage": "drawing",
+      "exercise": "rock hatching",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Shan Shui",
+      "stage": "drawing",
+      "exercise": "distant landscape",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Sketching",
+      "stage": "drawing",
+      "exercise": "ripple fan",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Skia",
+      "stage": "drawing",
+      "exercise": "water highlights",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "TIC-80",
+      "stage": "drawing",
+      "exercise": "pixel motion guide",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "FishDraw",
+      "stage": "drawing",
+      "exercise": "fish contour",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Blender",
+      "stage": "animation",
+      "exercise": "scarf rig",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Grease Pencil",
+      "stage": "animation",
+      "exercise": "mane strokes",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Godot",
+      "stage": "animation",
+      "exercise": "hierarchical rig",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "GDScript",
+      "stage": "animation",
+      "exercise": "lion approach",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Tonyu",
+      "stage": "animation",
+      "exercise": "walking gait",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "JavaScript",
+      "stage": "animation",
+      "exercise": "rod follow-through",
+      "status": "implemented_lesson",
+      "lesson": "cast"
+    },
+    {
+      "name": "Ruby",
+      "stage": "animation",
+      "exercise": "blink",
+      "status": "implemented_lesson",
+      "lesson": "blink"
+    },
+    {
+      "name": "Go",
+      "stage": "animation",
+      "exercise": "cloth gust",
+      "status": "implemented_lesson",
+      "lesson": "gust"
+    },
+    {
+      "name": "Java",
+      "stage": "animation",
+      "exercise": "splash arc",
+      "status": "implemented_lesson",
+      "lesson": "splash"
+    },
+    {
+      "name": "Python",
+      "stage": "animation",
+      "exercise": "camera emphasis",
+      "status": "implemented_lesson",
+      "lesson": "camera"
+    },
+    {
+      "name": "C",
+      "stage": "animation",
+      "exercise": "body movement easing",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "C++",
+      "stage": "animation",
+      "exercise": "joint movement easing",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "C#",
+      "stage": "animation",
+      "exercise": "wrist reach",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "ChavaScript",
+      "stage": "animation",
+      "exercise": "breathing envelope",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Clojure",
+      "stage": "animation",
+      "exercise": "motion envelope",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "D",
+      "stage": "animation",
+      "exercise": "torso breathing",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Dart",
+      "stage": "animation",
+      "exercise": "threat palette shift",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Ezhil",
+      "stage": "animation",
+      "exercise": "tail sway",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Factor",
+      "stage": "animation",
+      "exercise": "movement curve",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Fennel",
+      "stage": "animation",
+      "exercise": "hair deflection",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Janet",
+      "stage": "animation",
+      "exercise": "dodge dust",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Kotlin",
+      "stage": "animation",
+      "exercise": "character phase",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Kuin",
+      "stage": "animation",
+      "exercise": "motion phase",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Lua",
+      "stage": "animation",
+      "exercise": "wind gesture",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "LÖVE",
+      "stage": "animation",
+      "exercise": "droplet timing",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "MoonScript",
+      "stage": "animation",
+      "exercise": "body sway",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "mruby",
+      "stage": "animation",
+      "exercise": "fin flick",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Nim",
+      "stage": "animation",
+      "exercise": "wind deflection",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Odin",
+      "stage": "animation",
+      "exercise": "timeline phase",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Produire",
+      "stage": "animation",
+      "exercise": "mist drift",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Racket",
+      "stage": "animation",
+      "exercise": "motion interpolation",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Raku",
+      "stage": "animation",
+      "exercise": "second attack dust",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Rust",
+      "stage": "animation",
+      "exercise": "ear movement",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Scala",
+      "stage": "animation",
+      "exercise": "timeline interpolation",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Sumire",
+      "stage": "animation",
+      "exercise": "gesture envelope",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "TypeScript",
+      "stage": "animation",
+      "exercise": "wave modulation",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Vala",
+      "stage": "animation",
+      "exercise": "hand extension",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Wa",
+      "stage": "animation",
+      "exercise": "gesture easing",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "WaPEN",
+      "stage": "animation",
+      "exercise": "rescue gesture",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Yaksok",
+      "stage": "animation",
+      "exercise": "gesture movement",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Zig",
+      "stage": "animation",
+      "exercise": "foam glint",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "APL",
+      "stage": "simulation",
+      "exercise": "wave array envelope",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "BQN",
+      "stage": "simulation",
+      "exercise": "reflection position",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Bullet",
+      "stage": "simulation",
+      "exercise": "spray rigid body",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Dr.Jit",
+      "stage": "simulation",
+      "exercise": "cloth displacement",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Enoki",
+      "stage": "simulation",
+      "exercise": "vector motion",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Forth",
+      "stage": "simulation",
+      "exercise": "swash intensity",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Futhark",
+      "stage": "simulation",
+      "exercise": "parallel movement array",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Halide",
+      "stage": "simulation",
+      "exercise": "reflection intensity",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "J",
+      "stage": "simulation",
+      "exercise": "breathing array",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Julia",
+      "stage": "simulation",
+      "exercise": "tide height",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "NVIDIA Warp",
+      "stage": "simulation",
+      "exercise": "wave deformation",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "PhysX",
+      "stage": "simulation",
+      "exercise": "pebble collision",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "SeExpr",
+      "stage": "simulation",
+      "exercise": "foam luminance",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Taichi",
+      "stage": "simulation",
+      "exercise": "particle trajectory",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Uiua",
+      "stage": "simulation",
+      "exercise": "progress array",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Effekseer",
+      "stage": "lighting",
+      "exercise": "impact effect",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Gaffer",
+      "stage": "lighting",
+      "exercise": "color grade",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "GLSL",
+      "stage": "lighting",
+      "exercise": "wave displacement",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "HLSL",
+      "stage": "lighting",
+      "exercise": "sunlight modulation",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "OSL",
+      "stage": "lighting",
+      "exercise": "water shading",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Punctual",
+      "stage": "lighting",
+      "exercise": "water tint",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "Slang",
+      "stage": "lighting",
+      "exercise": "reflection intensity",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "WGSL",
+      "stage": "lighting",
+      "exercise": "wave compute",
+      "status": "proposed_exercise"
+    },
+    {
+      "name": "FFmpeg",
+      "stage": "delivery",
+      "exercise": "encode and full decode",
+      "status": "proposed_exercise"
+    }
+  ]
+}
