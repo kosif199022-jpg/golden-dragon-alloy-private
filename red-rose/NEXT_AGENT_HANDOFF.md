@@ -418,3 +418,6 @@ The owner uploaded seven drawing books, which were reassembled from chunks and s
 Portable baseline d803895: 52 local tests passed; actual 5s, 120-frame arm-abduction study and five-stage head progression produced. This installer has not been tested on current main. Run catalog-build, targeted registry tests and full regression on isolated feature branch. Do not merge until exact-head CI succeeds.
 
 Windows integration against main cfe0d1a: exact transferred patch SHA-256 77bf17087c9758f5416c68ff3780a9b94e882db3193101079bd81c2fcb8df92e; 91 targeted tests passed with actual Ruby, Node, Nadesiko and Tonyu. Generated catalogue reports 78 adapters and 396 entries. Full exact-head regression remains a merge gate. Go PR #102 is separate.
+
+## 2026-12-01 integration checkpoint
+Candidate based on 6ccee367: merged TOON/book school, V77 science library, science exercises, native Go physics, Magic Pen workflow and equivalent couple-motion ancestry. TOON chroma edge replication and input validation: 8 focused tests passed on the combined worktree. Other tests and CI not yet certified; do not promote on failure. Historical divergent branches and portable workflow remain for review. No private media or PDF included.

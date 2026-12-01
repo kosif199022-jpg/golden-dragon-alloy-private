@@ -121,3 +121,6 @@ V76 expands the V75 local portable candidate to ten school routes and thirteen c
 
 ## 2026-11-30 — native Go physics candidate
 The first integrated 3D shot had analytic spark paths and a flat cape. Go is an installed candidate for a bounded deterministic particle and damped-spring solver, using standard library only, fixed input, independent Python oracle and offline toolchain. Drive actual cape, particles and light from validated samples; preserve the previous render path unless explicitly selected. Measure rather than claim cinematic improvement.
+
+## 2026-12-01 - TOON integration
+The supplied TOON guide pp. 3-5 motivates pressure ink, stable part seeds, layered staging and cel finish. Reuse native tools; preserve cinematic style as a separate option. Replace wrapping chroma shift with edge replication; reject nonfinite/out-of-range frames and bound image allocation. No raw guide or private media copied.

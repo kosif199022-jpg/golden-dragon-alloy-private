@@ -138,10 +138,20 @@ def _blur(a, r):
     return a
 
 
+def shift_chroma_edge(channel, shift):
+    """Translate horizontally with edge replication, never wrap opposite edges."""
+    a = np.asarray(channel)
+    if a.ndim != 2 or not a.shape[1] or type(shift) is not int:
+        raise ValueError("nonempty channel and integer shift required")
+    return a[:, np.clip(np.arange(a.shape[1]) - shift, 0, a.shape[1] - 1)]
+
+
 def old_cartoon_finish(rgb, frame=0, seed=0, strength=1.):
     """Old-cel pass on a float HxWx3 image in 0..1. Deterministic for a (frame, seed) pair."""
     a = np.asarray(rgb, np.float32)
-    if a.ndim != 3 or a.shape[2] != 3 or not 0 <= strength <= 1:
+    if (a.ndim != 3 or a.shape[2] != 3 or not 1 <= a.shape[0] * a.shape[1] <= 8_300_000
+            or not np.isfinite(a).all() or np.any((a < 0) | (a > 1))
+            or not 0 <= strength <= 1):
         raise ValueError("float HxWx3 image expected")
     h, w = a.shape[:2]
     k = max(1., w / 1080.)
@@ -156,8 +166,8 @@ def old_cartoon_finish(rgb, frame=0, seed=0, strength=1.):
     chroma = out - lum[..., None]
     chroma = np.stack([_blur(chroma[..., i], 2.2 * k) for i in range(3)], -1)
     sh = int(round(2 * k))
-    chroma[..., 0] = np.roll(chroma[..., 0], sh, 1)                  # 2 px off-register
-    chroma[..., 2] = np.roll(chroma[..., 2], -sh, 1)
+    chroma[..., 0] = shift_chroma_edge(chroma[..., 0], sh)                  # 2 px off-register
+    chroma[..., 2] = shift_chroma_edge(chroma[..., 2], -sh)
     out = lum[..., None] + chroma
     br = np.clip(lum - .72, 0, 1)
     out = out + .25 * _blur(br, 9 * k)[..., None] * np.array([1., .9, .75], np.float32)
