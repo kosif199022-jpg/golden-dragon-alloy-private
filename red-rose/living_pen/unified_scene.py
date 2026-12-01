@@ -48,7 +48,7 @@ def rotate(p, angle):
 class LivingPenScene:
     """A bounded scene with persistent object/stroke IDs; depth is painter order."""
     def __init__(self,spec):
-        keys(spec,("version","width","height","fps","frames","seed","background","layers","rigs","rain","moon","camera"),("version","width","height","fps","frames","layers"))
+        keys(spec,("version","width","height","fps","frames","seed","background","layers","rigs","rain","moon","camera","toon_finish"),("version","width","height","fps","frames","layers"))
         if type(spec["version"]) is not int or spec["version"]!=1: raise ValueError("scene version must be 1")
         self.w=integer(spec["width"],32,768); self.h=integer(spec["height"],32,768)
         self.fps=integer(spec["fps"],12,60); self.n=integer(spec["frames"],12,240)
@@ -61,6 +61,7 @@ class LivingPenScene:
             camera=camera_offset(camera)
         self.camera=pair(camera,-256,256)
         self.rain=integer(spec.get("rain",0),0,200)
+        self.toon_finish=scalar(spec.get("toon_finish",0),0,1)
         self.moon=spec.get("moon")
         if self.moon is not None: self.moon=pair(self.moon,0,768)
         self.rigs={}
@@ -97,7 +98,7 @@ class LivingPenScene:
                 radius=scalar(row.get("radius",3),.5,16)
                 pressure=scalar(row.get("pressure",1),.05,1)
                 medium=row.get("medium","swept")
-                if medium!="swept" and medium not in MEDIA: raise ValueError("unknown medium")
+                if medium not in ("swept","toon") and medium not in MEDIA: raise ValueError("unknown medium")
                 # Existing native geometry validates and smooths control points.
                 stroke=Stroke(pts,pressure=pressure,pigment=color(row["color"]))
                 xy,tan,_,_,_=stroke.at_distance(np.linspace(0,stroke.length,max(2,math.ceil(stroke.length/2)+1)))
@@ -138,7 +139,16 @@ class LivingPenScene:
             for row in rows:
                 sid,_,_,_,col,r,alpha,pressure,medium,*_=row
                 xy,tan,pts=self._transform(row,frame)
-                if medium!="swept":
+                if medium=="toon":
+                    from PIL import Image, ImageDraw
+                    from .toon_ink import ink_polygon
+                    seed=int.from_bytes(hashlib.sha256(f"{self.seed}:{sid}".encode()).digest()[:4],"big")
+                    polygon=ink_polygon(pts.tolist(),2*r*pressure,seed=seed)
+                    mask=Image.new("L",(self.w,self.h),0)
+                    ImageDraw.Draw(mask).polygon(polygon,fill=255)
+                    canvas+=(np.asarray(col)-canvas)*(np.asarray(mask,dtype=np.float32)*alpha/255)[...,None]
+                    marks+=len(xy)
+                elif medium!="swept":
                     seed=int.from_bytes(hashlib.sha256(f"{self.seed}:{sid}".encode()).digest()[:4],"big")
                     field=pigment_field(Stroke(pts,pressure=pressure,pigment=col),self.w,self.h,medium,r,seed)
                     canvas+=(np.asarray(col)-canvas)*((1-np.exp(-field))*alpha)[...,None]
@@ -150,6 +160,9 @@ class LivingPenScene:
         for x,y,z in self.drops:
             px=(x*self.w-frame*(.5+z))%self.w; py=(y*self.h+frame*(3+5*z))%self.h
             apply_mark(canvas,(px,py,-1.5,4+3*z,.6,.18+.24*z,161,189,211))
+        if self.toon_finish:
+            from .toon_ink import old_cartoon_finish
+            canvas=255*old_cartoon_finish(np.clip(canvas/255,0,1),frame=frame,seed=self.seed,strength=self.toon_finish)
         return np.rint(canvas).clip(0,255).astype(np.uint8),marks
 
     def metrics(self):
