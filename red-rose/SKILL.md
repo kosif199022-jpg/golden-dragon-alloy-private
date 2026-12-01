@@ -295,3 +295,6 @@ Use `pen fusion` for approved native still/video/motion/scene workflows; see `li
 
 ## V69 runtime dua gate and ranked search
 Read V69_RUNTIME_GUIDE.md. Runtime enforcement is now present at the named entrypoints; old generic dua plans without an explicit hashed asset/word timing contract fail before writes. VN remains analysis only and montage-code remains general-only. V69 search uses bilingual grouped lexical terms and path/title weighting; fixture results in V69_KNOWLEDGE_EVAL.json, not a private-corpus accuracy claim. Keep independent visual/audio, licensing and write gates. Never use alternate paths to evade a failed gate.
+## Magic Pen — القلم السحري
+
+For reconstructing source videos as new animated scenes with original dialogue, read `magic_pen/SKILL.md`. This is an orchestration skill, not a new renderer; use Living Pen and Magic Ink only when available and verified. Preserve all earlier source, approval, style, and QA gates.

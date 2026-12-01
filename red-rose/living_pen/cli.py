@@ -31,6 +31,10 @@ def handle(args):
             else:
                 from .construction_school import construction_spec
                 spec = construction_spec(args.topic, args.step)
+        elif action == "science":
+            from .science_school import science_plan
+            from .description_plan import compile_plan
+            spec = compile_plan(**science_plan(args.topic))
         elif action == "exercise":
             if args.topic in ("perspective-box","value-scale"):
                 from .optics_school import optics_spec
@@ -100,6 +104,8 @@ def register(sub):
     register_magic_ink(actions)
     from .japanese_art import register as register_japanese_art
     register_japanese_art(actions)
+    from .student_commands import register as register_student
+    register_student(actions)
     media = actions.add_parser("media", help="experimental local mixed-media renderer")
     media.add_argument("spec")
     media.add_argument("--out", required=True)
@@ -125,6 +131,11 @@ def register(sub):
     teacher.add_argument("spec")
     exercise = actions.add_parser("exercise", help="render a native drawing exercise")
     exercise.add_argument("topic",choices=["box","gesture","line-control","perspective-box","value-scale"])
+    science = actions.add_parser("science", help="render geometry and physics exercises")
+    science.add_argument("topic", choices=["adaptive-curve","joint-chain","gravity-arc","spring-follow"])
+    science.add_argument("--out", required=True)
+    science.add_argument("--approve-write", action="store_true")
+    science.set_defaults(ext_func=handle)
     motion = actions.add_parser("motion", help="render relative pen commands")
     motion.add_argument("spec")
     delta = actions.add_parser("delta", help="render relative dx,dy,pen triples")

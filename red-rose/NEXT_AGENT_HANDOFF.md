@@ -375,8 +375,49 @@ PR 98 regression failure reproduced: R6 scanned a temporary file path as a media
 ### 2026-11-30 — workforce 3D preview / PR #100
 Nadesiko PR #99 merged into main at 842da29. Tonyu original probe passed Windows/Linux CI on d81de83; expanded PR #100 remains draft pending new exact-head full regression and review. New workforce_director.py validates actual Ruby and Node radial data, Nadesiko spiral and Tonyu gait, feeds original workers/dragon_blender.py scene and optionally repaints using existing Magic Ink VideoPainter. Native output at b28d027: Blender 5.2.3 LTS, 60 frames, 12 fps, 360x202, exactly 5 seconds, 932629 marks, full independent FFmpeg decode and contact sheet reviewed. Stylized block-like characters, approximate gait and sword contacts; not Disney quality. Video and receipt: https://github.com/kosif199022-jpg/red-rose-outputs/releases/tag/living-pen-workforce-preview-b28d027 (private outputs repo). No raw media committed to source. At 6c046ed, 18 targeted Windows tests passed, catalogue has 168 mixed candidates, 5 bounded native adapters, Blender experimental bridge. setup_workforce_cloud.sh provisions pinned Node profiles on approved request; actual Claude Cloud not tested. No capability registry promotion or exhaustive worldwide research claim. Next: qualify Go/C++/Rust and shaders against real scene IR, improve rig contacts/materials and lighting, full 24fps render, isolated packaging test, current CI and release gate review. Reproduce: python -m unittest -v test_pen_workforce_director test_pen_tonyu_probe test_pen_language_workers test_pen_nadesiko_worker; python rose.py pen workforce-dragon --nadesiko-dir TRUSTED_PROFILE --tonyu-dir TRUSTED_COMPILER --out NEW.mp4 --preview --paint --approve-write.
 
+### 2026-11-30 — Living Pen book school and student journal
+The owner uploaded seven drawing books, which were reassembled from chunks and sha256-verified. They were read privately; the five scanned ones went through Tesseract OCR.
+- Added `living_pen/book_school.py` (63 lessons across 10 tracks, with page refs into each PDF).
+- Added `living_pen/book_exercises.py` (15 native measured exercises, plus `twins_check` and `silhouette_check`).
+- Added `living_pen/continuous_learning.py` (the private Leitner journal; mistakes become rules).
+- Added `living_pen/student_commands.py` (the `pen school` and `pen learn` CLI), registered in `living_pen/cli.py`.
+- Added `living_pen/STUDENT_SCHOOL.md`, plus the student constitution in `living_pen/AGENTS.md` and `CLAUDE.md`.
+- Tests: `test_pen_book_school.py` and `test_pen_continuous_learning.py`, 21 passed. The existing pen suite also passed: 155 passed, 3 skipped.
+- Books and journal are not in Git.
+- Next: wire the brief into the workforce director and academy coordinator, so they request it automatically before a job.
+- **Second batch (same day).** The owner uploaded 13 animation/reel skill kits, a Figma file and the earlier V75/V76 pen upgrade zips.
+  - Techniques were folded in natively: 88 lessons in total, plus a `style` track.
+  - Lessons cite their sources as `kit:<name>` (registered in `book_school.KITS`).
+  - Added 26 native exercises, plus `pen school analyze value-map|palette` and `pen learn record --scores`.
+  - The critic scorecard gives pass only when every score is at least 8.
+  - The uploaded scripts and V76 modules were read, not executed or copied.
+- **Third batch.** The V77 package was read, not executed. Its ideas were rebuilt in `living_pen/book_algorithms.py`, which adds:
+  - 4 more exercises.
+  - VAL-10 and CMP-04 (90 lessons in total).
+  - `pen school analyze hatching|balance`.
+- **Fourth pass: deep read of all seven books, chapter by chapter.** Every uncovered chapter was read from the private OCR, and each page ref was re-checked.
+  - 46 new lessons, 136 in total, plus two new tracks: `nature` (animals, trees, fruit, markings) and `story` (agenda, reading order, rhythm, pantomime, angle thumbnails, scenes that only explain).
+  - Highlights: mouth without outline, ear placement, eyes in pairs, clothing folds, knee and foot, hand segments, age proportions, running, muscle forms, chibi, Disney dialogue sync, stagger, contact shadow, pose test, the seven steps, Hart comedy staging and cutting.
+  - STO-02 adapts Hart's left-to-right reading rule to Arabic (right to left).
+  - Added `living_pen/book_deep.py`, with 5 measured exercises: `lip-sync`, `stagger-vibration`, `age-growth`, `contact-shadow` and `eye-pair-tilt`.
+  - Tests: `DeepReadTests`. A test caught vibration frames that nearly overlapped, and that was fixed.
+- **V78 package (read, not executed).** Its ideas were rebuilt in `living_pen/book_media.py`:
+  - Kubelka-Munk pigment mixing, a bristle dry brush, a Verlet hair chain and an SDF five-value mannequin.
+  - 139 lessons in total, plus 3 exercises (`km-darks`, `verlet-hair`, `sdf-five-values`).
+  - Tests: `MediaV78Tests`.
+- **Form painter (lake-girl workshop).** `living_pen/form_painter.py` holds the method behind the Disney-style lake-girl video:
+  - Volumetric shading instead of black outlines, the Disney eye, a labelled reference grid with a silhouette overlay, and the `METHOD` steps.
+  - 146 lessons in total (VAL-16, CAR-10, CAR-11, ANI-19, OBS-09, CMP-09, FRM-14), plus 2 exercises (`form-sphere`, `disney-eye`). `pen school draw` accepts raster exercises.
+  - Tests: `FormPainterTests`. The full scene script stays in the session scratchpad, not in Git.
+- **First full showcase.** A 5-second girl-fishing video (1080x1920, 24 fps), drawn entirely with the pen:
+  - The background was painted with the story_painter brush; the girl and fish were drawn with Stroke and Qalam ink.
+  - Uses IK, springs, stagger, contact shadows and complementary darks.
+  - The scene script lives in the session scratchpad, not in Git. The video was delivered to the owner.
 
 ### V76 deep fusion candidate
 Portable baseline d803895: 52 local tests passed; actual 5s, 120-frame arm-abduction study and five-stage head progression produced. This installer has not been tested on current main. Run catalog-build, targeted registry tests and full regression on isolated feature branch. Do not merge until exact-head CI succeeds.
 
 Windows integration against main cfe0d1a: exact transferred patch SHA-256 77bf17087c9758f5416c68ff3780a9b94e882db3193101079bd81c2fcb8df92e; 91 targeted tests passed with actual Ruby, Node, Nadesiko and Tonyu. Generated catalogue reports 78 adapters and 396 entries. Full exact-head regression remains a merge gate. Go PR #102 is separate.
+
+## 2026-12-01 integration checkpoint
+Candidate based on 6ccee367: merged TOON/book school, V77 science library, science exercises, native Go physics, Magic Pen workflow and equivalent couple-motion ancestry. TOON chroma edge replication and input validation: 8 focused tests passed on the combined worktree. Other tests and CI not yet certified; do not promote on failure. Historical divergent branches and portable workflow remain for review. No private media or PDF included.

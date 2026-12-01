@@ -53,6 +53,21 @@ fire=mat("flame orange",(1,.13,.006),0,.4,5)
 core=mat("flame heart",(1,.65,.08),0,.3,8)
 mist=mat("background mountains",(.035,.06,.11))
 rng=random.Random(17)
+physics=data.get("physics")
+if physics:
+    # Procedural micro-surface detail, no textures downloaded.
+    for material,scale,strength,distance in [(jade,34,.27,.035),(rock,12,.38,.10),(ground,20,.34,.06),(iron,65,.12,.012),(cloth,45,.20,.018)]:
+        nodes=material.node_tree.nodes
+        links=material.node_tree.links
+        texture=nodes.new("ShaderNodeTexNoise")
+        texture.inputs["Scale"].default_value=scale
+        texture.inputs["Detail"].default_value=3
+        bump=nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value=strength
+        bump.inputs["Distance"].default_value=distance
+        links.new(texture.outputs["Fac"],bump.inputs["Height"])
+        links.new(bump.outputs["Normal"],nodes.get("Principled BSDF").inputs["Normal"])
+
 
 def apply(obj,m,parent=None):
     obj.data.materials.append(m)
@@ -190,6 +205,7 @@ fo=bpy.data.objects.new("fire bounce",fl);scene.collection.objects.link(fo);fo.l
 cam=bpy.data.cameras.new("camera");co=bpy.data.objects.new("camera",cam);scene.collection.objects.link(co);scene.camera=co;cam.lens=41
 for f in range(1,scene.frame_end+1):
     t=(f-1)/fps
+    dynamics=physics["frames"][(f-1)*24//fps] if physics else None
     attack=smooth((t-1.4)/1.15);strike=smooth((t-2.65)/.32);recover=smooth((t-3.2)/1.1)
     breath=smooth((t-.35)/.28)*(1-smooth((t-1.65)/.45))
     man.location=(-3+1.85*attack-.25*recover,0,0)
@@ -209,7 +225,7 @@ for f in range(1,scene.frame_end+1):
     pose_limb(arms[2],(0,.21,1.55),e2,.095);pose_limb(arms[3],e2,w2,.085)
     sword.location=wrist;sword.rotation_euler=(0,angle,0)
     shield.location=w2
-    cloak.rotation_euler=(0,-.13*math.sin(t*7)*walk,0)
+    cloak.rotation_euler=(0,dynamics["cape"] if dynamics else -.13*math.sin(t*7)*walk,0)
     dragon.location=(1.55+.45*strike-.28*recover,0,0)
     neck.rotation_euler=(0,.15*breath-.48*strike+.30*recover,0)
     jaw.rotation_euler=(0,-.55*breath,0)
@@ -220,12 +236,17 @@ for f in range(1,scene.frame_end+1):
         phase=(t*1.7+i/48)%1;p=data["nadesiko"][i%32]
         strength=breath if i<36 else strike*(1-recover)
         o.location=(-.1-phase*2.6,(p[0]-.5)*.9*phase,2.4+(p[1]-.5)*1.4*phase-.55*phase)
-        r=max(.0001,strength*(.035+.06*(1-phase)));o.scale=(r,r,r);key(o,f)
+        r=max(.0001,strength*(.035+.06*(1-phase)))
+        if dynamics:
+            sample=dynamics["particles"][i]
+            o.location=(sample["x"],sample["y"]+(p[0]-.5)*.18,sample["z"]+(p[1]-.5)*.18)
+            r=max(.0001,sample["radius"])
+        o.scale=(r,r,r);key(o,f)
     for i,o in enumerate(flames):
         q=(i+1)/10
         o.location=(-.35-q*2.3,0,2.3-.48*q+.09*math.sin(t*14+i))
         r=max(.0001,breath*(.16+.18*math.sin(math.pi*q)));o.scale=(r*2.3,r,r);key(o,f)
-    fl.energy=1600*breath+500*strike*(1-recover);fl.keyframe_insert(data_path="energy",frame=f)
+    fl.energy=dynamics["light"] if dynamics else 1600*breath+500*strike*(1-recover);fl.keyframe_insert(data_path="energy",frame=f)
     for o in [man,dragon,neck,jaw,cloak,sword,shield,*arms,*legs,*boots]:key(o,f)
     co.location=(.25-.8*attack,-12.5+1.4*attack,4.5-.4*attack)
     co.rotation_euler=(Vector((.1,0,1.5))-co.location).to_track_quat("-Z","Y").to_euler();key(co,f)
