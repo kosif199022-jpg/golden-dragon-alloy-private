@@ -166,3 +166,5 @@ def register(sub):
     register_v2_extensions(actions)
     from .bootstrap import register as register_bootstrap
     register_bootstrap(p, actions)
+    from .device_preflight import register as register_device_preflight
+    register_device_preflight(actions)
