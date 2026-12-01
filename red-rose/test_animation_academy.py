@@ -27,3 +27,19 @@ class MotionSchoolTest(unittest.TestCase):
     def test_invalid(self):
         for f,args in [(squash,(0,)),(acting,(float('nan'),)),(tone,((0,0,0),(1,0,0))),(practice,(366,)),(support,([],[]))]:
             with self.assertRaises(ValueError):f(*args)
+
+    def test_teacher_frames(self):
+        from living_pen.description_plan import compile_plan
+        for i in range(72):
+            result=compile_plan(**study_plan(i))
+            self.assertTrue(result['strokes'])
+    def test_cli(self):
+        import argparse,tempfile
+        from pathlib import Path
+        p=argparse.ArgumentParser();register(p.add_subparsers(required=True))
+        with tempfile.TemporaryDirectory() as d:
+            f=Path(d)/'frame.json'
+            a=p.parse_args(['animation-study','--frame','35','--out',str(f),'--approve-write'])
+            self.assertEqual(a.ext_func(a),0)
+            self.assertTrue(f.exists())
+            self.assertEqual(a.ext_func(a),1)
