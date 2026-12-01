@@ -124,3 +124,7 @@ The first integrated 3D shot had analytic spark paths and a flat cape. Go is an 
 
 ## 2026-12-01 - TOON integration
 The supplied TOON guide pp. 3-5 motivates pressure ink, stable part seeds, layered staging and cel finish. Reuse native tools; preserve cinematic style as a separate option. Replace wrapping chroma shift with edge replication; reject nonfinite/out-of-range frames and bound image allocation. No raw guide or private media copied.
+
+
+## 2026-12-01 — Living Pen evidence library discovery
+PR #109 validates source cards but does not index persistent revisions. Add a native local content-addressed lesson library with explicit writes, deduplication, verified reads and candidate-only status. GitHub comparisons against main: academy figure/eye, global fusion, Japanese DSL, native language workers, Tonyu probe and Magic Ink V6 have zero ahead commits; this proves ancestry, not current functional coverage. Dragon memory v47 module has identical blob 54887f17d65998b1a30abc86ea22b49a9d15fa70 on main and legacy branch; other changes still require comparison. Portable export branch has one separate workflow change. No private source bodies or databases in Git. Test duplicate, revision, corruption, permission and model lookup before promotion.
