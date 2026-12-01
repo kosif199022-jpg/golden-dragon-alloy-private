@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-MODES=("reference-image","reference-video","stroke","media","japan-art","motion-plan","scene")
+MODES=("reference-image","reference-video","stroke","media","japan-art","motion-plan","scene","native-scene")
 FORMAT="living-pen/fusion-v1"
 
 def scene_spec(spec):
@@ -129,6 +129,9 @@ def run(mode,source,output,*,approved=False):
     src=Path(source);out=Path(output).absolute()
     if not src.is_file() or out.exists() or out.is_symlink() or not out.parent.is_dir():
         raise ValueError("local source and unused output required")
+    if mode=="native-scene":
+        from .unified_scene import load, export
+        return dict(export(load(src),out,approved=True),fusion_mode=mode)
     if mode=="reference-video":
         from .video_repaint import repaint
         return dict(repaint(src,out,approved=True),fusion_mode=mode)
