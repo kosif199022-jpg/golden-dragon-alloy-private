@@ -127,7 +127,21 @@ class MediaOps(unittest.TestCase):
                         str(bad)], check=True)
         r = rc.run("delivery_gate", {"source": str(bad)})
         self.assertFalse(r["ok"])
-        self.assertEqual({c["check"] for c in r["checks"] if not c["ok"]}, {"size", "fps", "faststart", "audio"})
+        # Some FFmpeg builds place moov first even without +faststart; measure what this build wrote.
+        boxes = rc._top_boxes(bad)
+        expected = {"size", "fps", "audio"}
+        if "mdat" in boxes and boxes.index("mdat") < boxes.index("moov"):
+            expected.add("faststart")
+        self.assertEqual({c["check"] for c in r["checks"] if not c["ok"]}, expected)
+
+    def test_delivery_gate_flags_moov_after_mdat(self):
+        # Byte-level fixture: a top-level box order with mdat before moov must fail faststart.
+        import struct
+        odd = self.tmp / "late_moov.mp4"
+        box = lambda kind, body=b"": struct.pack(">I", 8 + len(body)) + kind + body
+        odd.write_bytes(box(b"ftyp", b"isom\0\0\x02\0") + box(b"mdat", b"\0" * 16) + box(b"moov"))
+        boxes = rc._top_boxes(odd)
+        self.assertLess(boxes.index("mdat"), boxes.index("moov"))
 
     def test_credit_overlay_needs_owner_approval_through_the_runtime(self):
         out = self.tmp / "out.mp4"

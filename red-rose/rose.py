@@ -118,7 +118,8 @@ def main(argv=None):
     args=a.parse_args(argv)
     if hasattr(args,'ext_func'): raise SystemExit(args.ext_func(args))
     if args.command=='verify':
-        print(json.dumps(verify_video(args.video,expected_fps=args.fps,width=args.width,height=args.height),ensure_ascii=False)); return
+        try: print(json.dumps(verify_video(args.video,expected_fps=args.fps,width=args.width,height=args.height),ensure_ascii=False)); return
+        except FileNotFoundError as e: print(json.dumps({'passed':False,'error':'file not found','path':str(e)},ensure_ascii=False)); raise SystemExit(1)
     if args.command=='produce':
         result=render_project(args.storyboard_json,args.output,fps=args.fps,width=args.width,
                               height=args.height,audio=args.audio,srt=args.srt,

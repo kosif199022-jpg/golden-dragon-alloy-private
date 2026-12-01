@@ -107,7 +107,9 @@ def register(actions):
             result=curriculum() if args.lesson=="list" else run_lesson(args.lesson,args.frames)
             content=json.dumps(result,ensure_ascii=False,indent=2)
             if args.out:
-                with args.out.open("x",encoding="utf-8") as f:f.write(content)
+                from .receipts import write_json_receipt
+                write_json_receipt(args.out,result,"pen.language-lesson",indent=2,lesson=args.lesson,
+                                   language=result.get("language") if isinstance(result,dict) else None)
             else:print(content)
             return 0
         except (ValueError,OSError,RuntimeError,subprocess.SubprocessError) as exc:

@@ -103,14 +103,15 @@ def register(actions):
     p.add_argument('mode',choices=['report','ball']);p.add_argument('--frame',type=int,default=0)
     p.add_argument('--out',required=True,type=Path);p.add_argument('--approve-write',action='store_true')
     def handle(a):
-        if not a.approve_write:return 3
+        from .receipts import approval_needed,write_json_receipt
+        if not a.approve_write:return approval_needed(a.out,'pen.disney-study')
         try:
             if a.out.suffix.lower()!='.json' or a.out.exists():raise ValueError('new JSON required')
             if a.mode=='report':data=[study(l) for l in LESSONS]
             else:
                 from .description_plan import compile_plan
                 data=ball_plan(a.frame);compile_plan(**data)
-            with a.out.open('x',encoding='utf8') as f:json.dump(data,f,ensure_ascii=False,indent=2)
+            write_json_receipt(a.out,data,'pen.disney-study',indent=2,mode=a.mode)
             return 0
         except (ValueError,OSError,TypeError) as e:
             print(json.dumps({'ok':False,'error':str(e)}));return 1
