@@ -45,6 +45,8 @@ def inventory(nadesiko_dir=None,tonyu_dir=None):
             row=dict(name=name,proposed_job=job,requirements=requirements,executable=exe,present=present,status="research-only")
             if name in NATIVE:
                 row.update(status="bounded-native-adapter",implemented_job=NATIVE[name][0],upstream=NATIVE[name][1])
+            elif name in ("C","C++"):
+                row.update(status="bounded-compiled-geometry",implemented_job="fixed Bezier via Zig WASM and Node",present=bool(shutil.which("zig") and shutil.which("node")),executable="zig + node")
             elif name=="Blender":
                 row.update(status="experimental-scene-bridge",upstream="https://www.blender.org/")
             rows.append(row)
