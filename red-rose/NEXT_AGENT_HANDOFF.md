@@ -448,3 +448,6 @@ New `living_pen/cartoon_school.py`, `CARTOON_SCHOOL_FOUR_REFERENCES.md`, `test_c
 
 ## 2026-12-01 — animation academy eight-reference update
 Additive `living_pen/animation_academy.py`, `test_animation_academy.py`, `ANIMATION_ACADEMY_EIGHT_REFERENCES.md`, CLI `pen animation-study`. Preserves existing turtle `motion_school.py`. Ten isolated numeric tests, 72 teacher-plan compiles and CLI guard verified locally. Owner Windows machine offline; full renderer, film integration, 107 fresh native runs and main promotion pending. Only selected reference pages studied; no copyrighted drawings or PDFs committed.
+
+## 2026-12-01 — Illusion of Life study
+`living_pen/disney_study.py`, `test_disney_study.py`, `DISNEY_STUDY_PROTOCOL.md`, `pen disney-study` added. Full 546-page text index only; selected chapter 3 lessons. Twelve calibrated numeric proxies, 72 teacher plans compiled, independent 3-second before/after ball study decoded. Remaining semantic reading, visual review, runtime integration and main promotion pending.
