@@ -138,12 +138,13 @@ def register(actions):
     p.add_argument('--frame',type=int,default=0);p.add_argument('--frames',type=int,default=72)
     p.add_argument('--out',required=True,type=Path);p.add_argument('--approve-write',action='store_true')
     def handle(a):
-        if not a.approve_write:return 3
+        from .receipts import approval_needed,write_json_receipt
+        if not a.approve_write:return approval_needed(a.out,'pen.animation-study')
         try:
             if a.out.suffix.lower()!='.json' or a.out.exists():raise ValueError('new JSON required')
             from .description_plan import compile_plan
             data=study_plan(a.frame,a.frames);compile_plan(**data)
-            with a.out.open('x',encoding='utf8') as f:json.dump(data,f)
+            write_json_receipt(a.out,data,'pen.animation-study',frame=a.frame)
             return 0
         except (ValueError,OSError,TypeError) as exc:
             print(json.dumps({'ok':False,'error':str(exc)}));return 1

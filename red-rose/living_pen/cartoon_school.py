@@ -47,15 +47,29 @@ def grip(t):
 
 EXP={'neutral':(.035,.012,.016),'joy':(.025,.025,.028),'fear':(.053,.042,.045),'surprise':(.061,.065,.025)}
 
+# Shape cues that carry the emotion beyond size (Bishop: brows and mouth corners read first).
+# brow_tilt > 0 lifts the inner ends (worry/fear); mouth_curve > 0 lifts the corners (smile);
+# open_mouth selects an open oval instead of a line.
+SHAPE={'neutral':(0.,0.,False),'joy':(-.004,.05,False),'fear':(.03,-.035,True),'surprise':(.012,0.,True)}
+
 def expression(t,emotion='surprise'):
     t=number(t)
     if emotion not in EXP:raise ValueError('unknown expression')
     eye,brow,mouth=[lerp(a,b,t) for a,b in zip(EXP['neutral'],EXP[emotion])]
+    tilt,curve=[lerp(a,b,t) for a,b in zip(SHAPE['neutral'][:2],SHAPE[emotion][:2])]
+    opened=SHAPE[emotion][2] and t>0
     r=[stroke(ellipse(.5,.49,.27,.33),3)]
     for x in (.40,.60):
+        inner=1 if x<.5 else -1   # +1: the inner end lies to the right of this brow
+        lift=lambda end:tilt if end==inner else -tilt*.4
         r.extend([stroke(ellipse(x,.43,.065,eye)),stroke(ellipse(x,.435,.013,.015)),
-                  stroke([(x-.058,.43-eye-brow),(x,.421-eye-brow),(x+.058,.43-eye-brow)])])
-    r.extend([stroke([(.5,.46),(.475,.55),(.52,.56)]),stroke(ellipse(.5,.64,.055,mouth))])
+                  stroke([(x-.058,.43-eye-brow-lift(-1)),(x,.421-eye-brow),(x+.058,.43-eye-brow-lift(1))])])
+    r.append(stroke([(.5,.46),(.475,.55),(.52,.56)]))
+    if opened:
+        r.append(stroke(ellipse(.5,.64+curve*-.3,.055-abs(curve)*.3,mouth)))
+    else:
+        w=.07+max(0,curve)*.4
+        r.append(stroke([(.5-w,.64-curve),(.5-w*.5,.64+curve*.35),(.5,.64+curve*.5),(.5+w*.5,.64+curve*.35),(.5+w,.64-curve)],2.6))
     return plan(r)
 
 def animal(t):
@@ -103,13 +117,14 @@ def register(actions):
     p.add_argument('--emotion',choices=list(EXP),default='surprise')
     p.add_argument('--out',required=True,type=Path);p.add_argument('--approve-write',action='store_true')
     def handle(a):
-        if not a.approve_write:return 3
+        from .receipts import approval_needed,write_json_receipt
+        if not a.approve_write:return approval_needed(a.out,'pen.cartoon-lesson')
         try:
             if a.out.suffix.lower()!='.json' or a.out.exists():raise ValueError('new JSON required')
             data=lesson(a.lesson,a.amount,a.emotion)
             from .description_plan import compile_plan
             compile_plan(**data)
-            with a.out.open('x',encoding='utf8') as f:json.dump(data,f)
+            write_json_receipt(a.out,data,'pen.cartoon-lesson',lesson=a.lesson,source=SOURCES[a.lesson])
             return 0
         except (ValueError,OSError,TypeError) as e:
             print(json.dumps({'ok':False,'error':str(e)}));return 1
