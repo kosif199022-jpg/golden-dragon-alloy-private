@@ -20,6 +20,22 @@ def existing_environments(home=None):
             for p in paths if p.is_file() and (root / "pyvenv.cfg").is_file()]
 
 
+def existing_native_profiles(home=None):
+    """Known isolated locations only; presence is not runtime qualification."""
+    home = Path.home() if home is None else Path(home)
+    root = home / "dragon-tools" / "living-pen-lab" / "runtime-profiles"
+    specs = {
+        "nadesiko": ("nadesiko-3.8.12", ("node_modules/nadesiko3/src/cnako3.mjs", "package-lock.json")),
+        "tonyu": ("tonyu2-37555ff", ("index.js", "package-lock.json", "node_modules")),
+    }
+    result = {}
+    for name, (folder, entries) in specs.items():
+        directory = root / folder
+        if all((directory / entry).exists() for entry in entries):
+            result[name] = {"directory": str(directory), "status": "candidate_not_tested"}
+    return result
+
+
 def plan(task, connection="unknown", host_verified=False,
          nadesiko_dir=None, tonyu_dir=None):
     if task not in PROFILES or connection not in ("unknown", "yes", "no"):
@@ -35,6 +51,9 @@ def plan(task, connection="unknown", host_verified=False,
         return dict(base, status="fallback", host="not_owner_pc",
                     profiles=["core"], next_step="Use available local/sandbox native paths; report limitations. Do not access owner PC.")
     profiles = {p: bootstrap.report(p) for p in PROFILES[task]}
+    installed = existing_native_profiles()
+    nadesiko_dir = nadesiko_dir or installed.get('nadesiko', {}).get('directory')
+    tonyu_dir = tonyu_dir or installed.get('tonyu', {}).get('directory')
     workers = workforce_catalog.inventory(nadesiko_dir, tonyu_dir)
     candidates = [r for r in workers["entries"] if r["status"] != "research-only"]
     missing = sorted({bootstrap.PACKAGES[n] for p in profiles.values()
@@ -45,6 +64,8 @@ def plan(task, connection="unknown", host_verified=False,
                 missing_wheel_candidates=missing,
                 current_isolated=sys.prefix != sys.base_prefix,
                 existing_environment_candidates=existing_environments(),
+                existing_native_profile_candidates=installed,
+                effective_native_profiles={"nadesiko": nadesiko_dir, "tonyu": tonyu_dir},
                 next_step="Before installing, review any existing_environment_candidates, verify the intended interpreter and repeat the preflight using it. Select only task-relevant profiles and adapters; obtain required install approval; run bootstrap in an isolated environment and re-probe; smoke-test selected native workers before rendering.",
                 warning="Host verification flag is an attestation; PATH presence is not successful execution. No install, network connection or rendering performed.")
 

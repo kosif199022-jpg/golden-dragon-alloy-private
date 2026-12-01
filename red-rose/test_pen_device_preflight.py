@@ -48,3 +48,31 @@ class DevicePreflightTest(unittest.TestCase):
             self.assertEqual(d.existing_environments(tmp), [])
             (root / "pyvenv.cfg").touch()
             self.assertEqual(d.existing_environments(tmp), [{"interpreter":str(exe), "status":"candidate_not_tested"}])
+
+    def test_japanese_profile_candidates_require_files(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "dragon-tools" / "living-pen-lab" / "runtime-profiles"
+            n = root / "nadesiko-3.8.12"
+            e = n / "node_modules/nadesiko3/src/cnako3.mjs"
+            e.parent.mkdir(parents=True)
+            e.touch()
+            self.assertEqual(d.existing_native_profiles(tmp), {})
+            (n / "package-lock.json").touch()
+            self.assertEqual(d.existing_native_profiles(tmp)["nadesiko"]["status"], "candidate_not_tested")
+            self.assertNotIn("tonyu", d.existing_native_profiles(tmp))
+
+    @patch("living_pen.device_preflight.existing_native_profiles")
+    @patch("living_pen.device_preflight.workforce_catalog.inventory")
+    @patch("living_pen.device_preflight.bootstrap.report")
+    def test_discovery_uses_explicit_override(self, report, inventory, discover):
+        report.return_value = {"modules": {}}
+        inventory.return_value = {"entries": []}
+        discover.return_value = {"nadesiko": {"directory": "candidate"}, "tonyu": {"directory": "other"}}
+        r = d.plan("video", "yes", True, nadesiko_dir="explicit")
+        inventory.assert_called_once_with("explicit", "other")
+        self.assertEqual(r["effective_native_profiles"]["nadesiko"], "explicit")
+        discover.reset_mock()
+        d.plan("video", "no")
+        discover.assert_not_called()
