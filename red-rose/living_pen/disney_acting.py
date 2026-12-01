@@ -111,7 +111,13 @@ def portrait_plan(frame, frames=96, corrected=True):
     stroke([(.456,.544+dy),(.5,.531+dy),(.544,.544+dy)],2.6)
     # Neckline and hair contours keep their identity through the motion.
     stroke([(.40,.71),(.50,.76+a['breath']),(.60,.71)],3)
-    stroke([(.32,.41+dy),(.30,.28+dy),(.39,.18+dy),(.52,.16+dy),(.67,.23+dy),(.70,.39+dy)],4)
+    # Hair is a cap offset outside the skull ellipse (scale 1.07, slight crown volume), so it frames
+    # the head instead of crossing it; same identity in every frame.
+    cap=[]
+    for k in range(13):
+        th=math.radians(172+196*k/12);v=1.07+.03*math.sin(math.pi*k/12)
+        cap.append((.5+.19*v*math.cos(th),.40+dy+.24*v*math.sin(th)))
+    stroke(cap,4)
     return {'width':480,'height':480,'anchors':{},'strokes':rows}
 
 

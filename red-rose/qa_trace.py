@@ -47,6 +47,9 @@ def load_trace(*, directory=ROOT, registry):
     if not isinstance(registry, dict) or not registry:
         raise ValueError("Current native registry required")
     base = Path(directory)
+    if not (base / 'QUESTIONS_AND_ANSWERS.md').is_file():
+        # QUESTIONS_* is private owner material and is excluded from packed/installed copies.
+        raise ValueError('pc_only: QUESTIONS_AND_ANSWERS.md is not in this copy (private, never packed)')
     data = json.loads((base / 'QA_TRACEABILITY.json').read_text(encoding='utf-8'))
     coverage = json.loads((base / 'QUESTION_COVERAGE.json').read_text(encoding='utf-8'))
     decisions = _parse_decisions((base / 'QUESTIONS_AND_ANSWERS.md').read_text(encoding='utf-8'))

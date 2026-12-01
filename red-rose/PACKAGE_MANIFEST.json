@@ -22,12 +22,21 @@
     "profiles_v13.json",
     "words_v14_example.json"
   ],
+  "root_docs": {
+    "_note": "Root guides, ledgers and receipts SKILL.md and AGENT_NOTES.md tell agents to read (V29+). Added 2026-12-01 after install-skill dropped them.",
+    "include_suffixes": [".md", ".json", ".html", ".txt"],
+    "exclude_names": ["QUESTIONS_*", "INSTALL.txt", "MANIFEST.json"]
+  },
   "dirs": [
     "agent",
     "catalog",
+    "characters",
     "examples",
+    "living_pen",
+    "magic_pen",
     "recipes",
-    "references"
+    "references",
+    "scripts"
   ],
   "exclude_dir_names": [
     "__pycache__",

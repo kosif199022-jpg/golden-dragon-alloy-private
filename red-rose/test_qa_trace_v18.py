@@ -56,6 +56,19 @@ class QATraceTests(unittest.TestCase):
             with self.subTest(q=q), self.assertRaises(ValueError):
                 trace(q,registry=REGISTRY)
 
+    def test_missing_private_source_is_pc_only(self):
+        # Regression 2026-12-01: in a packed copy QUESTIONS_* is excluded; the op crashed with
+        # FileNotFoundError instead of reporting unavailable_here.
+        import roadmap_1400
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            for name in ('QA_TRACEABILITY.json','QUESTION_COVERAGE.json'):
+                shutil.copy2(ROOT/name,p/name)
+            with self.assertRaisesRegex(ValueError,'^pc_only:'):
+                load_trace(directory=p,registry=REGISTRY)
+            with self.assertRaisesRegex(ValueError,'^pc_only:'):
+                roadmap_1400.load_questions(p/'RED_ROSE_1400.json')
+
     def test_unknown_capability_id_rejected_in_index(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)

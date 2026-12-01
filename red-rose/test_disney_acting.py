@@ -30,6 +30,15 @@ class ActingTests(unittest.TestCase):
         from living_pen.description_plan import compile_plan
         for i in range(96):
             for corrected in (False,True):self.assertGreater(len(compile_plan(**portrait_plan(i,96,corrected))['strokes']),8)
+    def test_hair_stays_outside_skull(self):
+        # Regression 2026-12-01: the hair contour started inside the head ellipse and crossed the skull.
+        for i in range(0,96,5):
+            for corrected in (False,True):
+                p=portrait_plan(i,96,corrected);head=p['strokes'][0]['points'];hair=p['strokes'][-1]['points']
+                cx=sum(x for x,_ in head[:-1])/(len(head)-1);cy=sum(y for _,y in head[:-1])/(len(head)-1)
+                rx=max(abs(x-cx) for x,_ in head);ry=max(abs(y-cy) for _,y in head)
+                pts=hair+[((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(hair,hair[1:])]
+                for x,y in pts:self.assertGreaterEqual(((x-cx)/rx)**2+((y-cy)/ry)**2,1.02)
     def test_cli(self):
         import argparse,tempfile
         from pathlib import Path

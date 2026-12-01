@@ -140,6 +140,10 @@ def _run_job(job):
         if kind == 'gate':
             if outcome == 'approval_required' and ch['code'] == rio.EXIT_APPROVAL:
                 return _row('not_run_needs_approval', seconds, outcome)
+            if outcome == 'ok' and doc.get('effect') == 'read' and ch['code'] == rio.EXIT_OK:
+                # A mixed op (e.g. pen.practice) whose default call is its read path: it said so in
+                # the envelope and the folder listing above proved nothing was written.
+                return _row('verified', seconds, outcome)
             if outcome == 'ok':
                 return _row('failed', seconds, outcome, 'write op returned ok without --approve-write')
             return _row('failed', seconds, outcome, error or 'write op did not answer approval_required')
