@@ -25,3 +25,22 @@ The handwritten sample is an illustrative six-stroke skeleton of the Arabic word
 
 ## Primary reference illustration workflow (development candidate)
 Read [PRIMARY_DRAWING_METHOD.md](PRIMARY_DRAWING_METHOD.md). `pen draw`, `pen story-plan`, `pen story-replay` are the preferred reference painting path; original qalam and academy routes remain available. See the guide for exact evidence and limits.
+
+
+## Living Pen as the unified learning skill (owner direction, 2026-12-01)
+
+The intended final public identity is **Living Pen / القلم الحي**. Red Rose, Black Dragon, Golden Dragon, Magic Ink and other repository sources are inputs for distillation, not independent required skills. Preserve the stable compatibility entrypoint, existing non-media functionality and all permission/dua/privacy gates. Do not delete historical branches or claim complete fusion until source-to-native coverage is checked.
+
+For every source (book, guide, code, image, video, or legacy skill), inspect its actual content and rights; extract original reusable principles; record a unit with a source locator, objective, lesson, directions, exercise, ink, animation, model, acceptance tests and possible innovations. Distinguish reference-only, candidate, implemented, tested, and visually verified. Compare existing units before adopting new ones. Produce an original model and variants; use the same native renderer for samples and real projects. Record observed results and weaknesses through the existing student journal; no unsupervised code changes, automatic model training, or automatic certification.
+
+First implementation in `learning_units.py`, accessible through the existing `pen learn` namespace:
+
+```bash
+python rose.py pen learn study
+python rose.py pen learn model --variant 0 --out lesson.json --approve-write
+python rose.py pen fusion native-scene lesson.json --out lesson.mp4 --approve-write
+python rose.py pen learn study --card reviewed-unit.json
+python -m unittest -v test_pen_learning_units test_unified_scene
+```
+
+Variants 0–2 are original small animated ink studies, not completed character or cinematic styles. New reviewed JSON cards can be validated but need an implemented model before rendering. The new `toon` stroke medium is integrated into persistent native scene strokes, including rig-attached strokes, and optional `toon_finish` (0–1) preserves default rendering when absent. Legacy modes remain for compatibility. Raw source content and private assets stay local. No complete corpus migration or independent visual certification yet.
