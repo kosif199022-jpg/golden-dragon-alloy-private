@@ -38,6 +38,17 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
 - 1080x1920 at the source fps; clips scaled with Lanczos from their native size; x264 CRF 16 or better, `-preset slow`,
   `yuv420p`; audio AAC stream-copied from the source (MD5 identical).
 
+### 0.6 "Follow me on TikTok" outro (2026-12-01)
+- Every dua reel ends with a ~3 s professional motion-graphics outro: the owner's avatar in a rotating TikTok
+  cyan/pink ring, "Mahmoud Elkosif", `@elkosif`, a code-drawn TikTok note, the CTA «تابعني على تيك توك», and a
+  «متابعة» button that gets tapped and turns into «تمت المتابعة». Calm and premium, background = the reel's last
+  frame blurred, hold ≥0.8 s, inside TikTok's safe area. Automatic, never ask.
+- Tool: `python3 red-rose/scripts/dua_outro.py append --video <reel.mp4> --out <reel_outro.mp4>`, then
+  `dua_outro.py verify`. It joins with concat copy, so the reel's video and audio packets stay byte-identical.
+  Usage: `red-rose/scripts/dua_outro.md`.
+- The avatar (`elkosif_avatar.png`, rr-lib/brand) is the owner's private photo: keep it local or in private repos only.
+- Update the follower count (`COUNTER` in the script) when it changes.
+
 ### 0.5 Still binding (2026-11-27)
 - Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are reported, not silently changed.
 - No black first frame; no filter over footage unless the source has it.
