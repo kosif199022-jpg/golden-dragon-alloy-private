@@ -51,8 +51,11 @@ def _fibre(h, w, seed):
 class InkScene:
     """Precomputed layers of one reference, at output resolution."""
 
-    def __init__(self, rgb, width=1080, height=1920, seed=7, max_strokes=900, detail=1.0):
+    def __init__(self, rgb, width=1080, height=1920, seed=7, max_strokes=900, detail=1.0, style="mono"):
         cv2 = _cv2()
+        if style not in ("mono", "color"):
+            raise ValueError("style must be mono or color")
+        self.style = style
         if rgb.ndim != 3 or rgb.shape[2] != 3:
             raise ValueError("RGB image required")
         if not (64 <= width <= 2160 and 64 <= height <= 3840):
@@ -94,13 +97,15 @@ class InkScene:
         self.accent = np.clip(acc * 1.25, 0, 1) * (.55 + .45 * self.fibre)
         # --- lines: contours -> tapered brush strokes ------------------------
         g8 = cv2.GaussianBlur((smooth * 255).astype(np.uint8), (0, 0), 1.6 / detail)
-        edges = cv2.Canny(g8, 38, 96)
-        edges = cv2.dilate(edges, np.ones((2, 2), np.uint8))
+        lo, hi = (38, 96) if style == "mono" else (60, 140)     # colour: only confident contours
+        edges = cv2.Canny(g8, lo, hi)
+        if style == "mono":
+            edges = cv2.dilate(edges, np.ones((2, 2), np.uint8))   # colour mode: single clean contour, no doubles
         contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
         strokes = []
         for c in contours:
             length = cv2.arcLength(c, False)
-            if length < 40 * detail:
+            if length < (40 if style == "mono" else 70) * detail:
                 continue
             pts = cv2.approxPolyDP(c, 1.6, False)[:, 0, :].astype(np.float32)
             if len(pts) < 3:
@@ -111,6 +116,19 @@ class InkScene:
         self.strokes = strokes[:max_strokes]
         # drawing order: big forms first, then top-to-bottom within detail
         self.strokes.sort(key=lambda s: (s[0] < 160, float(s[2][:, 1].mean()) * .002 - s[0] * 1e-4))
+        if style == "color":
+            # coloured ink: edge-preserving pigment layer that keeps the reference readable,
+            # pigment granulation from the paper fibres and darker wet edges of each wash
+            pig = cv2.bilateralFilter(big, 9, 28, 7)
+            pig = cv2.bilateralFilter(pig, 7, 20, 5).astype(np.float32)
+            soft = cv2.GaussianBlur(pig, (0, 0), 4)
+            wet_edge = np.clip(soft - pig, 0, 40) * .35                 # pigment pools at edges
+            gran = (self.fibre[..., None] - .5) * 10
+            hsv2 = cv2.cvtColor(np.clip(pig, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
+            hsv2[..., 1] = np.clip(hsv2[..., 1] * 1.08, 0, 255)          # ink pigments slightly richer
+            pig = cv2.cvtColor(hsv2.astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32)
+            self.pigment = np.clip(pig - wet_edge - gran, 0, 255)
+            self.color_order = np.clip(gray * .7 + (self.fibre - .5) * .3, 0, 1)  # darks first, lights last
         self.lines = np.zeros((self.H, self.W, 3), np.float32)   # accumulated ink alpha (channel 0 used)
         self._marks_done = []                                      # per stroke: marks drawn so far
         self._plan = [self._marks(i) for i in range(len(self.strokes))]
@@ -125,6 +143,8 @@ class InkScene:
         total = cum[-1]
         rng = np.random.default_rng(self.seed * 7919 + i)
         base = (1.3 + 2.6 * min(1, length / 700)) * (.75 + .5 * dark) * (self.W / 1200)
+        if self.style == "color":
+            base *= .36                       # fine pen line: colour carries the form, faces stay clean
         n = max(2, int(total / max(1.0, base * .55)))
         out = []
         for s in np.linspace(0, total, n):
@@ -135,13 +155,16 @@ class InkScene:
             press = math.sin(math.pi * min(1, max(0, u))) ** .55          # brush lands and lifts
             r = max(.6, base * (.35 + .75 * press) * (1 + .12 * rng.standard_normal()))
             d = seg[j] / max(seglen[j], 1e-6) * r * .6
-            op = min(1, .55 + .4 * dark) * (.75 + .25 * press)
+            op = min(1, .55 + .4 * dark) * (.75 + .25 * press) * (1 if self.style == "mono" else .62)
             if 0 <= x < self.W and 0 <= y < self.H:
                 out.append((float(x), float(y), float(d[0]), float(d[1]), float(min(16, r)), float(op), 255., 255., 255.))
         return out
 
     def coverage(self, img=None):
         """Measured share of paper / ink / accent in the finished painting."""
+        if self.style == "color":
+            lines = np.clip(self.lines[..., 0] / 255, 0, 1)
+            return dict(line_ink=round(float(np.mean(lines > .25)), 3), colour=round(1 - float(np.mean(lines > .25)), 3))
         lines = np.clip(self.lines[..., 0] / 255, 0, 1)
         ink = np.maximum(self.wash, lines)
         acc = self.accent * .82
@@ -174,6 +197,16 @@ class InkScene:
 
     def compose(self, wash_t, accent_t, line_scale=1.0):
         """Full-resolution painting (H, W, 3 float) at wash/accent progress 0..1."""
+        if self.style == "color":
+            lines = np.clip(self.lines[..., 0] / 255 * line_scale, 0, 1)[..., None]
+            spread = np.clip((wash_t * 1.3 - self.color_order) / .18, 0, 1) if wash_t < 1 else 1.0
+            sat = .55 + .45 * accent_t                                   # colour deepens as it dries
+            paper = PAPER * (.97 + .045 * self.fibre[..., None])
+            grey = self.pigment.mean(axis=2, keepdims=True)
+            pig = grey + (self.pigment - grey) * sat
+            a = (np.asarray(spread)[..., None] if np.ndim(spread) else spread) * .97
+            img = paper * (1 - a) + pig * a
+            return img * (1 - lines) + INK * lines
         lines = np.clip(self.lines[..., 0] / 255 * line_scale, 0, 1)
         spread = np.clip((wash_t * 1.25 - self.wash_order) / .12, 0, 1) if wash_t < 1 else 1.0
         wash = self.wash * spread

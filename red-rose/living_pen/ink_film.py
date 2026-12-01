@@ -104,7 +104,7 @@ def render(plan, output, approved=False):
             for k, (img_path, n) in enumerate(zip(images, lengths)):
                 with Image.open(img_path) as im:
                     rgb = np.asarray(im.convert("RGB"))
-                scene = InkScene(rgb, w, h, seed=7 + k)
+                scene = InkScene(rgb, w, h, seed=7 + k, style=plan.get("style", "mono"))
                 for frame in render_scene_frames(scene, n, fps, seed=k, first=k > 0, last=k < len(images) - 1):
                     proc.stdin.write(frame.tobytes())
                 coverage.append(dict(scene=img_path.name, frames=n, marks=scene.total_marks, **scene.coverage()))
