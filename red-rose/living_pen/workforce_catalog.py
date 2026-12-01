@@ -17,7 +17,7 @@ GROUPS=(
  ("shader and materials","compatible shader compiler and rendering backend; GPU optional only after proof",
   "GLSL,HLSL,WGSL,Slang,OSL,UUSL,Metal,LuisaCompute DSL"),
  ("2D drawing and animation frameworks","library, display/export backend and language dependencies",
-  "Siv3D,DXRuby,DXOpal,Ruby2D,Pyxel,Skia,Processing,p5.js,OPENRNDR,Paper.js,Rough.js,Perfect Freehand,Atrament,DiffVG,libmypaint,OpenToonz,OpenFrameworks,Cinder,Anti-Grain Geometry,NodeBox,Pencil Code,Vuo,Cables,Tooll3,Fugu,Fresco,Sketching,ExtOpenSCAD,GroIMP,AnimCJK,Shan Shui,Computer Grass,LineDraw,FishDraw,AR Language,BASIC-256,PICO-8,TIC-80,turtleSpaces,lambda-2D"),
+  "Siv3D,DXRuby,DXOpal,Ruby2D,AnimeEffects,Effekseer,Pyxel,Skia,Processing,LÖVE,resvg,FFmpeg,p5.js,OPENRNDR,Paper.js,Rough.js,Perfect Freehand,Atrament,DiffVG,libmypaint,OpenToonz,OpenFrameworks,Cinder,Anti-Grain Geometry,NodeBox,Pencil Code,Vuo,Cables,Tooll3,Fugu,Fresco,Sketching,ExtOpenSCAD,GroIMP,AnimCJK,Shan Shui,Computer Grass,LineDraw,FishDraw,AR Language,BASIC-256,PICO-8,TIC-80,turtleSpaces,lambda-2D"),
  ("3D and geometry engines","headless exporter, asset and license verification",
   "Blender,Grease Pencil,Godot,GDScript,Unity,Spine,Houdini,LuisaRender,Pymo,libfive,Spiro,Geogram,CGAL,Geometry Central,OpenCascade,Gaffer,Enoki,Dr.Jit,NVIDIA Warp,Genesis,PhysX,Bullet,Excalidraw,tldraw"),
  ("research methods","paper and implementation provenance; no runtime assumed",
@@ -47,6 +47,13 @@ def inventory(nadesiko_dir=None,tonyu_dir=None):
                 row.update(status="bounded-native-adapter",implemented_job=NATIVE[name][0],upstream=NATIVE[name][1])
             elif name in ("C","C++"):
                 row.update(status="bounded-compiled-geometry",implemented_job="fixed Bezier via Zig WASM and Node",present=bool(shutil.which("zig") and shutil.which("node")),executable="zig + node")
+            elif name in ("Wenyan","Lua","HSP","Paper.js"):
+                from .global_drawing import PROFILES, root_default
+                key={"Wenyan":"wenyan","Lua":"lua","HSP":"hsp","Paper.js":"paper"}[name]
+                profile,job=PROFILES[key]
+                row.update(status="bounded-global-geometry",implemented_job=job,
+                           profile=profile,profile_present=(root_default()/profile).is_dir(),
+                           command="global-draw --worker "+key)
             elif name=="Blender":
                 row.update(status="experimental-scene-bridge",upstream="https://www.blender.org/")
             rows.append(row)
