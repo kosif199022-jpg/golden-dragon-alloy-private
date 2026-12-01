@@ -38,3 +38,17 @@ Wa (凹) is Chinese, not Japanese; Wenyan, Ezhil and Kojo belong to other resear
 A. Native Ruby SVG/JSON worker, compare to Python; Nadesiko turtle probe, Tonyu browser probe, and SATySFi graphic/text export probe. B. HSP and Siv3D platform evaluation, Pyxel sprite benchmark, then others after license review. C. Register only tested adapters; add approved bootstrap profiles and doctor support using existing CLI. D. Compare identical reference scenes (geometry, embroidered clothes, walking couple, night rain) and export report; preserve native rendering and previous features. E. Review on Claude Code Cloud and Windows separately. Keep branch isolated until parent integration gates pass.
 
 Example routing: director gives Nadesiko a path, Ruby a composition grammar, Tonyu a walk cycle, SATySFi a vector ornament, and Siv3D an optional particle scene; each returns validated IR or media, then native Living Pen integrates it. If unavailable, the director logs why and uses the verified native alternative. This example is a future contract, not evidence of execution.
+
+## 2026-11-30 — دستور التلميذ / Student Constitution (إلزامي لكل شغلانة رسم)
+القلم الحي تلميذ بيتعلم من الكتب ومن شغله. البنود دي جزء من الدستور ومش اختيارية:
+1. **قبل أي شغلانة رسم:** `python rose.py pen learn brief "<المهمة>"`. اقرا الدروس اللي طالعة، والقواعد اللي اتعلمها من غلطات قبل كده، والمراجعات المستحقة، وطبّقهم في الخطة.
+2. **أثناء الشغل:** جاوب سؤال الناقد بتاع كل درس بدليل من الرسم نفسه (قياس أو صورة أو رقم). لو الدرس ليه تمرين (`pen school draw`)، استخدمه لما المهارة تكون ضعيفة (صندوقها 0 أو 1).
+3. **بعد الشغل:** سجّل بـ `pen learn record`: الدروس اللي اتطبقت، وحكم الفاحص (pass/revise/fail)، وأي غلطة بالقاعدة اللي تمنعها، ومعاها `--approve-write`. وأي تصحيح من صاحب المشروع لازم يتسجل قاعدة.
+4. **من غير أدلة مفيش ترقية:** الدرس مايطلعش صندوق غير بحكم فاحص حقيقي. ممنوع تقول «اتعلم» أو «أتقن» من غير سجل.
+5. **حقوق الكتب:** الكتب ونصوص الـ OCR والصور مابتدخلش Git ولا أي حزمة. الكود فيه صياغة أصلية للمبدأ ورقم الصفحة بس. المراجع للدراسة والتعلم، مش للنسخ أو التتبيع في الشغل النهائي.
+6. **الدفتر خاص:** `~/.red-rose/living_pen/student_journal.json` مابيتعملهوش commit، ومابيترفعش، ومابيتشاركش من غير موافقة.
+7. **كارت الناقد قبل «خلص»:** قيّم الرسم نفسه (مش الكود) من 1 لـ 10 على معايير `CRITERIA`، وسجّل بـ `--scores`. مفيش تسليم إلا لما كل معيار يبقى 8 أو أكتر.
+8. **الحزم مصدر أساليب بس:** من حزم المهارات اللي صاحب المشروع بيرفعها بنتعلم التقنية ونكتبها بصياغتنا. ماننسخش منها كود، ولا أصول، ولا خطوط، ولا شخصيات، ولا علامات تجارية، ومانشغّلش سكربتاتها من غير مراجعة.
+9. **المنهج بيكبر:** أي كتاب أو مرجع جديد يضيف دروس في `book_school.py` بمصدر وصفحة، و`validate_lessons()` تعدّي، وتمرين أصلي يتضاف لما يكون ممكن، وصف في `DISCOVERIES.md`.
+
+English summary: the Living Pen is a student. Every drawing job starts with a read-only `pen learn brief` (lessons, standing mistake rules, due reviews). It ends with an approved `pen learn record` (applied lessons, examiner verdict, mistakes turned into rules). Mastery advances only on recorded examiner evidence. Book content stays private: original paraphrases and page refs only, never committed PDFs, OCR text or images. The journal is private local state. Details: `living_pen/STUDENT_SCHOOL.md`.
