@@ -184,6 +184,59 @@ class ThirdBatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             cd.focus_score(img, (0, 0, 90, 120))
 
+
+class ToonGuideTests(unittest.TestCase):
+    def test_lessons(self):
+        self.assertTrue(bs.validate_lessons())
+        self.assertGreaterEqual(len(bs.LESSONS), 190)
+        self.assertIn("STY-22", [r["id"] for r in bs.lessons_for("تشطيب سل قديم و grain")])
+
+    def test_ink_polygon_swells_and_tapers(self):
+        import math
+        from living_pen import toon_ink as ti
+        pts = [(0, 0), (40, 10), (90, 0), (140, 20)]
+        poly = ti.ink_polygon(pts, 6, seed=3)
+        self.assertEqual(poly, ti.ink_polygon(pts, 6, seed=3))
+        self.assertNotEqual(poly, ti.ink_polygon(pts, 6, seed=4))
+        n = len(poly) // 2
+        widths = [math.dist(poly[i], poly[-1 - i]) for i in range(n)]
+        self.assertLess(widths[0], .5)                         # pointed ends
+        self.assertLess(widths[-1], .5)
+        mid = widths[n // 4: 3 * n // 4]
+        self.assertGreater(max(mid) / min(mid), 1.25)          # pressure swell, not an even line
+        self.assertLess(max(widths), 6 * 1.6)
+        with self.assertRaises(ValueError):
+            ti.ink_polygon([(0, 0), (0, 0)], 3)
+
+    def test_tick_rows_are_short(self):
+        import math
+        from living_pen import toon_ink as ti
+        ticks = ti.tick_row((0, 0), (100, 0), 6, 4, seed=1)
+        self.assertEqual(len(ticks), 17)
+        self.assertTrue(all(math.dist(a, b) <= 4 * 1.26 for a, b in ticks))
+
+    def test_finish(self):
+        import numpy as np
+        from living_pen import toon_ink as ti
+        img = np.zeros((96, 64, 3), np.float32)
+        img[:, 32:] = .8
+        img[40:56, 10:20] = [.85, .15, .15]
+        out = ti.old_cartoon_finish(img, frame=5)
+        self.assertTrue(np.array_equal(out, ti.old_cartoon_finish(img, frame=5)))
+        dark = out[48, 4]
+        self.assertGreater(dark.max(), .02)                   # blacks lifted
+        self.assertGreater(dark[0], dark[2])                  # toward brown, not navy
+        lum = out @ np.array([.299, .587, .114], np.float32)
+        self.assertGreater(lum[48, 34], lum[48, 50] + .005)   # pale rim beside the edge (unsharp)
+        g = out[60:90, 40:60]
+        self.assertLess(float(np.abs(g[..., 0] - g[..., 1] - (g[..., 0] - g[..., 1]).mean()).max()), .02)  # grain is luma only
+        with self.assertRaises(ValueError):
+            ti.old_cartoon_finish(img[..., 0])
+
+    def test_caption_alpha(self):
+        from living_pen import toon_ink as ti
+        self.assertEqual([ti.caption_alpha(f, 10, 20) for f in (9, 10, 12, 13, 19, 20)], [0, .45, .45, 1, 1, 0])
+
 if __name__ == "__main__":
     unittest.main()
 
