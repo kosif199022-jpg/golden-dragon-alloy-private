@@ -164,6 +164,8 @@ def register(sub):
     register_workforce_catalog(actions)
     from .five_books.upgrade_cli import register_v2_extensions
     register_v2_extensions(actions)
+    from .compiled_curve import register as register_compiled_curve
+    register_compiled_curve(actions)
     from .bootstrap import register as register_bootstrap
     register_bootstrap(p, actions)
     from .device_preflight import register as register_device_preflight
