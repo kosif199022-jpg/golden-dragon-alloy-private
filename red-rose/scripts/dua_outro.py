@@ -592,30 +592,45 @@ class Outro:
         return sp, (34 * s, 2 * s)
 
     # -- per-frame foreground --------------------------------------------------------------------
+    def _ring_geom(self, scale):
+        """Per-scale ring geometry (pixel grid, radius, angle, core and glow masks). After the avatar's spring
+        settles the scale repeats, so this is computed once instead of every frame (same numbers)."""
+        cache = self.__dict__.setdefault("_ring_cache", {})
+        g = cache.get(scale)
+        if g is None:
+            R = self.R
+            r_mid = (self.av_r + 16) * scale
+            width = 9.0 * scale
+            glow_s = 16.0 * scale
+            half = r_mid + width + 3 * glow_s
+            n = int(math.ceil(2 * half * R)) + 2
+            c = n / 2
+            yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+            dx, dy = (xx + 0.5 - c) / R, (yy + 0.5 - c) / R
+            d = np.hypot(dx, dy)
+            ang = np.arctan2(dy, dx)
+            core = np.clip((width / 2 - np.abs(d - r_mid)) * R + 0.5, 0, 1)
+            glow = np.exp(-((d - r_mid) / glow_s) ** 2) * 0.55
+            a0 = (ang + math.pi / 2) % (2 * math.pi)
+            g = (c, r_mid, ang, core, glow, a0, np.maximum(core, glow))
+            if len(cache) > 64:
+                cache.clear()
+            cache[scale] = g
+        return g
+
     def ring_layer(self, t, scale):
         R = self.R
-        r_mid = (self.av_r + 16) * scale
-        width = 9.0 * scale
-        glow_s = 16.0 * scale
-        half = r_mid + width + 3 * glow_s
-        n = int(math.ceil(2 * half * R)) + 2
-        c = n / 2
-        yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
-        dx, dy = (xx + 0.5 - c) / R, (yy + 0.5 - c) / R
-        d = np.hypot(dx, dy)
-        ang = np.arctan2(dy, dx)
+        c, r_mid, ang, core, glow, a0, cg = self._ring_geom(scale)
         rot = 2 * math.pi * 0.22 * t + 1.2 * ease_out_cubic(seg(t, 0.3, 1.2))
         mixc = 0.5 + 0.5 * np.cos(ang - rot)
         col = np.array(CYAN, np.float32) * mixc[..., None] + np.array(PINK, np.float32) * (1 - mixc[..., None])
-        core = np.clip((width / 2 - np.abs(d - r_mid)) * R + 0.5, 0, 1)
-        glow = np.exp(-((d - r_mid) / glow_s) ** 2) * 0.55
         # draw-on sweep, starting at the top, clockwise
         sweep = ease_in_out_cubic(seg(t, 0.32, 0.95)) * 2 * math.pi
-        a0 = (ang + math.pi / 2) % (2 * math.pi)
-        on = np.clip((sweep - a0) * r_mid * R / 3.0, 0, 1)
         if sweep >= 2 * math.pi - 1e-6:
-            on = 1.0
-        alpha = np.maximum(core, glow) * on
+            alpha = cg
+        else:
+            on = np.clip((sweep - a0) * r_mid * R / 3.0, 0, 1)
+            alpha = cg * on
         # brighten the core slightly toward white
         col = col * (1 - 0.18 * core[..., None]) + 255 * 0.18 * core[..., None]
         return np_rgba(col, alpha), c
@@ -902,10 +917,18 @@ class Outro:
     def render_rgb(self, t):
         bg = self.background(t)
         fg = self.frame(t)
-        fg = fg.convert("RGBa").reduce(SS) if SS > 1 else fg.convert("RGBa")
-        fa = np.asarray(fg).astype(np.float32)
-        a = fa[..., 3:4] / 255.0
-        out = bg * (1 - a) + fa[..., :3]
+        out = bg
+        bb = fg.getbbox()   # premultiply, downsample and blend only where the foreground has alpha (same pixels)
+        if bb:
+            x0, y0 = bb[0] // SS * SS, bb[1] // SS * SS
+            x1, y1 = -(-bb[2] // SS) * SS, -(-bb[3] // SS) * SS
+            fc = fg.crop((x0, y0, x1, y1))
+            fc = fc.convert("RGBa").reduce(SS) if SS > 1 else fc.convert("RGBa")
+            fa = np.asarray(fc).astype(np.float32)
+            a = fa[..., 3:4] / 255.0
+            X0, Y0 = x0 // SS, y0 // SS
+            reg = out[Y0:Y0 + fa.shape[0], X0:X0 + fa.shape[1]]
+            reg[...] = reg * (1 - a) + fa[..., :3]
         return np.clip(out + 0.5, 0, 255).astype(np.uint8)
 
 
@@ -1236,8 +1259,11 @@ def adts_set_rate(path, rate):
     return n
 
 
-def mux(video, audio, out, audio_bsf=None, timescale=None, audio_offset=0.0, movie_timescale=None):
-    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(video)]
+def mux(video, audio, out, audio_bsf=None, timescale=None, audio_offset=0.0, movie_timescale=None, video_offset=0.0):
+    cmd = ["ffmpeg", "-v", "error", "-y"]
+    if video_offset:
+        cmd += ["-itsoffset", f"{video_offset:.9f}"]
+    cmd += ["-i", str(video)]
     if audio:
         if audio_offset:
             cmd += ["-itsoffset", f"{audio_offset:.9f}"]
@@ -1312,6 +1338,7 @@ def cmd_append(a):
     outro = work / "outro.mp4"
     report = {"reel": str(reel), "frames": nframes, "v_end": v_end,
               "carried_motion": {k: (round(v_, 4) if isinstance(v_, float) else v_) for k, v_ in motion.items()}}
+    lead = 0
     if "audio" in info:
         au = info["audio"]
         if au["codec"] != "aac":
@@ -1324,7 +1351,12 @@ def cmd_append(a):
         a_end_ticks = round(info["a_end"] * tb)
         v_end_ticks = info["v_end"] * tb
         off = max(0, math.ceil(a_end_ticks - v_end_ticks - 1e-6))   # ticks after the outro's first frame
-        a_start = off / tb
+        # The reel's audio can also end BEFORE its video (e.g. HE-AACv2 at 44.1 kHz: 38 ms early). Then the
+        # outro's audio starts on the reel's last audio tick, `lead` ticks before the outro's first frame:
+        # inside the outro file the audio starts at 0 and the video at lead/tb, and the concat list joins the
+        # outro at the reel's audio end, so the video still lands exactly on the reel's video end.
+        lead = max(0, int(round(v_end_ticks - a_end_ticks))) if a_end_ticks < v_end_ticks else 0
+        a_start = off / tb if not lead else -lead / tb
         gap = info["a_end"] - v_end          # the reel's audio runs this much past its video
         aud = synth_audio(a.seconds, core_sr, tap=a.tap, start=a_start, level_db=a.level_db)
         aud = np.concatenate([aud[1024:], np.zeros(1024, np.float32)])  # AAC encoder delay (1024 core samples)
@@ -1341,8 +1373,11 @@ def cmd_append(a):
             adts_set_rate(ad, tb)
         bsf = f"setts=ts=(TS-STARTPTS)*{mult}+STARTPTS:duration=DURATION*{mult}" if mult != 1 else None
         shift = off + 0.25
+        if lead:
+            shift = 0.25
         for _ in range(4):  # ffmpeg's start-time handling can move the first packet a little: measure, correct
-            mux(v, ad, outro, audio_bsf=bsf, timescale=info["v_timescale"], audio_offset=shift / tb, movie_timescale=tb)
+            mux(v, ad, outro, audio_bsf=bsf, timescale=info["v_timescale"], audio_offset=shift / tb, movie_timescale=tb,
+                video_offset=lead / tb)
             p0 = int(ffprobe_json(outro, "-select_streams", "a:0", "-read_intervals", "%+#1",
                                   "-show_entries", "packet=pts")["packets"][0]["pts"])
             if p0 == off:
@@ -1351,12 +1386,15 @@ def cmd_append(a):
         else:
             raise SystemExit(f"could not place the outro audio at tick {off} (got {p0})")
         report.update(audio_core=f"AAC-LC {core_sr} Hz x{core_ch}", reel_audio=f"{au['profile']} {au['rate']} Hz x{au['channels']}",
-                      audio_gap=round(gap, 6), outro_audio_offset_ticks=off)
+                      audio_gap=round(gap, 6), outro_audio_offset_ticks=off, outro_audio_lead_ticks=lead)
     else:
         mux(v, None, outro, timescale=info["v_timescale"])
     lst = work / "concat.txt"
     esc = lambda p: str(p).replace("'", r"'\''")
-    lst.write_text(f"ffconcat version 1.0\nfile '{esc(reel)}'\nduration {v_end:.6f}\nfile '{esc(outro)}'\n")
+    join_at = v_end
+    if "audio" in info and lead:
+        join_at = a_end_ticks / info["audio"]["timescale"]    # the outro file starts with its audio (video lead/tb later)
+    lst.write_text(f"ffconcat version 1.0\nfile '{esc(reel)}'\nduration {join_at:.6f}\nfile '{esc(outro)}'\n")
     out.parent.mkdir(parents=True, exist_ok=True)
     # -copyts keeps the reel's own edit list (AAC priming) instead of shifting the whole file by it
     cmd = ["ffmpeg", "-v", "fatal", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-map", "0", "-c", "copy", "-copyts",
@@ -1442,7 +1480,8 @@ def cmd_verify(a):
         v_gap = outro_v_start - ri["v_end"]
         a_gap = outro_a_start - ri["a_end"]
         # the outro's own sound is laid out for audio starting at max(0, reel a_end - v_end) after its first frame
-        intended = max(0.0, ri["a_end"] - ri["v_end"])
+        # (since 2026-12-01 also before it, when the reel's audio ends before its video)
+        intended = ri["a_end"] - ri["v_end"]
         drift = (outro_a_start - outro_v_start) - intended
         chk("join_av_drift", abs(drift) <= fr and abs(v_gap) <= fr and abs(a_gap) <= fr,
             video_gap_ms=round(v_gap * 1000, 2), audio_gap_ms=round(a_gap * 1000, 2), drift_ms=round(drift * 1000, 2),
