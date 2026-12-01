@@ -98,3 +98,53 @@ def practice(day):
     tasks=('grid_transfer','support','tone','head_landmarks','stable_ticks')
     i=(day-1)%5
     return {'day':day,'category':categories[i],'exercise':tasks[i],'difficulty':1+(day-1)//73}
+
+def study_plan(frame,frames=72):
+    """Original moving-volume exercise, compiled by the existing teacher renderer."""
+    if type(frames) is not int or not 2<=frames<=720 or type(frame) is not int or not 0<=frame<frames:
+        raise ValueError('invalid study frame')
+    t=frame/(frames-1)
+    x,y,_=arc(((.25,.67,0),(.37,.15,0),(.63,.15,0),(.75,.67,0)),t)
+    primary,secondary=acting(t)
+    sx,sy,_=squash(1+.36*math.sin(math.pi*t)-.26*math.exp(-((t-.94)/.05)**2))
+    rx,ry=.09*sx,.09*sy
+    rows=[]
+    def stroke(points,width,rgb):
+        rows.append({'points':[list(p) for p in points],'width':width,'rgb':list(rgb),'pressure':.9})
+    stroke([(.10,.78),(.90,.78)],2,(150,130,108))
+    # Ground shadow, separate from the four form-tone bands.
+    stroke([(x-.10,.77),(x+.10,.77)],5,(113,98,91))
+    stroke([(x+rx*math.cos(i*math.tau/64),y+ry*math.sin(i*math.tau/64)) for i in range(65)],3,(57,35,28))
+    for i in range(-8,9):
+        u=i/10;z=math.sqrt(1-u*u)
+        points=[];v=0
+        for j in range(15):
+            v=-.95*z+1.90*z*j/14
+            points.append((x+rx*v,y+ry*u))
+        value=tone((0,-u,z),(-.5,.6,.7))
+        stroke(points,3,(round(180*value),round(125*value),round(80*value)))
+    for u,v,_ in stable_ticks('study-sphere',32):
+        a,b=2*u-1,2*v-1
+        if a*a+b*b<.70:stroke([(x+rx*a,y+ry*b),(x+rx*a+.004,y+ry*b-.003)],1,(106,72,52))
+    # Secondary motion is visibly tied to the primary trajectory.
+    stroke([(x,y-ry),(x+.04*primary,y-ry-.05),(x+.07*primary+secondary*.12,y-ry-.075)],2,(83,112,93))
+    return {'width':480,'height':480,'anchors':{},'strokes':rows}
+
+
+def register(actions):
+    import json
+    from pathlib import Path
+    p=actions.add_parser('animation-study',help='Compile original moving-volume drawing exercise')
+    p.add_argument('--frame',type=int,default=0);p.add_argument('--frames',type=int,default=72)
+    p.add_argument('--out',required=True,type=Path);p.add_argument('--approve-write',action='store_true')
+    def handle(a):
+        if not a.approve_write:return 3
+        try:
+            if a.out.suffix.lower()!='.json' or a.out.exists():raise ValueError('new JSON required')
+            from .description_plan import compile_plan
+            data=study_plan(a.frame,a.frames);compile_plan(**data)
+            with a.out.open('x',encoding='utf8') as f:json.dump(data,f)
+            return 0
+        except (ValueError,OSError,TypeError) as exc:
+            print(json.dumps({'ok':False,'error':str(exc)}));return 1
+    p.set_defaults(ext_func=handle)
