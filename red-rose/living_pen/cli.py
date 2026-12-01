@@ -180,3 +180,5 @@ def register(sub):
     register_animation_academy(actions)
     from .disney_study import register as register_disney_study
     register_disney_study(actions)
+    from .disney_acting import register as register_disney_acting
+    register_disney_acting(actions)
