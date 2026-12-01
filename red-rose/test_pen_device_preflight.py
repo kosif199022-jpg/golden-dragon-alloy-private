@@ -36,3 +36,15 @@ class DevicePreflightTest(unittest.TestCase):
         d.register(p.add_subparsers(dest="action", required=True))
         args = p.parse_args(["device-preflight","--task","video"])
         self.assertEqual(args.connection, "unknown")
+
+    def test_existing_environment_candidate_is_read_only(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "dragon-tools" / "living-pen-lab" / ".venv"
+            (root / "Scripts").mkdir(parents=True)
+            exe = root / "Scripts" / "python.exe"
+            exe.touch()
+            self.assertEqual(d.existing_environments(tmp), [])
+            (root / "pyvenv.cfg").touch()
+            self.assertEqual(d.existing_environments(tmp), [{"interpreter":str(exe), "status":"candidate_not_tested"}])
