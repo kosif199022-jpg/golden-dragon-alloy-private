@@ -93,5 +93,27 @@ def main():
     if a.out:
         with a.out.open("x",encoding="utf-8") as f:f.write(content)
     else:print(content)
+
+def register(actions):
+    p=actions.add_parser("language-lesson",help="Run bounded native language exercises")
+    p.add_argument("lesson",choices=["list",*LESSONS])
+    p.add_argument("--frames",type=int,default=72)
+    p.add_argument("--out",type=Path)
+    p.add_argument("--approve-write",action="store_true")
+    def handle(args):
+        try:
+            if args.out and (not args.approve_write or args.out.suffix.lower()!=".json" or args.out.exists()):
+                raise ValueError("approved new .json output required")
+            result=curriculum() if args.lesson=="list" else run_lesson(args.lesson,args.frames)
+            content=json.dumps(result,ensure_ascii=False,indent=2)
+            if args.out:
+                with args.out.open("x",encoding="utf-8") as f:f.write(content)
+            else:print(content)
+            return 0
+        except (ValueError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
+            print(json.dumps({"ok":False,"error":str(exc)}))
+            return 1
+    p.set_defaults(ext_func=handle)
+
 if __name__=="__main__":
     main()
