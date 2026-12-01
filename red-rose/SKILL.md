@@ -92,7 +92,7 @@ Pick the first recipe that matches what the owner asked for. If none matches, ru
 | A vertical video that plays on an iPhone | `iphone-export` |
 | A cut that follows the music | `beat-synced-cut` |
 | A bank statement matched against a ledger | `bank-reconcile` |
-| A dua reel, a dua account analysed, dua voices by day, a song's lyric motion | read `references/DUA_REELS_PLAYBOOK.md` first; its §0 owner rules are mandatory for every dua reel (rebuilt text, library footage with the source's transitions, `@elkosif` handle, 1080p) |
+| A dua reel, a dua account analysed, dua voices by day, a song's lyric motion | read `references/DUA_REELS_PLAYBOOK.md` first; its §0 owner rules are mandatory for every dua reel (rebuilt text, library footage with the source's transitions, `@elkosif` handle, 1080p, and the «تابعني على تيك توك» outro via `scripts/dua_outro.py append`) |
 | A song reel redone with «الراجل والست» (romantic cartoon couple, word-by-word lyrics, original audio) | read `agent/couple_motion/README.md` first |
 
 A typical title job, in order:
