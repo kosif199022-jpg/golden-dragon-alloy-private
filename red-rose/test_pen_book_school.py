@@ -237,6 +237,58 @@ class ToonGuideTests(unittest.TestCase):
         from living_pen import toon_ink as ti
         self.assertEqual([ti.caption_alpha(f, 10, 20) for f in (9, 10, 12, 13, 19, 20)], [0, .45, .45, 1, 1, 0])
 
+
+class FigureCanonTests(unittest.TestCase):
+    def test_lessons(self):
+        self.assertTrue(bs.validate_lessons())
+        self.assertGreaterEqual(len(bs.LESSONS), 198)
+        self.assertIn("ANI-24", [r["id"] for r in bs.lessons_for("خط الحركة line of action")])
+
+    def test_landmarks_real_quarters(self):
+        from living_pen import figure_canon as F
+        m = F.landmarks(800, 8, "male")
+        self.assertAlmostEqual(m["chin"], 100)
+        self.assertAlmostEqual(m["crotch"], 400)
+        self.assertAlmostEqual(m["knee"], 600)
+        self.assertAlmostEqual(m["shoulder_width"], 200)
+        f = F.landmarks(800, 8, "female")
+        self.assertGreater(f["hip_width"], f["shoulder_width"])
+        with self.assertRaises(ValueError):
+            F.landmarks(800, 12)
+
+    def test_head_lines(self):
+        from living_pen import figure_canon as F
+        r = F.head_lines(0, 100, 80)
+        self.assertAlmostEqual(r["eye"], 50)
+        self.assertAlmostEqual(r["eye_width"], 16)
+        self.assertLess(F.head_lines(0, 100, 80, "adult_cartoon")["eye"], 50)
+        self.assertGreater(F.head_lines(0, 100, 80, "cute")["eye"], 50)
+        self.assertLess(r["ear_top"], r["ear_bottom"])
+
+    def test_line_of_action(self):
+        from living_pen import figure_canon as F
+        self.assertEqual(F.line_of_action([(0, 0), (0, 50), (0, 100)])["kind"], "straight")
+        self.assertEqual(F.line_of_action([(0, 0), (12, 40), (14, 60), (0, 100)])["kind"], "C")
+        self.assertEqual(F.line_of_action([(0, 0), (8, 25), (0, 50), (-8, 75), (0, 100)])["kind"], "S")
+
+    def test_balance_twins_shape(self):
+        from living_pen import figure_canon as F
+        self.assertTrue(F.balance((5, 0), [0, 10])["inside"])
+        self.assertFalse(F.balance((30, 0), [0, 10])["inside"])
+        self.assertTrue(F.twins([(-10, 0), (-12, 50), (-12, 100)], [(10, 0), (12, 50), (12, 100)]))
+        self.assertFalse(F.twins([(-10, 0), (-12, 50), (-12, 100)], [(10, 0), (25, 45), (20, 90)]))
+        import math
+        circle = [(math.cos(a), math.sin(a)) for a in [i * math.tau / 32 for i in range(32)]]
+        self.assertEqual(F.shape_language(circle)["kind"], "round")
+        self.assertEqual(F.shape_language([(0, 0), (10, 0), (10, 10), (0, 10)])["kind"], "square")
+        self.assertEqual(F.shape_language([(0, 0), (10, 0), (5, 30)])["kind"], "pointed")
+
+    def test_report(self):
+        from living_pen import figure_canon as F
+        r = F.proportion_report({"crown": 0, "chin": 100, "sole": 600, "crotch": 330}, "stylized")
+        self.assertEqual(r["reads_as"], "stylized")
+        self.assertAlmostEqual(r["heads"], 6.0)
+
 if __name__ == "__main__":
     unittest.main()
 
