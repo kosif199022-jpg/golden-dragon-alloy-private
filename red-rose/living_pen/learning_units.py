@@ -124,3 +124,5 @@ def register(actions):
     p.add_argument("--card");p.add_argument("--variant",type=int,choices=(0,1,2),default=0)
     p.add_argument("--out",required=True);p.add_argument("--approve-write",action="store_true")
     p.set_defaults(ext_func=handle)
+    from .learning_library import register as register_library
+    register_library(actions)
