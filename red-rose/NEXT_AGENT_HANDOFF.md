@@ -442,3 +442,6 @@ Owner requests international drawing languages, not just Japanese. New `global-d
 
 ## 2026-12-01 — Native language academy 107 candidate
 See `living_pen/LANGUAGE_ACADEMY_107.md`, `language_curriculum_107.json`, `language_lab.py`, `test_language_lab.py`. Five original executable motion lessons ran locally (Node, Ruby, Go, Java, Python), six focused tests passed on the standalone module. CLI registration added; exact-head CI and full regression still required. Prior film proof: 37/107 outputs, 12 fresh pixel-ablation checks, 720 frames, full decode; no final qualification. Do not bypass existing merge gates or merge historic drafts indiscriminately.
+
+## 2026-12-01 — four-reference cartoon school
+New `living_pen/cartoon_school.py`, `CARTOON_SCHOOL_FOUR_REFERENCES.md`, `test_cartoon_school.py` and `pen cartoon-lesson` route. Four original teacher-plan exercises: modular animal construction, expression landmarks, analytic hand/prop grip, deterministic tapered ink. Six isolated geometry tests passed in ChatGPT environment. Owner device offline; exact-head renderer/CI and main merge not certified. Source PDF pages are identified in the guide; no book binaries or copied illustrations committed.
