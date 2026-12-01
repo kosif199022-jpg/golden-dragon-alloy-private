@@ -138,3 +138,11 @@ PR #109 validates source cards but does not index persistent revisions. Add a na
 - Environment-only (not bugs): `test_agent_handoff` needs the repo-root AGENTS.md (absent in an installed skill folder); `test_entry_docs_v29` runs `install-skill` from inside the installed target, which is correctly refused (exit 1 instead of 3). Both pass on a repo checkout.
 - Determinism: `pen stroke living_pen/sample_salam.json` reproduced the README SHA-256 1025488a... on Windows.
 - Not done: `taichi` (physics profile) not installed (needs owner yes); `start` still prints V69 (label pinned by test_env_v29); nothing pushed.
+
+## 2026-12-01 — Language academy curves now animate a real shot
+| التاريخ | الاكتشاف | المصدر | الفائدة | الحالة | القرار وسببه | الاختبار |
+|---|---|---|---|---|---|---|
+| 2026-12-01 | منحنيات أكاديمية اللغات كانت بتتنتج ومحدش بيستخدمها في رندر | فحص `language_lab.py` | 9 لغات بتحرّك لقطة حبر حقيقية بمبادئ ديزني | مُدمج | `pen channel-scene` + بوابة مقارنة بمرجع بايثون + بوابة إخفاء القناة (ablation) | `test_pen_channel_scene` |
+| 2026-12-01 | 4 دروس جديدة: C (ضغط ومط)، C++ (تداخل الحركة)، Rust (تمهيد)، TypeScript (تسارع وتباطؤ) | مبادئ ديزني الـ12 + المترجمات المتاحة | تغطية 4 مبادئ إضافية بتشغيل أصلي | مُدمج | تطابق ≤ 5e-10 مع المرجع | `test_pen_channel_scene.NativeParityTests` |
+| 2026-12-01 | خطأ كامن: `template.replace("N", …)` بيبوّظ أي كلمة فيها N كبيرة (NaN، println) | مراجعة كود | يمنع برامج فاسدة في الدروس الجاية | مُصلَح | استبدال الكلمة الكاملة بس | `TemplateTests.test_placeholder_only_replaces_standalone_token` |
+| 2026-12-01 | كل الـ20 فشل في الاختبارات الكاملة على السحابة سببها `cairosvg` و`cv2` مش متثبتين | تشغيل كامل قبل وبعد | يفرق بين عطل بيئة وعطل كود | موجود أصلًا | تثبيتهم في البيئة بس، مفيش تعديل كود | التشغيل الكامل |

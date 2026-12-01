@@ -454,3 +454,20 @@ Additive `living_pen/animation_academy.py`, `test_animation_academy.py`, `ANIMAT
 
 ## 2026-12-01 — owner-PC adoption of main 0ba7f6b + packaging fixes (branch fix/red-rose-install-pack-living-pen-20261201, PR pending CI)
 Files changed vs main: `PACKAGE_MANIFEST.json` (dirs + root_docs), `rose_pack.py` (PACKAGE_POLICY.json copy, root_docs collect), `rose_selfcheck.py` (mixed read path), `qa_trace.py`, `roadmap_1400.py` (pc_only when private source absent), `living_pen/disney_acting.py` (hair cap), tests `test_skill_package_v29.py`, `test_qa_trace_v18.py`, `test_disney_acting.py`. Evidence and causes in DISCOVERIES.md (same date). Verified: pack -> pack-verify ok (508 files, selfcheck failed 0, title-frame-ar selftest ok). Next: exact-head CI on the PR must pass before merge; local Windows full suite on this tree: 2110 tests OK (3 skipped).
+
+## 2026-12-01 checkpoint — Living Pen channel scene (language academy → real animation)
+
+```text
+المهمة: اعتماد الوردة الحمراء والقلم الحي من main، فحص الكود والاختبارات، وتطوير قدرة تنفيذية فعلية في التحريك.
+اسم الفرع: claude/red-rose-living-pen-skills-5vt35l (من main 5fa3e39)
+ملفات جديدة: living_pen/channel_scene.py, living_pen/CHANNEL_SCENE.md, test_pen_channel_scene.py
+ملفات تغيّرت: living_pen/language_lab.py (4 دروس جديدة C/C++/Rust/TypeScript + مرجع بايثون + بوابة تطابق + إصلاح استبدال N),
+  living_pen/cli.py (تسجيل channel-scene), living_pen/language_curriculum_107.json (9 منفذة / 98 مقترحة),
+  living_pen/LANGUAGE_ACADEMY_107.md, DISCOVERIES.md, NEXT_AGENT_HANDOFF.md
+اختبارات: test_pen_channel_scene + test_language_lab = 27 OK. الجناح الكامل: 2131 OK (11 skipped) بعد تثبيت cairosvg وopencv في السحابة؛ قبلها 20 فشل كلها بسبب الحزمتين دول بس.
+مخرجات: MP4 تجريبي 1080x1920 30fps 120 فريم (محلي في السحابة، مش في Git)، فك كامل ناجح، شيت فريمات اتراجع بالعين.
+بوابات: --approve-write، ملف جديد فقط، لا fallback صامت، تطابق مع المرجع ≤1e-6، ablation يمنع قناة بلا أثر.
+ماذا اكتمل: كل الدروس التسعة بتشتغل بلغاتها الأصلية وبتحرك لقطة حقيقية.
+المتبقي: مراجعة المالك للّقطة؛ ربط القنوات بـ unified_scene/الشخصيات الكاملة؛ 98 درسًا مقترحًا؛ صوت ومزامنة.
+أول أمر للوكيل التالي: python rose.py pen channel-scene --out shot.png --approve-write
+```

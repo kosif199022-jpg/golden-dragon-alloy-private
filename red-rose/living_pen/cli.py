@@ -174,6 +174,8 @@ def register(sub):
     register_device_preflight(actions)
     from .language_lab import register as register_language_lab
     register_language_lab(actions)
+    from .channel_scene import register as register_channel_scene
+    register_channel_scene(actions)
     from .cartoon_school import register as register_cartoon_school
     register_cartoon_school(actions)
     from .animation_academy import register as register_animation_academy

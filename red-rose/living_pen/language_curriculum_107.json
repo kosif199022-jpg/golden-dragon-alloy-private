@@ -323,13 +323,21 @@
       "name": "C",
       "stage": "animation",
       "exercise": "body movement easing",
-      "status": "proposed_exercise"
+      "status": "implemented_lesson",
+      "lesson": "squash",
+      "channel": "body.squash_stretch",
+      "principle": "squash and stretch",
+      "note": "2026-12-01: native lesson with Python-reference parity; original proposed exercise kept for a later lesson"
     },
     {
       "name": "C++",
       "stage": "animation",
       "exercise": "joint movement easing",
-      "status": "proposed_exercise"
+      "status": "implemented_lesson",
+      "lesson": "overlap",
+      "channel": "hair.overlap",
+      "principle": "follow through and overlapping action",
+      "note": "2026-12-01: native lesson with Python-reference parity; original proposed exercise kept for a later lesson"
     },
     {
       "name": "C#",
@@ -455,7 +463,11 @@
       "name": "Rust",
       "stage": "animation",
       "exercise": "ear movement",
-      "status": "proposed_exercise"
+      "status": "implemented_lesson",
+      "lesson": "anticipate",
+      "channel": "body.anticipation",
+      "principle": "anticipation",
+      "note": "2026-12-01: native lesson with Python-reference parity; original proposed exercise kept for a later lesson"
     },
     {
       "name": "Scala",
@@ -473,7 +485,11 @@
       "name": "TypeScript",
       "stage": "animation",
       "exercise": "wave modulation",
-      "status": "proposed_exercise"
+      "status": "implemented_lesson",
+      "lesson": "ease",
+      "channel": "timing.slow_in_out",
+      "principle": "slow in and slow out",
+      "note": "2026-12-01: native lesson with Python-reference parity; original proposed exercise kept for a later lesson"
     },
     {
       "name": "Vala",
