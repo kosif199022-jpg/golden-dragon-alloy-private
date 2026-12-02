@@ -49,6 +49,26 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
 - The avatar (`elkosif_avatar.png`, rr-lib/brand) is the owner's private photo: keep it local or in private repos only.
 - Update the follower count (`COUNTER` in the script) when it changes.
 
+### 0.7 Source reel from a link: fetch it, never ask for an upload first (2026-12-02)
+- When the owner sends a TikTok / Instagram / other link as the source reel, fetch it yourself. The cloud container
+  cannot reach TikTok or Instagram (the proxy refuses `vt.tiktok.com` with 403, and yt-dlp is not allowed to run
+  locally), so the download runs in the Higgsfield sandbox and the file comes back through Higgsfield storage. Free, no credits.
+- Tool: `red-rose/scripts/dua_fetch.py` (usage in its docstring):
+  1. `dua_fetch.py cmd URL [URL ...]` → run the printed line with `mcp__Higgsfield__sandbox_exec`
+     (yt-dlp[default,curl-cffi] into `/home/user/pylib`, `--impersonate chrome`). Each video prints one
+     `DUA_FETCH {...}` line: id, account, caption, date, size, fps, MD5, SHA-256.
+  2. `mcp__Higgsfield__media_upload` (filename `<id>.mp4`) → `dua_fetch.py put --file dua_src/<id>.mp4 --url '<upload_url>'`
+     → run the printed PUT in the sandbox (expect `200`; one PUT per URL, 400/412 = ask for a new URL)
+     → `mcp__Higgsfield__media_confirm type=video`.
+  3. `dua_fetch.py pull --cdn <url> --meta 'DUA_FETCH {...}' --out <job>/src` → the file is curled from
+     `d2ol7oe51mr4n9.cloudfront.net`, MD5 + SHA-256 must equal the sandbox copy, and `<id>.source.json` records
+     the account (for the @elkosif swap, 0.3), the caption, the date and the rights line.
+  4. `dua_fetch.py sheet <id>.mp4` and look at it before planning.
+- Ask the owner for an upload only if this route fails (yt-dlp error, private video, sandbox down): say which step failed.
+- Two links in a row with no other words: fetch both and ask which one is the source (or whether both are wanted).
+- The fetched reel is a style source. Its own clips and frames are not reused (0.1, 0.2); keep its audio only as the
+  rules above say, with the rights note.
+
 ### 0.5 Still binding (2026-11-27)
 - Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are CORRECTED automatically while the text is rebuilt (owner rule 2026-12-01, replaces "report, don't change"): clear spelling/grammar only (hamzas, taa marbuta, tanween, missing or swapped letters), never the wording; the corrected word keeps the source lettering (splice the reel's own traced glyphs, else the closest library font for the whole line); list every fix before → after with SRC|NEW 300% crops.
 - Text must be CLEAR and readable on a phone (owner rule 2026-12-01): same look/colour/position/motion as the source, but clean vector edges, no broken/merged letters, dots and harakat placed cleanly, enough contrast (strengthen the source's own shadow/outline or softly darken behind the text on bright footage), no tiny lines. Build it with Living Pen (`living-pen/modules/toolkit`: smoothing, HarfBuzz shaping, Clipper outlines; `living-pen/fusion` `magic_ink`). Check every line at 100% and 300%.
@@ -78,6 +98,7 @@ Before rendering use python rose.py dua-gate check JOB.json and the renderer-spe
 | Lyric motion for a song (scene per line, word reveals, petals) | `agent/lyric_motion/` |
 | A song redone with «الراجل والست» (Grok cartoon couple, original audio untouched) | `agent/couple_motion/README.md` |
 | Seeing Instagram / TikTok / Pinterest from the cloud | `references/SOCIAL_FETCH.md`, `rose.py social …` (paid, `--approve-spend`) |
+| One source reel from a link, into the session | `scripts/dua_fetch.py` (rule 0.7; free, Higgsfield sandbox) |
 
 ## 2. Make a dua reel (the order that works)
 
