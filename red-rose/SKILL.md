@@ -306,3 +306,6 @@ Read V69_RUNTIME_GUIDE.md. Runtime enforcement is now present at the named entry
 ## Magic Pen — القلم السحري
 
 For reconstructing source videos as new animated scenes with original dialogue, read `magic_pen/SKILL.md`. This is an orchestration skill, not a new renderer; use Living Pen and Magic Ink only when available and verified. Preserve all earlier source, approval, style, and QA gates.
+
+## Mitch School — painted characters (2026-12-02)
+For a finished, coloured cartoon character use `python rose.py pen mitch still|process|stage|anim` (see `living_pen/MITCH_SCHOOL.md`). Every still reports a style-match gate against measured book ranges; numbers match colour and value character, not design appeal, so open and judge the image before delivery. Book content never enters Git; characters must be original.

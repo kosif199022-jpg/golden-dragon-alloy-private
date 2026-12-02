@@ -175,7 +175,7 @@ def gag_storyboard_plan(
         x0 = pad + idx * (pw + pad)
         y0 = pad
         x1, y1 = x0 + pw, y0 + ph
-        strokes.append({"stage": 2, "width": 2.4, "color": (20, 20, 22, 250), "media": "verithin_hard", "points": [[x0, y0, 1.0], [x1, y0, 1.0], [x1, y1, 1.0], [x0, y1, 1.0], [x0, y0, 1.0]]})
+        strokes.append({"stage": 2, "width": 2.4, "color": (20, 20, 22, 250), "media": "verithin_hard", "corners": "sharp", "points": [[x0, y0, 1.0], [x1, y0, 1.0], [x1, y1, 1.0], [x0, y1, 1.0], [x0, y0, 1.0]]})
         if idx in (0, 2):
             fills.append({"stage": 3, "color": (26, 26, 30, 215), "polygon": [[x0 + 6, y1 - 46], [x0 + pw * 0.48, y1 - 46], [x0 + pw * 0.48, y1 - 6], [x0 + 6, y1 - 6]]})
         else:

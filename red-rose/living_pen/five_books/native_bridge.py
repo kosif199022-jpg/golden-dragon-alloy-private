@@ -6,6 +6,18 @@ from ..strokes import Stroke
 from ..story_painter import apply_mark
 
 
+def _densify_polyline(p, step=1.5):
+    """Resample each straight segment so the spline cannot bulge past a corner."""
+    out=[p[0]]
+    for a,b in zip(p[:-1],p[1:]):
+        n=max(1,int(math.ceil(float(np.linalg.norm(b[:2]-a[:2]))/step)))
+        t=np.linspace(0,1,n+1)[1:,None]
+        out.extend(a+(b-a)*t)
+    q=np.asarray(out,dtype=float)
+    if len(q)>4096:q=q[np.r_[np.linspace(0,len(q)-1,4096).astype(int)]]
+    return q
+
+
 def render_native_plan(plan, *, max_stage=5, supersample=2):
     if not isinstance(plan,dict) or plan.get('schema')!='living-pen/plan-v2':
         raise ValueError('V75 plan schema required')
@@ -41,6 +53,7 @@ def render_native_plan(plan, *, max_stage=5, supersample=2):
         # Remove duplicate consecutive points; preserve the closed seam profile.
         p=p[np.r_[True,np.linalg.norm(np.diff(p[:,:2],axis=0),axis=1)>1e-8]]
         if len(p)<2:continue
+        if row.get('corners')=='sharp':p=_densify_polyline(p)
         pressure=np.clip(p[:,2]/1.5,.02,1)
         if np.array_equal(p[0,:2],p[-1,:2]):pressure[-1]=pressure[0]
         width=float(row['width']);rgba=np.asarray(row['color'],dtype=float)

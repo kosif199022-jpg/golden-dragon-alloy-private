@@ -182,3 +182,5 @@ def register(sub):
     register_disney_study(actions)
     from .disney_acting import register as register_disney_acting
     register_disney_acting(actions)
+    from .mitch_school import register as register_mitch_school
+    register_mitch_school(actions)

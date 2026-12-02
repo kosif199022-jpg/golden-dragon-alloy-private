@@ -58,6 +58,11 @@ def stylize_contour(points: Sequence[Sequence[float]], degree: int = 1) -> list[
     if len(pts) <= 3 or deg == 0:
         return pts
     stride = {1: 2, 2: 3, 3: 4}[deg]
+    if len(pts) < 4 * stride:
+        # Sparse construction contours (a 5-point jaw) would lose their
+        # cheek points to decimation and collapse into a V; resample the
+        # curve first so simplification only removes redundant detail.
+        pts = centripetal_catmull_rom(pts, samples_per_segment=4 * stride)
     kept = [pts[0]]
     for i in range(stride, len(pts) - 1, stride):
         p = list(pts[i])

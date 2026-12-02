@@ -1,0 +1,85 @@
+{
+ "source": "Mitch Leeuwe, Mitch' Drawing Tips vol.1 (2019) \u2014 10 finished characters, owner's private copy",
+ "note": "Derived numbers only. No image, crop or text from the book is stored in the repository.",
+ "measured_with": "living_pen/style_match.py measure() at norm_height=400",
+ "count": 10,
+ "stats": {
+  "sat_mean": {
+   "min": 0.3026,
+   "p25": 0.3843,
+   "median": 0.4663,
+   "p75": 0.5542,
+   "max": 0.6922
+  },
+  "sat_p90": {
+   "min": 0.4876,
+   "p25": 0.6445,
+   "median": 0.7437,
+   "p75": 0.8505,
+   "max": 0.9713
+  },
+  "lum_p3": {
+   "min": 0.0822,
+   "p25": 0.1287,
+   "median": 0.1665,
+   "p75": 0.1878,
+   "max": 0.2074
+  },
+  "lum_p97": {
+   "min": 0.7922,
+   "p25": 0.9066,
+   "median": 0.9247,
+   "p75": 0.991,
+   "max": 1.0
+  },
+  "lum_std": {
+   "min": 0.1457,
+   "p25": 0.1977,
+   "median": 0.2157,
+   "p75": 0.2476,
+   "max": 0.2678
+  },
+  "dark_frac": {
+   "min": 0.0344,
+   "p25": 0.0626,
+   "median": 0.0665,
+   "p75": 0.1507,
+   "max": 0.3947
+  },
+  "dark_sat": {
+   "min": 0.4778,
+   "p25": 0.5883,
+   "median": 0.7082,
+   "p75": 0.7463,
+   "max": 0.8478
+  },
+  "soft_grad": {
+   "min": 0.0351,
+   "p25": 0.0516,
+   "median": 0.0893,
+   "p75": 0.1062,
+   "max": 0.1696
+  },
+  "edge_frac": {
+   "min": 0.0546,
+   "p25": 0.1058,
+   "median": 0.1668,
+   "p75": 0.2108,
+   "max": 0.308
+  },
+  "hi_frac": {
+   "min": 0.0098,
+   "p25": 0.0326,
+   "median": 0.0386,
+   "p75": 0.101,
+   "max": 0.1501
+  },
+  "hue_bins": {
+   "min": 3.0,
+   "p25": 3.5,
+   "median": 6.5,
+   "p75": 9.25,
+   "max": 12.0
+  }
+ }
+}

@@ -136,16 +136,22 @@ def compile_plan_compat(
                 clean_pts.append([number(p[0], "x"), number(p[1], "y"), 1.0])
         color = st.get("color", (28, 26, 24))
         rgba = tuple(int(clamp(c, 0, 255)) for c in (list(color) + [255])[:4])
-        compiled_strokes.append(
-            {
-                "id": st.get("id", f"stroke_{idx}"),
-                "stage": int(clamp(st.get("stage", 3), 1, 5)),
-                "width": number(st.get("width", 2.0), "width"),
-                "color": list(rgba),
-                "media": str(st.get("media", "graphite_2b")),
-                "points": clean_pts,
-            }
-        )
+        row = {
+            "id": st.get("id", f"stroke_{idx}"),
+            "stage": int(clamp(st.get("stage", 3), 1, 5)),
+            "width": number(st.get("width", 2.0), "width"),
+            "color": list(rgba),
+            "media": str(st.get("media", "graphite_2b")),
+            "points": clean_pts,
+        }
+        corners = st.get("corners", "smooth")
+        if corners not in ("smooth", "sharp"):
+            raise ValueError("corners must be 'smooth' or 'sharp'")
+        if corners == "sharp":
+            # Ruled lines (panel frames, boxes): keep corners crisp instead of
+            # letting the spline through the vertices overshoot outward.
+            row["corners"] = "sharp"
+        compiled_strokes.append(row)
     return {
         "schema": "living-pen/plan-v2",
         "width": w,
