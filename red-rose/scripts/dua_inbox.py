@@ -1,5 +1,5 @@
 """Manual private-repository TikTok intake; preserve source audio and video."""
-import argparse, hashlib, json, os, re, subprocess, sys
+import argparse, hashlib, json, math, os, re, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -19,12 +19,16 @@ def validate_url(value):
 def verify(path):
     if not path.is_file() or path.stat().st_size > 250*1024*1024:
         raise ValueError('Missing or oversized source file')
-    meta = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type,codec_name,width,height:format=duration,format_name','-of','json',str(path)],timeout=30))
-    streams = meta['streams']; v = next(s for s in streams if s['codec_type']=='video'); a = next(s for s in streams if s['codec_type']=='audio')
+    meta = json.loads(subprocess.check_output(['ffprobe','-v','error','-protocol_whitelist','file,pipe','-show_streams','-show_format','-of','json',str(path)],timeout=30))
+    streams = meta['streams']; vs=[s for s in streams if s['codec_type']=='video' and not s.get('disposition',{}).get('attached_pic')]; aus=[s for s in streams if s['codec_type']=='audio']
+    if len(vs)!=1 or len(aus)!=1:raise ValueError('Exactly one video and audio required')
+    v,a=vs[0],aus[0]
+    w,h=v['width'],v['height']
+    if not 0<w<=8192 or not 0<h<=8192 or abs(w/h-9/16)>.015:raise ValueError('Portrait 9:16 video required')
     duration = float(meta['format']['duration'])
-    if not 0 < duration <= 600 or 'mp4' not in meta['format']['format_name'].split(',') or a['codec_name']!='aac':
+    if not math.isfinite(duration) or not 0 < duration <= 600 or 'mp4' not in meta['format']['format_name'].split(',') or a['codec_name']!='aac':
         raise ValueError('Expected MP4 with AAC audio and duration <= 600 seconds; no transcoding of source')
-    subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(path),'-map','0:v:0','-map','0:a:0','-f','null','-'],check=True,timeout=180)
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-protocol_whitelist','file,pipe','-i',str(path),'-map','0:v:0','-map','0:a:0','-f','null','-'],check=True,timeout=180)
     with path.open('rb') as f: sha=hashlib.file_digest(f,'sha256').hexdigest()
     return {'schema':'dua-inbox.v1','sha256':sha,'bytes':path.stat().st_size,'width':v['width'],'height':v['height'],'video_codec':v['codec_name'],'audio_codec':a['codec_name'],'duration_seconds':duration,'full_decode':'passed','source_transcoded':False}
 
