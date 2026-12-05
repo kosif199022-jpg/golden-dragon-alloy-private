@@ -1,0 +1,46 @@
+name: Dua Inbox - private video intake
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'One HTTPS TikTok video URL'
+        required: true
+        type: string
+      rights_confirmed:
+        description: 'I have permission to download and process this video'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  intake:
+    if: ${{ github.event.repository.private == true && inputs.rights_confirmed == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install media dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install 'yt-dlp[default,curl-cffi]'
+      - name: Download and verify original
+        env:
+          DUA_VIDEO_URL: ${{ inputs.video_url }}
+          DUA_RIGHTS_CONFIRMED: ${{ inputs.rights_confirmed }}
+          DUA_REPO_PRIVATE: ${{ github.event.repository.private }}
+        run: python red-rose/scripts/dua_inbox.py --out dua-inbox
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dua-inbox-${{ github.run_id }}
+          path: |
+            dua-inbox/SRC.mp4
+            dua-inbox/receipt.json
+          if-no-files-found: error
+          retention-days: 3
