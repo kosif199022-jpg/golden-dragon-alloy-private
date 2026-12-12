@@ -138,3 +138,17 @@ PR #109 validates source cards but does not index persistent revisions. Add a na
 - Environment-only (not bugs): `test_agent_handoff` needs the repo-root AGENTS.md (absent in an installed skill folder); `test_entry_docs_v29` runs `install-skill` from inside the installed target, which is correctly refused (exit 1 instead of 3). Both pass on a repo checkout.
 - Determinism: `pen stroke living_pen/sample_salam.json` reproduced the README SHA-256 1025488a... on Windows.
 - Not done: `taichi` (physics profile) not installed (needs owner yes); `start` still prints V69 (label pinned by test_env_v29); nothing pushed.
+
+## 2026-12-12 — V82 عقل القياس والتصحيح (`scripts/pen_measure/`)
+- **المصدر:** نصيحة صاحب المشروع + نموذجه `residual-font-clone` (اتنقل في `residual_clone.py`، التعديل الوحيد: الحدود بـ scikit-image لأن `.collections` اتشالت من matplotlib 3.10).
+- **القرار: تبنّي.** 3 بوابات (`fontclone`، `cutout`، `complete`) كل واحدة بتطلع تقرير قياس وشهادة خطأ، و3 مستويات صدق منفصلة (exact / modelled / inferred). مش مكرر: `rose.py` كان عنده رسم بالقلم وQA للتوقيت، مفيش مطابقة خط بحلقة تصحيح ولا matting ولا شهادة.
+- **مكتبات اتثبتت (CPU، تراخيص متساهلة):** scikit-image (BSD)، pymatting (MIT)، shapely (BSD)، POT (MIT)، gudhi (MIT)، matplotlib (PSF-based).
+- **مرشحين مارفضناهمش بس ماتبنّوش لسه (محتاجين قياس أو GPU أو موافقة):** LDDMM/Deformetrica، Optimal Transport بـ POT كخسارة شكل، Persistent Homology بـ GUDHI، DiffVG (تفاضل رسم متجهات)، SAM2 / BiRefNet / ViTMatte للقص، LaMa للتكملة.
+- **دروس بالقياس:**
+  - إعادة رسم PIL في كل تقييم بطيئة جدًا ← SDF واحد وwarp affine: الاختبار الاصطناعي رجّع المعاملات (IoU 0.99 مع الحقيقة النظيفة).
+  - المصغّر لوحده سريع بس بيقع في حفرة محلية (Sans: 0.924 في 51 ث مقابل 0.974 في 433 ث بالكامل). تكبير التنقيح بعده (0.906) والتصحيح بالعزوم (0.932) اترفضوا. الحل: المصغّر يرتّب المرشحين، والكسبان بس ياخد الحلقة الكاملة.
+  - اختبار مقارنة قديم كان بيقص الحقيقة نفسها (الكانفاس أضيق من الكلمة) ← الكانفاس بيتحسب، والمحرك بيحذّر لو الكتابة لازقة في حافة القص.
+  - العينة الحقيقية (سطر دعاء أبيض): مفيش خط في المكتبة (706 خط) عدّى (أحسن ~0.49)؛ مسار المتجهات من الأصل عدّى: IoU 0.9855، H95 = 1 بكسل، خط أساس 0.
+  - القص على صخرة حقيقية: بقايا التركيب p95 0.031 (عدّى)، بس خلاف الطريقتين p95 0.40 (الحد 0.25) ← الشهادة بتفشل صح ومش بتدّعي.
+  - التكملة: Telea/NS بيطمسوا الحصى ← طريقة النسيج بالرقع كسبت بالتحقق الذاتي، ولسه فيها آثار شبكة.
+- **الاختبار:** `test_pen_measure_v82.py` (5) + `pen_measure_cli.py bench`.
