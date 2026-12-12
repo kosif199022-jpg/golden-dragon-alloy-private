@@ -1350,6 +1350,10 @@ def cmd_append(a):
         # use the reel's audio timescale, and start exactly where the reel's audio packets end.
         a_end_ticks = round(info["a_end"] * tb)
         v_end_ticks = info["v_end"] * tb
+        # v_end comes from a float frame time (460/30 -> 15.333333000000001 s): snap sub-tick float noise to the
+        # tick, otherwise ceil() adds a phantom tick and the reel's last audio packet grows by 1 tick in the join
+        if abs(v_end_ticks - round(v_end_ticks)) < 0.05:
+            v_end_ticks = float(round(v_end_ticks))
         off = max(0, math.ceil(a_end_ticks - v_end_ticks - 1e-6))   # ticks after the outro's first frame
         # The reel's audio can also end BEFORE its video (e.g. HE-AACv2 at 44.1 kHz: 38 ms early). Then the
         # outro's audio starts on the reel's last audio tick, `lead` ticks before the outro's first frame:
