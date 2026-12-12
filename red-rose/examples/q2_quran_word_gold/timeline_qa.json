@@ -1,0 +1,59 @@
+{
+ "video": "reel.mp4",
+ "sha256": "1459940bf71be7ced82747160bc07da6016401fa3387edb9197503cd67f4e571",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "frames": 1414,
+  "fps": "60"
+ },
+ "decode_ok": true,
+ "cadence": {
+  "decoded_frames": 1414,
+  "max_cadence_error_ms": 0.0,
+  "first_bad_frame_indices": [],
+  "ok": true
+ },
+ "temporal": {
+  "events": [],
+  "frozen_frames": [],
+  "spike_threshold": 8.0,
+  "median_motion": 1.028,
+  "peak_mean_delta": 3.953,
+  "min_motion_outside_dips": 0.227
+ },
+ "av_edges_seconds": [
+  0.0,
+  0.0033330000000013627
+ ],
+ "final": {
+  "path": "final.mp4",
+  "frames": 1594,
+  "av_edges_seconds": [
+   0.0,
+   0.0650340000000007
+  ],
+  "decode_ok": true,
+  "note": "final edge limit 100 ms: outro audio tail; the reel body is held to 50 ms"
+ },
+ "audio_stream_copy": {
+  "source": "MD5=c2d874a6946e3cef0b2e809c3c1bb0bd",
+  "body": "MD5=c2d874a6946e3cef0b2e809c3c1bb0bd",
+  "identical": true
+ },
+ "review_sheet": "review.jpg",
+ "executed": [
+  "verse text from api.alquran.cloud quran-simple 19:63-64, set in Amiri Bold (one size, widest row 90% width)",
+  "per-word gold highlight timed by faster-whisper word timestamps",
+  "header from dua_header.py (Kosif Dua fonts, Umm al-Qura Hijri, wasl-hamza fix)",
+  "outline by distance transform + soft glyph plate",
+  "x264 CRF 16 encode"
+ ],
+ "reused": [
+  "source footage @mhdalhe (Quba, single shot), re-encoded",
+  "source recitation audio, stream-copied"
+ ],
+ "problems": [],
+ "ok": true,
+ "visual_review_required": true
+}

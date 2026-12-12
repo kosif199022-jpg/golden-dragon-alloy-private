@@ -49,6 +49,79 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
 - The avatar (`elkosif_avatar.png`, rr-lib/brand) is the owner's private photo: keep it local or in private repos only.
 - Update the follower count (`COUNTER` in the script) when it changes.
 
+### 0.7 Source reel from a link: fetch it, never ask for an upload first (2026-12-02)
+- When the owner sends a TikTok / Instagram / other link as the source reel, fetch it yourself. The cloud container
+  cannot reach TikTok or Instagram (the proxy refuses `vt.tiktok.com` with 403, and yt-dlp is not allowed to run
+  locally), so the download runs in the Higgsfield sandbox and the file comes back through Higgsfield storage. Free, no credits.
+- Tool: `red-rose/scripts/dua_fetch.py` (usage in its docstring):
+  1. `dua_fetch.py cmd URL [URL ...]` → run the printed line with `mcp__Higgsfield__sandbox_exec`
+     (yt-dlp[default,curl-cffi] into `/home/user/pylib`, `--impersonate chrome`). Each video prints one
+     `DUA_FETCH {...}` line: id, account, caption, date, size, fps, MD5, SHA-256.
+  2. `mcp__Higgsfield__media_upload` (filename `<id>.mp4`) → `dua_fetch.py put --file dua_src/<id>.mp4 --url '<upload_url>'`
+     → run the printed PUT in the sandbox (expect `200`; one PUT per URL, 400/412 = ask for a new URL)
+     → `mcp__Higgsfield__media_confirm type=video`.
+  3. `dua_fetch.py pull --cdn <url> --meta 'DUA_FETCH {...}' --out <job>/src` → the file is curled from
+     `d2ol7oe51mr4n9.cloudfront.net`, MD5 + SHA-256 must equal the sandbox copy, and `<id>.source.json` records
+     the account (for the @elkosif swap, 0.3), the caption, the date and the rights line.
+  4. `dua_fetch.py sheet <id>.mp4` and look at it before planning.
+- Ask the owner for an upload only if this route fails (yt-dlp error, private video, sandbox down): say which step failed.
+- Two links in a row with no other words: fetch both and ask which one is the source (or whether both are wanted).
+- The fetched reel is a style source. Its own clips and frames are not reused (0.1, 0.2); keep its audio only as the
+  rules above say, with the rights note.
+
+### 0.8 Header fonts: the @dxhmen set, installable (owner rule 2026-12-12)
+- The owner adopted the @dxhmen header type for all reels. Fonts (private repo only): `red-rose/assets/fonts/kosif-dua/`
+  - `KosifDuaDays-Regular.ttf`: weekday + Hijri month + «جمعة مباركة» calligraphy traced from the account (on Amiri Bold).
+    Type the plain word (السبت، الأحد، الاثنين، الثلاثاء، الأربعاء، الخميس، يوم الجمعة، رجب، جمادى الآخرة، جمادى الثاني،
+    جمعة مباركة) and the calligraphy appears. Header only: inside a sentence those words turn into calligraphy too.
+  - `KosifDuaDate-BoldItalic.ttf` (Spectral Bold Italic, match 0.943): type `12.12.2026`; the day stays big, the rest
+    shrinks by 0.72 automatically (`calt`). Day digits `#FBEB00`, rest white (measured).
+  - Dua line: **Amiri Bold** (measured match 0.868), white, soft shadow.
+- One command for the whole header: `python3 red-rose/scripts/dua_header.py --date YYYY-MM-DD --out header.png`
+  (weekday, date, Umm al-Qura Hijri day and month, Latin month line; `--hijri-offset`, `--sep . --sep2 /`, `--no-latin`).
+  Overlay it as a still layer; positions are the account's (day right edge x=985, top y=340).
+- This replaces M-J64B's «Noto Naskh + stroke» default. «Same font as the source reel» (`font_mode` or an explicit
+  request) still wins for that reel: then match with `scripts/fonts/font_lock.py match` and gate with `font_lock.py qa`.
+- Months not traced yet (محرم … شعبان، رمضان …) fall back to Amiri Bold in the badge colour: trace them from the account
+  with `scripts/fonts/` (README) when a reel needs them.
+
+### 0.9 Text size floor for phone reading (owner rule 2026-12-12)
+- «ضع شرط تناسب حجم خط لكي لا يكون صغير»: text size is set against the 1080x1920 frame, not copied blindly from
+  the source's proportions (the source is often too small). Measured on the ink box, enforced by a gate that stops
+  the render:
+  - dua line: one font size for every line, chosen so the **longest line fills 90 % of the width**; median ink height
+    **6 % to 9.5 % of the frame height** (115-180 px); no line wider than 95 %.
+  - weekday header ≥ 8.5 % of H; subtitle / title calligraphy ≥ 9 %; date digits ≥ 2.5 %; any small label ≥ 1.2 %.
+  - if a block cannot grow without hitting a neighbour, widen it into the free space first, and move the dua line
+    down rather than shrink it.
+- Reference implementation: `SIZE_RULE`, `line_layers()` and `size_gate()` in the J67 compose script
+  (`scripts/dua_size_rule.py` holds the same numbers for reuse). Print the measured report with the delivery.
+
+### 0.10 Post-render timeline QA: the reel must match its plan (2026-12-12)
+- Learned from two owner-supplied QA examples (Stormbound Director QA, StarParcel V5): check the rendered file
+  against the plan, not against memory. Rebuilt for dua reels as `scripts/dua_timeline_qa.py` (no code copied).
+- The compose script writes `plan.json` (fps, frames, size, planned plain `cuts`, planned `dips` to black with
+  `dip_half`, `fade_in`, the dua-line `segments`, and honest `executed` / `reused` lists). Then, before delivery:
+  `python3 red-rose/scripts/dua_timeline_qa.py check --video <body.mp4> --final <final.mp4> --source-audio <src.mp4>
+  --plan plan.json --sheet review.jpg --out timeline_qa.json` must exit 0:
+  - full decode with `-xerror`, exact frame count / size / fps, cadence error 0 ms (every pts = n/fps);
+  - every planned cut and dip is found at its frame; no unplanned cut or jump cut; **no white flash and no blur
+    dip** (enforces owner rule M-NO-BLUR automatically); no frozen frames where the picture should move;
+  - A/V edges ≤ 50 ms on the body (≤ 100 ms on the final: outro audio tail); audio packets identical to the source.
+- Look at `review.jpg` (each cut, each dip bottom and both sides, first frames of every line; real frame numbers
+  stamped) — the report always says `visual_review_required: true`: numbers do not judge spelling, taste or placement.
+- In the delivery, say what was executed and what was reused (clips re-encoded, audio stream-copied), as the report
+  lists them; never call reused material new.
+
+### 0.11 Quran reel with per-word gold, and the Monday hamza fix (2026-12-12)
+- Verse text from `api.alquran.cloud/v1/ayah/S:A/quran-simple`, split at spaces only; waqf marks glued to the previous word.
+- One Amiri Bold size: the widest row fills 90 % width (0.9); a row too wide splits at a meaning break into two rows.
+- Each word turns gold `[242,199,73]` over 0.2 s at its faster-whisper start time and stays gold. Word column ranges come
+  from pen advances, then every inner boundary is snapped to the centre of the nearest blank-column run, so harakat stay
+  with their word (a small sukun can look white at preview scale: check at 500 %).
+- `dua_header.py` now erases the hamza + fatha the traced Monday glyph carries («الأثنين» → «الاثنين»); `--keep-hamza` keeps it.
+- Worked example: `examples/q2_quran_word_gold/` (Maryam 63-64 over Quba footage, 60 fps, timeline QA exit 0).
+
 ### 0.5 Still binding (2026-11-27)
 - Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are CORRECTED automatically while the text is rebuilt (owner rule 2026-12-01, replaces "report, don't change"): clear spelling/grammar only (hamzas, taa marbuta, tanween, missing or swapped letters), never the wording; the corrected word keeps the source lettering (splice the reel's own traced glyphs, else the closest library font for the whole line); list every fix before → after with SRC|NEW 300% crops.
 - Text must be CLEAR and readable on a phone (owner rule 2026-12-01): same look/colour/position/motion as the source, but clean vector edges, no broken/merged letters, dots and harakat placed cleanly, enough contrast (strengthen the source's own shadow/outline or softly darken behind the text on bright footage), no tiny lines. Build it with Living Pen (`living-pen/modules/toolkit`: smoothing, HarfBuzz shaping, Clipper outlines; `living-pen/fusion` `magic_ink`). Check every line at 100% and 300%.
@@ -78,6 +151,7 @@ Before rendering use python rose.py dua-gate check JOB.json and the renderer-spe
 | Lyric motion for a song (scene per line, word reveals, petals) | `agent/lyric_motion/` |
 | A song redone with «الراجل والست» (Grok cartoon couple, original audio untouched) | `agent/couple_motion/README.md` |
 | Seeing Instagram / TikTok / Pinterest from the cloud | `references/SOCIAL_FETCH.md`, `rose.py social …` (paid, `--approve-spend`) |
+| One source reel from a link, into the session | `scripts/dua_fetch.py` (rule 0.7; free, Higgsfield sandbox) |
 
 ## 2. Make a dua reel (the order that works)
 

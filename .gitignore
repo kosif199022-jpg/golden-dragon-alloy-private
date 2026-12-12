@@ -6,3 +6,9 @@ __pycache__/
 *.sqlite-wal
 *.sqlite-shm
 .DS_Store
+
+# fonts stay local (owner rule)
+*.ttf
+*.otf
+*.woff
+*.woff2

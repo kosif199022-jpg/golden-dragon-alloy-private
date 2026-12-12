@@ -1,0 +1,43 @@
+{
+ "fps": 60,
+ "frames": 1414,
+ "width": 1080,
+ "height": 1920,
+ "cuts": [],
+ "dips": [],
+ "dip_half": 0,
+ "fade_in": 0,
+ "segments": [
+  [
+   0,
+   217
+  ],
+  [
+   217,
+   485
+  ],
+  [
+   485,
+   773
+  ],
+  [
+   773,
+   1057
+  ],
+  [
+   1057,
+   1413
+  ]
+ ],
+ "executed": [
+  "verse text from api.alquran.cloud quran-simple 19:63-64, set in Amiri Bold (one size, widest row 90% width)",
+  "per-word gold highlight timed by faster-whisper word timestamps",
+  "header from dua_header.py (Kosif Dua fonts, Umm al-Qura Hijri, wasl-hamza fix)",
+  "outline by distance transform + soft glyph plate",
+  "x264 CRF 16 encode"
+ ],
+ "reused": [
+  "source footage @mhdalhe (Quba, single shot), re-encoded",
+  "source recitation audio, stream-copied"
+ ]
+}
