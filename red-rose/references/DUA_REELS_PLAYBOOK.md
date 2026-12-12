@@ -69,6 +69,22 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
 - The fetched reel is a style source. Its own clips and frames are not reused (0.1, 0.2); keep its audio only as the
   rules above say, with the rights note.
 
+### 0.8 Header fonts: the @dxhmen set, installable (owner rule 2026-12-12)
+- The owner adopted the @dxhmen header type for all reels. Fonts (private repo only): `red-rose/assets/fonts/kosif-dua/`
+  - `KosifDuaDays-Regular.ttf`: weekday + Hijri month + «جمعة مباركة» calligraphy traced from the account (on Amiri Bold).
+    Type the plain word (السبت، الأحد، الاثنين، الثلاثاء، الأربعاء، الخميس، يوم الجمعة، رجب، جمادى الآخرة، جمادى الثاني،
+    جمعة مباركة) and the calligraphy appears. Header only: inside a sentence those words turn into calligraphy too.
+  - `KosifDuaDate-BoldItalic.ttf` (Spectral Bold Italic, match 0.943): type `12.12.2026`; the day stays big, the rest
+    shrinks by 0.72 automatically (`calt`). Day digits `#FBEB00`, rest white (measured).
+  - Dua line: **Amiri Bold** (measured match 0.868), white, soft shadow.
+- One command for the whole header: `python3 red-rose/scripts/dua_header.py --date YYYY-MM-DD --out header.png`
+  (weekday, date, Umm al-Qura Hijri day and month, Latin month line; `--hijri-offset`, `--sep . --sep2 /`, `--no-latin`).
+  Overlay it as a still layer; positions are the account's (day right edge x=985, top y=340).
+- This replaces M-J64B's «Noto Naskh + stroke» default. «Same font as the source reel» (`font_mode` or an explicit
+  request) still wins for that reel: then match with `scripts/fonts/font_lock.py match` and gate with `font_lock.py qa`.
+- Months not traced yet (محرم … شعبان، رمضان …) fall back to Amiri Bold in the badge colour: trace them from the account
+  with `scripts/fonts/` (README) when a reel needs them.
+
 ### 0.5 Still binding (2026-11-27)
 - Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are CORRECTED automatically while the text is rebuilt (owner rule 2026-12-01, replaces "report, don't change"): clear spelling/grammar only (hamzas, taa marbuta, tanween, missing or swapped letters), never the wording; the corrected word keeps the source lettering (splice the reel's own traced glyphs, else the closest library font for the whole line); list every fix before → after with SRC|NEW 300% crops.
 - Text must be CLEAR and readable on a phone (owner rule 2026-12-01): same look/colour/position/motion as the source, but clean vector edges, no broken/merged letters, dots and harakat placed cleanly, enough contrast (strengthen the source's own shadow/outline or softly darken behind the text on bright footage), no tiny lines. Build it with Living Pen (`living-pen/modules/toolkit`: smoothing, HarfBuzz shaping, Clipper outlines; `living-pen/fusion` `magic_ink`). Check every line at 100% and 300%.
