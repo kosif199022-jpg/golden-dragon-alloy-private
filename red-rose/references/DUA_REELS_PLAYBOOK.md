@@ -97,6 +97,22 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
 - Reference implementation: `SIZE_RULE`, `line_layers()` and `size_gate()` in the J67 compose script
   (`scripts/dua_size_rule.py` holds the same numbers for reuse). Print the measured report with the delivery.
 
+### 0.10 Post-render timeline QA: the reel must match its plan (2026-12-12)
+- Learned from two owner-supplied QA examples (Stormbound Director QA, StarParcel V5): check the rendered file
+  against the plan, not against memory. Rebuilt for dua reels as `scripts/dua_timeline_qa.py` (no code copied).
+- The compose script writes `plan.json` (fps, frames, size, planned plain `cuts`, planned `dips` to black with
+  `dip_half`, `fade_in`, the dua-line `segments`, and honest `executed` / `reused` lists). Then, before delivery:
+  `python3 red-rose/scripts/dua_timeline_qa.py check --video <body.mp4> --final <final.mp4> --source-audio <src.mp4>
+  --plan plan.json --sheet review.jpg --out timeline_qa.json` must exit 0:
+  - full decode with `-xerror`, exact frame count / size / fps, cadence error 0 ms (every pts = n/fps);
+  - every planned cut and dip is found at its frame; no unplanned cut or jump cut; **no white flash and no blur
+    dip** (enforces owner rule M-NO-BLUR automatically); no frozen frames where the picture should move;
+  - A/V edges ≤ 50 ms on the body (≤ 100 ms on the final: outro audio tail); audio packets identical to the source.
+- Look at `review.jpg` (each cut, each dip bottom and both sides, first frames of every line; real frame numbers
+  stamped) — the report always says `visual_review_required: true`: numbers do not judge spelling, taste or placement.
+- In the delivery, say what was executed and what was reused (clips re-encoded, audio stream-copied), as the report
+  lists them; never call reused material new.
+
 ### 0.5 Still binding (2026-11-27)
 - Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are CORRECTED automatically while the text is rebuilt (owner rule 2026-12-01, replaces "report, don't change"): clear spelling/grammar only (hamzas, taa marbuta, tanween, missing or swapped letters), never the wording; the corrected word keeps the source lettering (splice the reel's own traced glyphs, else the closest library font for the whole line); list every fix before → after with SRC|NEW 300% crops.
 - Text must be CLEAR and readable on a phone (owner rule 2026-12-01): same look/colour/position/motion as the source, but clean vector edges, no broken/merged letters, dots and harakat placed cleanly, enough contrast (strengthen the source's own shadow/outline or softly darken behind the text on bright footage), no tiny lines. Build it with Living Pen (`living-pen/modules/toolkit`: smoothing, HarfBuzz shaping, Clipper outlines; `living-pen/fusion` `magic_ink`). Check every line at 100% and 300%.
