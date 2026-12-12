@@ -85,6 +85,18 @@ automatically and without asking him. Latest wins: rules of 2026-11-29 replace a
 - Months not traced yet (محرم … شعبان، رمضان …) fall back to Amiri Bold in the badge colour: trace them from the account
   with `scripts/fonts/` (README) when a reel needs them.
 
+### 0.9 Text size floor for phone reading (owner rule 2026-12-12)
+- «ضع شرط تناسب حجم خط لكي لا يكون صغير»: text size is set against the 1080x1920 frame, not copied blindly from
+  the source's proportions (the source is often too small). Measured on the ink box, enforced by a gate that stops
+  the render:
+  - dua line: one font size for every line, chosen so the **longest line fills 90 % of the width**; median ink height
+    **6 % to 9.5 % of the frame height** (115-180 px); no line wider than 95 %.
+  - weekday header ≥ 8.5 % of H; subtitle / title calligraphy ≥ 9 %; date digits ≥ 2.5 %; any small label ≥ 1.2 %.
+  - if a block cannot grow without hitting a neighbour, widen it into the free space first, and move the dua line
+    down rather than shrink it.
+- Reference implementation: `SIZE_RULE`, `line_layers()` and `size_gate()` in the J67 compose script
+  (`scripts/dua_size_rule.py` holds the same numbers for reuse). Print the measured report with the delivery.
+
 ### 0.5 Still binding (2026-11-27)
 - Hijri and Gregorian date checked (Umm al-Qura). Spelling mistakes in the source are CORRECTED automatically while the text is rebuilt (owner rule 2026-12-01, replaces "report, don't change"): clear spelling/grammar only (hamzas, taa marbuta, tanween, missing or swapped letters), never the wording; the corrected word keeps the source lettering (splice the reel's own traced glyphs, else the closest library font for the whole line); list every fix before → after with SRC|NEW 300% crops.
 - Text must be CLEAR and readable on a phone (owner rule 2026-12-01): same look/colour/position/motion as the source, but clean vector edges, no broken/merged letters, dots and harakat placed cleanly, enough contrast (strengthen the source's own shadow/outline or softly darken behind the text on bright footage), no tiny lines. Build it with Living Pen (`living-pen/modules/toolkit`: smoothing, HarfBuzz shaping, Clipper outlines; `living-pen/fusion` `magic_ink`). Check every line at 100% and 300%.
