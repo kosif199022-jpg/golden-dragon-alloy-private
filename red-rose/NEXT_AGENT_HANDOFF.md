@@ -471,3 +471,8 @@ Files changed vs main: `PACKAGE_MANIFEST.json` (dirs + root_docs), `rose_pack.py
 المتبقي: مراجعة المالك للّقطة؛ ربط القنوات بـ unified_scene/الشخصيات الكاملة؛ 98 درسًا مقترحًا؛ صوت ومزامنة.
 أول أمر للوكيل التالي: python rose.py pen channel-scene --out shot.png --approve-write
 ```
+
+## Checkpoint 2026-12-13 — constellation dua reel (`pen dua-constellation`)
+- New `living_pen/dua_constellation.py`: dua reel drawn entirely by code. A kneeling figure (Living Pen rim light) lights one icon star per supplication (droplet, crescent, compass, leaf, mended heart, wheat). Each star has a thread draw-on, an overshoot pop and a slow drift; then the stars gather into one light (two rings drawn on, turning squares, dawn glow). Text uses bevelled two-tone (white/gold) Lalezar with kashida, plus an English subtitle and `@elkosif`. The audio is stream-copied.
+- Job JSON drives everything (line windows in frames, measured on the reference with hard cuts). CLI: `rose.py pen dua-constellation job.json out.mp4 --approve-write [--still N ...]`. Tests: `test_pen_dua_constellation.py` (7).
+- Lalezar is the nearest available heavy face to the reference's font, not an exact match.

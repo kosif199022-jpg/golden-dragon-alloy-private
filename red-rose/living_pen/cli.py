@@ -176,6 +176,8 @@ def register(sub):
     register_language_lab(actions)
     from .channel_scene import register as register_channel_scene
     register_channel_scene(actions)
+    from .dua_constellation import register as register_dua_constellation
+    register_dua_constellation(actions)
     from .cartoon_school import register as register_cartoon_school
     register_cartoon_school(actions)
     from .animation_academy import register as register_animation_academy

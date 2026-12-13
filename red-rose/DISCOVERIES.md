@@ -146,3 +146,7 @@ PR #109 validates source cards but does not index persistent revisions. Add a na
 | 2026-12-01 | 4 دروس جديدة: C (ضغط ومط)، C++ (تداخل الحركة)، Rust (تمهيد)، TypeScript (تسارع وتباطؤ) | مبادئ ديزني الـ12 + المترجمات المتاحة | تغطية 4 مبادئ إضافية بتشغيل أصلي | مُدمج | تطابق ≤ 5e-10 مع المرجع | `test_pen_channel_scene.NativeParityTests` |
 | 2026-12-01 | خطأ كامن: `template.replace("N", …)` بيبوّظ أي كلمة فيها N كبيرة (NaN، println) | مراجعة كود | يمنع برامج فاسدة في الدروس الجاية | مُصلَح | استبدال الكلمة الكاملة بس | `TemplateTests.test_placeholder_only_replaces_standalone_token` |
 | 2026-12-01 | كل الـ20 فشل في الاختبارات الكاملة على السحابة سببها `cairosvg` و`cv2` مش متثبتين | تشغيل كامل قبل وبعد | يفرق بين عطل بيئة وعطل كود | موجود أصلًا | تثبيتهم في البيئة بس، مفيش تعديل كود | التشغيل الكامل |
+
+## 2026-12-13 — Facebook reel «اللهم امين» (constellation motion graphic)
+- Idea: a dua reel that is pure motion design (no footage). One star per supplication, threads from the raised hands, and a final fusion of the stars on the hadith line. Source: measured on a reference reel (numbers and frame windows only; no frames or art reused).
+- Decision: adapt → rebuilt natively as `living_pen/dua_constellation.py` with original art. Test: `test_pen_dua_constellation.py`.
