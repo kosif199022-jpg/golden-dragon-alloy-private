@@ -1421,6 +1421,13 @@ def packet_bytes(path, sel, n=None):
     return run(cmd, capture_output=True).stdout
 
 
+def frame_hashes(path, n):
+    """md5 of each decoded video frame of the first n (framemd5 muxer), as a list of strings."""
+    p = run(["ffmpeg", "-v", "error", "-i", str(path), "-map", "0:v:0", "-frames:v", str(n), "-f", "framemd5", "-"],
+            capture_output=True, text=True, check=False)
+    return [l.rsplit(",", 1)[-1].strip() for l in p.stdout.splitlines() if l and not l.startswith("#")]
+
+
 def packets(path, sel):
     return ffprobe_json(path, "-select_streams", sel, "-show_entries", "packet=pts_time,dts_time,duration_time,size")["packets"]
 
@@ -1446,8 +1453,18 @@ def cmd_verify(a):
             profile=oi["audio"]["profile"], rate=oi["audio"]["rate"], channels=oi["audio"]["channels"])
     rv = packet_bytes(reel, "v:0")
     ov = packet_bytes(out, "v:0", ri["v_packets"])
-    chk("video_packets_md5", hashlib.md5(rv).hexdigest() == hashlib.md5(ov).hexdigest(),
-        reel=hashlib.md5(rv).hexdigest(), out_first_n=hashlib.md5(ov).hexdigest(), n=ri["v_packets"])
+    same = hashlib.md5(rv).hexdigest() == hashlib.md5(ov).hexdigest()
+    extra = {}
+    if not same:
+        # V27: packet bytes can differ in the container wrapping (parameter sets, SEI, length prefixes) while
+        # the pictures are identical. Compare the decoded frames of the reel's head; the check passes only if
+        # every one matches, and the report says which test passed.
+        rf, of = frame_hashes(reel, ri["v_packets"]), frame_hashes(out, ri["v_packets"])
+        same = bool(rf) and rf == of
+        extra = {"by": "decoded_framemd5" if same else "failed", "frames": len(rf),
+                 "first_diff": next((i for i, (x, y) in enumerate(zip(rf, of)) if x != y), None)}
+    chk("video_packets_md5", same,
+        reel=hashlib.md5(rv).hexdigest(), out_first_n=hashlib.md5(ov).hexdigest(), n=ri["v_packets"], **extra)
     # 2) full decode, 0 errors
     p = run(["ffmpeg", "-v", "error", "-i", str(out), "-map", "0", "-f", "null", "-"], capture_output=True, text=True, check=False)
     errs = [l for l in p.stderr.splitlines() if l.strip()]
